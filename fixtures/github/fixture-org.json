@@ -1,0 +1,12 @@
+{
+  "data": {
+    "rateLimit": null,
+    "owner": {
+      "__typename": "Organization",
+      "login": "fixture-org"
+    },
+    "mergedPRs": {
+      "issueCount": 0
+    }
+  }
+}

@@ -1,0 +1,878 @@
+{
+  "data": {
+    "rateLimit": {
+      "cost": 1,
+      "remaining": 4999,
+      "resetAt": "2026-12-31T12:00:00Z"
+    },
+    "owner": {
+      "__typename": "User",
+      "login": "fixture-stress",
+      "databaseId": 900934797,
+      "name": "長い表示名のテスト用ユーザー名前とても長いです長い表示名のテスト用ユーザー名前とても長いです長い表示名のテスト用ユーザー名前とて",
+      "avatarUrl": "https://avatars.invalid/fixture-stress.png",
+      "url": "https://github.com/fixture-stress",
+      "createdAt": "2011-07-27T23:39:34Z",
+      "contributionsCollection": {
+        "startedAt": "2026-01-01T00:00:00Z",
+        "endedAt": "2026-12-31T23:59:59Z",
+        "hasAnyContributions": true,
+        "hasAnyRestrictedContributions": false,
+        "restrictedContributionsCount": 0,
+        "totalCommitContributions": 911090,
+        "totalIssueContributions": 45611,
+        "totalPullRequestContributions": 68417,
+        "totalPullRequestReviewContributions": 114029,
+        "totalRepositoryContributions": 1140,
+        "totalRepositoriesWithContributedCommits": 4,
+        "contributionCalendar": {
+          "totalContributions": 1140287,
+          "weeks": [
+            {
+              "contributionDays": [
+                { "date": "2026-01-01", "weekday": 4, "contributionCount": 314 },
+                { "date": "2026-01-02", "weekday": 5, "contributionCount": 2351 },
+                { "date": "2026-01-03", "weekday": 6, "contributionCount": 21495 }
+              ]
+            },
+            {
+              "contributionDays": [
+                { "date": "2026-01-04", "weekday": 0, "contributionCount": 5865 },
+                { "date": "2026-01-05", "weekday": 1, "contributionCount": 3048 },
+                { "date": "2026-01-06", "weekday": 2, "contributionCount": 9723 },
+                { "date": "2026-01-07", "weekday": 3, "contributionCount": 5771 },
+                { "date": "2026-01-08", "weekday": 4, "contributionCount": 4124 },
+                { "date": "2026-01-09", "weekday": 5, "contributionCount": 3277 },
+                { "date": "2026-01-10", "weekday": 6, "contributionCount": 3116 }
+              ]
+            },
+            {
+              "contributionDays": [
+                { "date": "2026-01-11", "weekday": 0, "contributionCount": 364 },
+                { "date": "2026-01-12", "weekday": 1, "contributionCount": 1017 },
+                { "date": "2026-01-13", "weekday": 2, "contributionCount": 719 },
+                { "date": "2026-01-14", "weekday": 3, "contributionCount": 5024 },
+                { "date": "2026-01-15", "weekday": 4, "contributionCount": 3713 },
+                { "date": "2026-01-16", "weekday": 5, "contributionCount": 5869 },
+                { "date": "2026-01-17", "weekday": 6, "contributionCount": 416 }
+              ]
+            },
+            {
+              "contributionDays": [
+                { "date": "2026-01-18", "weekday": 0, "contributionCount": 5120 },
+                { "date": "2026-01-19", "weekday": 1, "contributionCount": 0 },
+                { "date": "2026-01-20", "weekday": 2, "contributionCount": 1391 },
+                { "date": "2026-01-21", "weekday": 3, "contributionCount": 8 },
+                { "date": "2026-01-22", "weekday": 4, "contributionCount": 650 },
+                { "date": "2026-01-23", "weekday": 5, "contributionCount": 4872 },
+                { "date": "2026-01-24", "weekday": 6, "contributionCount": 2857 }
+              ]
+            },
+            {
+              "contributionDays": [
+                { "date": "2026-01-25", "weekday": 0, "contributionCount": 0 },
+                { "date": "2026-01-26", "weekday": 1, "contributionCount": 5113 },
+                { "date": "2026-01-27", "weekday": 2, "contributionCount": 7617 },
+                { "date": "2026-01-28", "weekday": 3, "contributionCount": 1021 },
+                { "date": "2026-01-29", "weekday": 4, "contributionCount": 0 },
+                { "date": "2026-01-30", "weekday": 5, "contributionCount": 3318 },
+                { "date": "2026-01-31", "weekday": 6, "contributionCount": 4584 }
+              ]
+            },
+            {
+              "contributionDays": [
+                { "date": "2026-02-01", "weekday": 0, "contributionCount": 2215 },
+                { "date": "2026-02-02", "weekday": 1, "contributionCount": 1766 },
+                { "date": "2026-02-03", "weekday": 2, "contributionCount": 5190 },
+                { "date": "2026-02-04", "weekday": 3, "contributionCount": 6696 },
+                { "date": "2026-02-05", "weekday": 4, "contributionCount": 3716 },
+                { "date": "2026-02-06", "weekday": 5, "contributionCount": 1805 },
+                { "date": "2026-02-07", "weekday": 6, "contributionCount": 184 }
+              ]
+            },
+            {
+              "contributionDays": [
+                { "date": "2026-02-08", "weekday": 0, "contributionCount": 377 },
+                { "date": "2026-02-09", "weekday": 1, "contributionCount": 3037 },
+                { "date": "2026-02-10", "weekday": 2, "contributionCount": 1123 },
+                { "date": "2026-02-11", "weekday": 3, "contributionCount": 4421 },
+                { "date": "2026-02-12", "weekday": 4, "contributionCount": 4108 },
+                { "date": "2026-02-13", "weekday": 5, "contributionCount": 3250 },
+                { "date": "2026-02-14", "weekday": 6, "contributionCount": 3382 }
+              ]
+            },
+            {
+              "contributionDays": [
+                { "date": "2026-02-15", "weekday": 0, "contributionCount": 892 },
+                { "date": "2026-02-16", "weekday": 1, "contributionCount": 4783 },
+                { "date": "2026-02-17", "weekday": 2, "contributionCount": 0 },
+                { "date": "2026-02-18", "weekday": 3, "contributionCount": 930 },
+                { "date": "2026-02-19", "weekday": 4, "contributionCount": 1868 },
+                { "date": "2026-02-20", "weekday": 5, "contributionCount": 2472 },
+                { "date": "2026-02-21", "weekday": 6, "contributionCount": 5781 }
+              ]
+            },
+            {
+              "contributionDays": [
+                { "date": "2026-02-22", "weekday": 0, "contributionCount": 442 },
+                { "date": "2026-02-23", "weekday": 1, "contributionCount": 1013 },
+                { "date": "2026-02-24", "weekday": 2, "contributionCount": 2563 },
+                { "date": "2026-02-25", "weekday": 3, "contributionCount": 2977 },
+                { "date": "2026-02-26", "weekday": 4, "contributionCount": 2567 },
+                { "date": "2026-02-27", "weekday": 5, "contributionCount": 838 },
+                { "date": "2026-02-28", "weekday": 6, "contributionCount": 5819 }
+              ]
+            },
+            {
+              "contributionDays": [
+                { "date": "2026-03-01", "weekday": 0, "contributionCount": 794 },
+                { "date": "2026-03-02", "weekday": 1, "contributionCount": 4011 },
+                { "date": "2026-03-03", "weekday": 2, "contributionCount": 1567 },
+                { "date": "2026-03-04", "weekday": 3, "contributionCount": 5098 },
+                { "date": "2026-03-05", "weekday": 4, "contributionCount": 3411 },
+                { "date": "2026-03-06", "weekday": 5, "contributionCount": 2644 },
+                { "date": "2026-03-07", "weekday": 6, "contributionCount": 1406 }
+              ]
+            },
+            {
+              "contributionDays": [
+                { "date": "2026-03-08", "weekday": 0, "contributionCount": 0 },
+                { "date": "2026-03-09", "weekday": 1, "contributionCount": 4079 },
+                { "date": "2026-03-10", "weekday": 2, "contributionCount": 124 },
+                { "date": "2026-03-11", "weekday": 3, "contributionCount": 1171 },
+                { "date": "2026-03-12", "weekday": 4, "contributionCount": 1453 },
+                { "date": "2026-03-13", "weekday": 5, "contributionCount": 3301 },
+                { "date": "2026-03-14", "weekday": 6, "contributionCount": 966 }
+              ]
+            },
+            {
+              "contributionDays": [
+                { "date": "2026-03-15", "weekday": 0, "contributionCount": 1460 },
+                { "date": "2026-03-16", "weekday": 1, "contributionCount": 1112 },
+                { "date": "2026-03-17", "weekday": 2, "contributionCount": 3001 },
+                { "date": "2026-03-18", "weekday": 3, "contributionCount": 942 },
+                { "date": "2026-03-19", "weekday": 4, "contributionCount": 1902 },
+                { "date": "2026-03-20", "weekday": 5, "contributionCount": 4786 },
+                { "date": "2026-03-21", "weekday": 6, "contributionCount": 6279 }
+              ]
+            },
+            {
+              "contributionDays": [
+                { "date": "2026-03-22", "weekday": 0, "contributionCount": 10586 },
+                { "date": "2026-03-23", "weekday": 1, "contributionCount": 6299 },
+                { "date": "2026-03-24", "weekday": 2, "contributionCount": 1718 },
+                { "date": "2026-03-25", "weekday": 3, "contributionCount": 1363 },
+                { "date": "2026-03-26", "weekday": 4, "contributionCount": 4361 },
+                { "date": "2026-03-27", "weekday": 5, "contributionCount": 0 },
+                { "date": "2026-03-28", "weekday": 6, "contributionCount": 725 }
+              ]
+            },
+            {
+              "contributionDays": [
+                { "date": "2026-03-29", "weekday": 0, "contributionCount": 2530 },
+                { "date": "2026-03-30", "weekday": 1, "contributionCount": 6985 },
+                { "date": "2026-03-31", "weekday": 2, "contributionCount": 1852 },
+                { "date": "2026-04-01", "weekday": 3, "contributionCount": 3143 },
+                { "date": "2026-04-02", "weekday": 4, "contributionCount": 4249 },
+                { "date": "2026-04-03", "weekday": 5, "contributionCount": 307 },
+                { "date": "2026-04-04", "weekday": 6, "contributionCount": 1977 }
+              ]
+            },
+            {
+              "contributionDays": [
+                { "date": "2026-04-05", "weekday": 0, "contributionCount": 1550 },
+                { "date": "2026-04-06", "weekday": 1, "contributionCount": 3045 },
+                { "date": "2026-04-07", "weekday": 2, "contributionCount": 299 },
+                { "date": "2026-04-08", "weekday": 3, "contributionCount": 8250 },
+                { "date": "2026-04-09", "weekday": 4, "contributionCount": 2914 },
+                { "date": "2026-04-10", "weekday": 5, "contributionCount": 7170 },
+                { "date": "2026-04-11", "weekday": 6, "contributionCount": 1739 }
+              ]
+            },
+            {
+              "contributionDays": [
+                { "date": "2026-04-12", "weekday": 0, "contributionCount": 346 },
+                { "date": "2026-04-13", "weekday": 1, "contributionCount": 3555 },
+                { "date": "2026-04-14", "weekday": 2, "contributionCount": 961 },
+                { "date": "2026-04-15", "weekday": 3, "contributionCount": 0 },
+                { "date": "2026-04-16", "weekday": 4, "contributionCount": 320 },
+                { "date": "2026-04-17", "weekday": 5, "contributionCount": 2326 },
+                { "date": "2026-04-18", "weekday": 6, "contributionCount": 997 }
+              ]
+            },
+            {
+              "contributionDays": [
+                { "date": "2026-04-19", "weekday": 0, "contributionCount": 89 },
+                { "date": "2026-04-20", "weekday": 1, "contributionCount": 1884 },
+                { "date": "2026-04-21", "weekday": 2, "contributionCount": 948 },
+                { "date": "2026-04-22", "weekday": 3, "contributionCount": 1324 },
+                { "date": "2026-04-23", "weekday": 4, "contributionCount": 1897 },
+                { "date": "2026-04-24", "weekday": 5, "contributionCount": 69 },
+                { "date": "2026-04-25", "weekday": 6, "contributionCount": 3954 }
+              ]
+            },
+            {
+              "contributionDays": [
+                { "date": "2026-04-26", "weekday": 0, "contributionCount": 71 },
+                { "date": "2026-04-27", "weekday": 1, "contributionCount": 2666 },
+                { "date": "2026-04-28", "weekday": 2, "contributionCount": 572 },
+                { "date": "2026-04-29", "weekday": 3, "contributionCount": 1385 },
+                { "date": "2026-04-30", "weekday": 4, "contributionCount": 12276 },
+                { "date": "2026-05-01", "weekday": 5, "contributionCount": 1941 },
+                { "date": "2026-05-02", "weekday": 6, "contributionCount": 0 }
+              ]
+            },
+            {
+              "contributionDays": [
+                { "date": "2026-05-03", "weekday": 0, "contributionCount": 4347 },
+                { "date": "2026-05-04", "weekday": 1, "contributionCount": 171 },
+                { "date": "2026-05-05", "weekday": 2, "contributionCount": 2734 },
+                { "date": "2026-05-06", "weekday": 3, "contributionCount": 7456 },
+                { "date": "2026-05-07", "weekday": 4, "contributionCount": 0 },
+                { "date": "2026-05-08", "weekday": 5, "contributionCount": 8341 },
+                { "date": "2026-05-09", "weekday": 6, "contributionCount": 1646 }
+              ]
+            },
+            {
+              "contributionDays": [
+                { "date": "2026-05-10", "weekday": 0, "contributionCount": 7457 },
+                { "date": "2026-05-11", "weekday": 1, "contributionCount": 439 },
+                { "date": "2026-05-12", "weekday": 2, "contributionCount": 809 },
+                { "date": "2026-05-13", "weekday": 3, "contributionCount": 4206 },
+                { "date": "2026-05-14", "weekday": 4, "contributionCount": 356 },
+                { "date": "2026-05-15", "weekday": 5, "contributionCount": 812 },
+                { "date": "2026-05-16", "weekday": 6, "contributionCount": 885 }
+              ]
+            },
+            {
+              "contributionDays": [
+                { "date": "2026-05-17", "weekday": 0, "contributionCount": 2580 },
+                { "date": "2026-05-18", "weekday": 1, "contributionCount": 5429 },
+                { "date": "2026-05-19", "weekday": 2, "contributionCount": 595 },
+                { "date": "2026-05-20", "weekday": 3, "contributionCount": 3197 },
+                { "date": "2026-05-21", "weekday": 4, "contributionCount": 1953 },
+                { "date": "2026-05-22", "weekday": 5, "contributionCount": 4299 },
+                { "date": "2026-05-23", "weekday": 6, "contributionCount": 283 }
+              ]
+            },
+            {
+              "contributionDays": [
+                { "date": "2026-05-24", "weekday": 0, "contributionCount": 1484 },
+                { "date": "2026-05-25", "weekday": 1, "contributionCount": 355 },
+                { "date": "2026-05-26", "weekday": 2, "contributionCount": 0 },
+                { "date": "2026-05-27", "weekday": 3, "contributionCount": 3415 },
+                { "date": "2026-05-28", "weekday": 4, "contributionCount": 498 },
+                { "date": "2026-05-29", "weekday": 5, "contributionCount": 9359 },
+                { "date": "2026-05-30", "weekday": 6, "contributionCount": 2865 }
+              ]
+            },
+            {
+              "contributionDays": [
+                { "date": "2026-05-31", "weekday": 0, "contributionCount": 5218 },
+                { "date": "2026-06-01", "weekday": 1, "contributionCount": 2084 },
+                { "date": "2026-06-02", "weekday": 2, "contributionCount": 6580 },
+                { "date": "2026-06-03", "weekday": 3, "contributionCount": 1783 },
+                { "date": "2026-06-04", "weekday": 4, "contributionCount": 1419 },
+                { "date": "2026-06-05", "weekday": 5, "contributionCount": 2214 },
+                { "date": "2026-06-06", "weekday": 6, "contributionCount": 200 }
+              ]
+            },
+            {
+              "contributionDays": [
+                { "date": "2026-06-07", "weekday": 0, "contributionCount": 4259 },
+                { "date": "2026-06-08", "weekday": 1, "contributionCount": 2571 },
+                { "date": "2026-06-09", "weekday": 2, "contributionCount": 10201 },
+                { "date": "2026-06-10", "weekday": 3, "contributionCount": 982 },
+                { "date": "2026-06-11", "weekday": 4, "contributionCount": 3659 },
+                { "date": "2026-06-12", "weekday": 5, "contributionCount": 2028 },
+                { "date": "2026-06-13", "weekday": 6, "contributionCount": 1818 }
+              ]
+            },
+            {
+              "contributionDays": [
+                { "date": "2026-06-14", "weekday": 0, "contributionCount": 0 },
+                { "date": "2026-06-15", "weekday": 1, "contributionCount": 1148 },
+                { "date": "2026-06-16", "weekday": 2, "contributionCount": 7321 },
+                { "date": "2026-06-17", "weekday": 3, "contributionCount": 6548 },
+                { "date": "2026-06-18", "weekday": 4, "contributionCount": 4284 },
+                { "date": "2026-06-19", "weekday": 5, "contributionCount": 12987 },
+                { "date": "2026-06-20", "weekday": 6, "contributionCount": 1837 }
+              ]
+            },
+            {
+              "contributionDays": [
+                { "date": "2026-06-21", "weekday": 0, "contributionCount": 9258 },
+                { "date": "2026-06-22", "weekday": 1, "contributionCount": 3284 },
+                { "date": "2026-06-23", "weekday": 2, "contributionCount": 173 },
+                { "date": "2026-06-24", "weekday": 3, "contributionCount": 530 },
+                { "date": "2026-06-25", "weekday": 4, "contributionCount": 6474 },
+                { "date": "2026-06-26", "weekday": 5, "contributionCount": 96 },
+                { "date": "2026-06-27", "weekday": 6, "contributionCount": 1136 }
+              ]
+            },
+            {
+              "contributionDays": [
+                { "date": "2026-06-28", "weekday": 0, "contributionCount": 3756 },
+                { "date": "2026-06-29", "weekday": 1, "contributionCount": 1119 },
+                { "date": "2026-06-30", "weekday": 2, "contributionCount": 7056 },
+                { "date": "2026-07-01", "weekday": 3, "contributionCount": 3681 },
+                { "date": "2026-07-02", "weekday": 4, "contributionCount": 7827 },
+                { "date": "2026-07-03", "weekday": 5, "contributionCount": 0 },
+                { "date": "2026-07-04", "weekday": 6, "contributionCount": 5866 }
+              ]
+            },
+            {
+              "contributionDays": [
+                { "date": "2026-07-05", "weekday": 0, "contributionCount": 1968 },
+                { "date": "2026-07-06", "weekday": 1, "contributionCount": 3511 },
+                { "date": "2026-07-07", "weekday": 2, "contributionCount": 563 },
+                { "date": "2026-07-08", "weekday": 3, "contributionCount": 4992 },
+                { "date": "2026-07-09", "weekday": 4, "contributionCount": 0 },
+                { "date": "2026-07-10", "weekday": 5, "contributionCount": 16732 },
+                { "date": "2026-07-11", "weekday": 6, "contributionCount": 4472 }
+              ]
+            },
+            {
+              "contributionDays": [
+                { "date": "2026-07-12", "weekday": 0, "contributionCount": 110 },
+                { "date": "2026-07-13", "weekday": 1, "contributionCount": 4612 },
+                { "date": "2026-07-14", "weekday": 2, "contributionCount": 5391 },
+                { "date": "2026-07-15", "weekday": 3, "contributionCount": 517 },
+                { "date": "2026-07-16", "weekday": 4, "contributionCount": 1081 },
+                { "date": "2026-07-17", "weekday": 5, "contributionCount": 3536 },
+                { "date": "2026-07-18", "weekday": 6, "contributionCount": 12 }
+              ]
+            },
+            {
+              "contributionDays": [
+                { "date": "2026-07-19", "weekday": 0, "contributionCount": 8160 },
+                { "date": "2026-07-20", "weekday": 1, "contributionCount": 2161 },
+                { "date": "2026-07-21", "weekday": 2, "contributionCount": 3212 },
+                { "date": "2026-07-22", "weekday": 3, "contributionCount": 12129 },
+                { "date": "2026-07-23", "weekday": 4, "contributionCount": 2160 },
+                { "date": "2026-07-24", "weekday": 5, "contributionCount": 1458 },
+                { "date": "2026-07-25", "weekday": 6, "contributionCount": 425 }
+              ]
+            },
+            {
+              "contributionDays": [
+                { "date": "2026-07-26", "weekday": 0, "contributionCount": 8868 },
+                { "date": "2026-07-27", "weekday": 1, "contributionCount": 4996 },
+                { "date": "2026-07-28", "weekday": 2, "contributionCount": 0 },
+                { "date": "2026-07-29", "weekday": 3, "contributionCount": 4890 },
+                { "date": "2026-07-30", "weekday": 4, "contributionCount": 454 },
+                { "date": "2026-07-31", "weekday": 5, "contributionCount": 3901 },
+                { "date": "2026-08-01", "weekday": 6, "contributionCount": 5239 }
+              ]
+            },
+            {
+              "contributionDays": [
+                { "date": "2026-08-02", "weekday": 0, "contributionCount": 2955 },
+                { "date": "2026-08-03", "weekday": 1, "contributionCount": 2458 },
+                { "date": "2026-08-04", "weekday": 2, "contributionCount": 2555 },
+                { "date": "2026-08-05", "weekday": 3, "contributionCount": 6607 },
+                { "date": "2026-08-06", "weekday": 4, "contributionCount": 843 },
+                { "date": "2026-08-07", "weekday": 5, "contributionCount": 864 },
+                { "date": "2026-08-08", "weekday": 6, "contributionCount": 386 }
+              ]
+            },
+            {
+              "contributionDays": [
+                { "date": "2026-08-09", "weekday": 0, "contributionCount": 3006 },
+                { "date": "2026-08-10", "weekday": 1, "contributionCount": 625 },
+                { "date": "2026-08-11", "weekday": 2, "contributionCount": 15813 },
+                { "date": "2026-08-12", "weekday": 3, "contributionCount": 13118 },
+                { "date": "2026-08-13", "weekday": 4, "contributionCount": 3329 },
+                { "date": "2026-08-14", "weekday": 5, "contributionCount": 512 },
+                { "date": "2026-08-15", "weekday": 6, "contributionCount": 1114 }
+              ]
+            },
+            {
+              "contributionDays": [
+                { "date": "2026-08-16", "weekday": 0, "contributionCount": 0 },
+                { "date": "2026-08-17", "weekday": 1, "contributionCount": 0 },
+                { "date": "2026-08-18", "weekday": 2, "contributionCount": 452 },
+                { "date": "2026-08-19", "weekday": 3, "contributionCount": 4416 },
+                { "date": "2026-08-20", "weekday": 4, "contributionCount": 6039 },
+                { "date": "2026-08-21", "weekday": 5, "contributionCount": 2420 },
+                { "date": "2026-08-22", "weekday": 6, "contributionCount": 5178 }
+              ]
+            },
+            {
+              "contributionDays": [
+                { "date": "2026-08-23", "weekday": 0, "contributionCount": 0 },
+                { "date": "2026-08-24", "weekday": 1, "contributionCount": 3441 },
+                { "date": "2026-08-25", "weekday": 2, "contributionCount": 293 },
+                { "date": "2026-08-26", "weekday": 3, "contributionCount": 342 },
+                { "date": "2026-08-27", "weekday": 4, "contributionCount": 7812 },
+                { "date": "2026-08-28", "weekday": 5, "contributionCount": 8392 },
+                { "date": "2026-08-29", "weekday": 6, "contributionCount": 5156 }
+              ]
+            },
+            {
+              "contributionDays": [
+                { "date": "2026-08-30", "weekday": 0, "contributionCount": 10610 },
+                { "date": "2026-08-31", "weekday": 1, "contributionCount": 0 },
+                { "date": "2026-09-01", "weekday": 2, "contributionCount": 3222 },
+                { "date": "2026-09-02", "weekday": 3, "contributionCount": 7635 },
+                { "date": "2026-09-03", "weekday": 4, "contributionCount": 169 },
+                { "date": "2026-09-04", "weekday": 5, "contributionCount": 4827 },
+                { "date": "2026-09-05", "weekday": 6, "contributionCount": 187 }
+              ]
+            },
+            {
+              "contributionDays": [
+                { "date": "2026-09-06", "weekday": 0, "contributionCount": 7050 },
+                { "date": "2026-09-07", "weekday": 1, "contributionCount": 4435 },
+                { "date": "2026-09-08", "weekday": 2, "contributionCount": 926 },
+                { "date": "2026-09-09", "weekday": 3, "contributionCount": 2252 },
+                { "date": "2026-09-10", "weekday": 4, "contributionCount": 210 },
+                { "date": "2026-09-11", "weekday": 5, "contributionCount": 6982 },
+                { "date": "2026-09-12", "weekday": 6, "contributionCount": 3244 }
+              ]
+            },
+            {
+              "contributionDays": [
+                { "date": "2026-09-13", "weekday": 0, "contributionCount": 7646 },
+                { "date": "2026-09-14", "weekday": 1, "contributionCount": 978 },
+                { "date": "2026-09-15", "weekday": 2, "contributionCount": 2394 },
+                { "date": "2026-09-16", "weekday": 3, "contributionCount": 7114 },
+                { "date": "2026-09-17", "weekday": 4, "contributionCount": 3724 },
+                { "date": "2026-09-18", "weekday": 5, "contributionCount": 6880 },
+                { "date": "2026-09-19", "weekday": 6, "contributionCount": 0 }
+              ]
+            },
+            {
+              "contributionDays": [
+                { "date": "2026-09-20", "weekday": 0, "contributionCount": 1679 },
+                { "date": "2026-09-21", "weekday": 1, "contributionCount": 1400 },
+                { "date": "2026-09-22", "weekday": 2, "contributionCount": 495 },
+                { "date": "2026-09-23", "weekday": 3, "contributionCount": 1922 },
+                { "date": "2026-09-24", "weekday": 4, "contributionCount": 7046 },
+                { "date": "2026-09-25", "weekday": 5, "contributionCount": 1785 },
+                { "date": "2026-09-26", "weekday": 6, "contributionCount": 3261 }
+              ]
+            },
+            {
+              "contributionDays": [
+                { "date": "2026-09-27", "weekday": 0, "contributionCount": 2568 },
+                { "date": "2026-09-28", "weekday": 1, "contributionCount": 3447 },
+                { "date": "2026-09-29", "weekday": 2, "contributionCount": 2756 },
+                { "date": "2026-09-30", "weekday": 3, "contributionCount": 1334 },
+                { "date": "2026-10-01", "weekday": 4, "contributionCount": 6562 },
+                { "date": "2026-10-02", "weekday": 5, "contributionCount": 4004 },
+                { "date": "2026-10-03", "weekday": 6, "contributionCount": 1011 }
+              ]
+            },
+            {
+              "contributionDays": [
+                { "date": "2026-10-04", "weekday": 0, "contributionCount": 0 },
+                { "date": "2026-10-05", "weekday": 1, "contributionCount": 1169 },
+                { "date": "2026-10-06", "weekday": 2, "contributionCount": 4603 },
+                { "date": "2026-10-07", "weekday": 3, "contributionCount": 575 },
+                { "date": "2026-10-08", "weekday": 4, "contributionCount": 227 },
+                { "date": "2026-10-09", "weekday": 5, "contributionCount": 8928 },
+                { "date": "2026-10-10", "weekday": 6, "contributionCount": 2792 }
+              ]
+            },
+            {
+              "contributionDays": [
+                { "date": "2026-10-11", "weekday": 0, "contributionCount": 9368 },
+                { "date": "2026-10-12", "weekday": 1, "contributionCount": 0 },
+                { "date": "2026-10-13", "weekday": 2, "contributionCount": 9064 },
+                { "date": "2026-10-14", "weekday": 3, "contributionCount": 614 },
+                { "date": "2026-10-15", "weekday": 4, "contributionCount": 703 },
+                { "date": "2026-10-16", "weekday": 5, "contributionCount": 819 },
+                { "date": "2026-10-17", "weekday": 6, "contributionCount": 2897 }
+              ]
+            },
+            {
+              "contributionDays": [
+                { "date": "2026-10-18", "weekday": 0, "contributionCount": 1732 },
+                { "date": "2026-10-19", "weekday": 1, "contributionCount": 8541 },
+                { "date": "2026-10-20", "weekday": 2, "contributionCount": 1893 },
+                { "date": "2026-10-21", "weekday": 3, "contributionCount": 1351 },
+                { "date": "2026-10-22", "weekday": 4, "contributionCount": 3004 },
+                { "date": "2026-10-23", "weekday": 5, "contributionCount": 2360 },
+                { "date": "2026-10-24", "weekday": 6, "contributionCount": 6536 }
+              ]
+            },
+            {
+              "contributionDays": [
+                { "date": "2026-10-25", "weekday": 0, "contributionCount": 5721 },
+                { "date": "2026-10-26", "weekday": 1, "contributionCount": 980 },
+                { "date": "2026-10-27", "weekday": 2, "contributionCount": 2642 },
+                { "date": "2026-10-28", "weekday": 3, "contributionCount": 1159 },
+                { "date": "2026-10-29", "weekday": 4, "contributionCount": 1993 },
+                { "date": "2026-10-30", "weekday": 5, "contributionCount": 1395 },
+                { "date": "2026-10-31", "weekday": 6, "contributionCount": 0 }
+              ]
+            },
+            {
+              "contributionDays": [
+                { "date": "2026-11-01", "weekday": 0, "contributionCount": 42 },
+                { "date": "2026-11-02", "weekday": 1, "contributionCount": 8076 },
+                { "date": "2026-11-03", "weekday": 2, "contributionCount": 1760 },
+                { "date": "2026-11-04", "weekday": 3, "contributionCount": 1817 },
+                { "date": "2026-11-05", "weekday": 4, "contributionCount": 2307 },
+                { "date": "2026-11-06", "weekday": 5, "contributionCount": 1707 },
+                { "date": "2026-11-07", "weekday": 6, "contributionCount": 3799 }
+              ]
+            },
+            {
+              "contributionDays": [
+                { "date": "2026-11-08", "weekday": 0, "contributionCount": 5763 },
+                { "date": "2026-11-09", "weekday": 1, "contributionCount": 6767 },
+                { "date": "2026-11-10", "weekday": 2, "contributionCount": 640 },
+                { "date": "2026-11-11", "weekday": 3, "contributionCount": 6631 },
+                { "date": "2026-11-12", "weekday": 4, "contributionCount": 11641 },
+                { "date": "2026-11-13", "weekday": 5, "contributionCount": 2583 },
+                { "date": "2026-11-14", "weekday": 6, "contributionCount": 2252 }
+              ]
+            },
+            {
+              "contributionDays": [
+                { "date": "2026-11-15", "weekday": 0, "contributionCount": 520 },
+                { "date": "2026-11-16", "weekday": 1, "contributionCount": 5349 },
+                { "date": "2026-11-17", "weekday": 2, "contributionCount": 6052 },
+                { "date": "2026-11-18", "weekday": 3, "contributionCount": 4424 },
+                { "date": "2026-11-19", "weekday": 4, "contributionCount": 0 },
+                { "date": "2026-11-20", "weekday": 5, "contributionCount": 10066 },
+                { "date": "2026-11-21", "weekday": 6, "contributionCount": 702 }
+              ]
+            },
+            {
+              "contributionDays": [
+                { "date": "2026-11-22", "weekday": 0, "contributionCount": 1870 },
+                { "date": "2026-11-23", "weekday": 1, "contributionCount": 5728 },
+                { "date": "2026-11-24", "weekday": 2, "contributionCount": 1441 },
+                { "date": "2026-11-25", "weekday": 3, "contributionCount": 1424 },
+                { "date": "2026-11-26", "weekday": 4, "contributionCount": 3270 },
+                { "date": "2026-11-27", "weekday": 5, "contributionCount": 493 },
+                { "date": "2026-11-28", "weekday": 6, "contributionCount": 4525 }
+              ]
+            },
+            {
+              "contributionDays": [
+                { "date": "2026-11-29", "weekday": 0, "contributionCount": 885 },
+                { "date": "2026-11-30", "weekday": 1, "contributionCount": 1763 },
+                { "date": "2026-12-01", "weekday": 2, "contributionCount": 1403 },
+                { "date": "2026-12-02", "weekday": 3, "contributionCount": 5684 },
+                { "date": "2026-12-03", "weekday": 4, "contributionCount": 8936 },
+                { "date": "2026-12-04", "weekday": 5, "contributionCount": 2597 },
+                { "date": "2026-12-05", "weekday": 6, "contributionCount": 777 }
+              ]
+            },
+            {
+              "contributionDays": [
+                { "date": "2026-12-06", "weekday": 0, "contributionCount": 157 },
+                { "date": "2026-12-07", "weekday": 1, "contributionCount": 3017 },
+                { "date": "2026-12-08", "weekday": 2, "contributionCount": 0 },
+                { "date": "2026-12-09", "weekday": 3, "contributionCount": 6284 },
+                { "date": "2026-12-10", "weekday": 4, "contributionCount": 14280 },
+                { "date": "2026-12-11", "weekday": 5, "contributionCount": 1244 },
+                { "date": "2026-12-12", "weekday": 6, "contributionCount": 860 }
+              ]
+            },
+            {
+              "contributionDays": [
+                { "date": "2026-12-13", "weekday": 0, "contributionCount": 968 },
+                { "date": "2026-12-14", "weekday": 1, "contributionCount": 2891 },
+                { "date": "2026-12-15", "weekday": 2, "contributionCount": 1332 },
+                { "date": "2026-12-16", "weekday": 3, "contributionCount": 3101 },
+                { "date": "2026-12-17", "weekday": 4, "contributionCount": 1216 },
+                { "date": "2026-12-18", "weekday": 5, "contributionCount": 819 },
+                { "date": "2026-12-19", "weekday": 6, "contributionCount": 85 }
+              ]
+            },
+            {
+              "contributionDays": [
+                { "date": "2026-12-20", "weekday": 0, "contributionCount": 1153 },
+                { "date": "2026-12-21", "weekday": 1, "contributionCount": 806 },
+                { "date": "2026-12-22", "weekday": 2, "contributionCount": 1029 },
+                { "date": "2026-12-23", "weekday": 3, "contributionCount": 1051 },
+                { "date": "2026-12-24", "weekday": 4, "contributionCount": 2882 },
+                { "date": "2026-12-25", "weekday": 5, "contributionCount": 3535 },
+                { "date": "2026-12-26", "weekday": 6, "contributionCount": 3377 }
+              ]
+            },
+            {
+              "contributionDays": [
+                { "date": "2026-12-27", "weekday": 0, "contributionCount": 0 },
+                { "date": "2026-12-28", "weekday": 1, "contributionCount": 948 },
+                { "date": "2026-12-29", "weekday": 2, "contributionCount": 7479 },
+                { "date": "2026-12-30", "weekday": 3, "contributionCount": 702 },
+                { "date": "2026-12-31", "weekday": 4, "contributionCount": 2390 }
+              ]
+            }
+          ]
+        },
+        "commitContributionsByRepository": [
+          {
+            "contributions": {
+              "totalCount": 242958
+            },
+            "repository": {
+              "nameWithOwner": "fixture-stress/an-extremely-long-repository-name-that-keeps-going-for-layout-and-text-fitting-tests",
+              "url": "https://github.com/fixture-stress/an-extremely-long-repository-name-that-keeps-going-for-layout-and-text-fitting-tests",
+              "isPrivate": false,
+              "isFork": false,
+              "stargazerCount": 1234567,
+              "primaryLanguage": {
+                "name": "TypeScript",
+                "color": "#3178c6"
+              },
+              "languages": {
+                "totalSize": 16343580,
+                "edges": [
+                  {
+                    "size": 7428900,
+                    "node": {
+                      "name": "TypeScript",
+                      "color": "#3178c6"
+                    }
+                  },
+                  {
+                    "size": 990520,
+                    "node": {
+                      "name": "C",
+                      "color": "#555555"
+                    }
+                  },
+                  {
+                    "size": 990520,
+                    "node": {
+                      "name": "C++",
+                      "color": "#f34b7d"
+                    }
+                  },
+                  {
+                    "size": 990520,
+                    "node": {
+                      "name": "Go",
+                      "color": "#00ADD8"
+                    }
+                  },
+                  {
+                    "size": 990520,
+                    "node": {
+                      "name": "Java",
+                      "color": "#b07219"
+                    }
+                  },
+                  {
+                    "size": 990520,
+                    "node": {
+                      "name": "Kotlin",
+                      "color": "#A97BFF"
+                    }
+                  },
+                  {
+                    "size": 990520,
+                    "node": {
+                      "name": "Python",
+                      "color": "#3572A5"
+                    }
+                  },
+                  {
+                    "size": 990520,
+                    "node": {
+                      "name": "Ruby",
+                      "color": "#701516"
+                    }
+                  },
+                  {
+                    "size": 990520,
+                    "node": {
+                      "name": "Rust",
+                      "color": "#dea584"
+                    }
+                  },
+                  {
+                    "size": 990520,
+                    "node": {
+                      "name": "Swift",
+                      "color": "#F05138"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "contributions": {
+              "totalCount": 242957
+            },
+            "repository": {
+              "nameWithOwner": "fixture-stress/mono",
+              "url": "https://github.com/fixture-stress/mono",
+              "isPrivate": false,
+              "isFork": false,
+              "stargazerCount": 987654,
+              "primaryLanguage": {
+                "name": "Rust",
+                "color": "#dea584"
+              },
+              "languages": {
+                "totalSize": 18683040,
+                "edges": [
+                  {
+                    "size": 12143976,
+                    "node": {
+                      "name": "Rust",
+                      "color": "#dea584"
+                    }
+                  },
+                  {
+                    "size": 2802456,
+                    "node": {
+                      "name": "Go",
+                      "color": "#00ADD8"
+                    }
+                  },
+                  {
+                    "size": 2802456,
+                    "node": {
+                      "name": "Python",
+                      "color": "#3572A5"
+                    }
+                  },
+                  {
+                    "size": 934152,
+                    "node": {
+                      "name": "Shell",
+                      "color": "#89e051"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "contributions": {
+              "totalCount": 242957
+            },
+            "repository": {
+              "nameWithOwner": "fixture-stress/zoo",
+              "url": "https://github.com/fixture-stress/zoo",
+              "isPrivate": false,
+              "isFork": false,
+              "stargazerCount": 54321,
+              "primaryLanguage": {
+                "name": "Python",
+                "color": "#3572A5"
+              },
+              "languages": {
+                "totalSize": 16077800,
+                "edges": [
+                  {
+                    "size": 3215560,
+                    "node": {
+                      "name": "Python",
+                      "color": "#3572A5"
+                    }
+                  },
+                  {
+                    "size": 2572448,
+                    "node": {
+                      "name": "C",
+                      "color": "#555555"
+                    }
+                  },
+                  {
+                    "size": 2572448,
+                    "node": {
+                      "name": "C++",
+                      "color": "#f34b7d"
+                    }
+                  },
+                  {
+                    "size": 2572448,
+                    "node": {
+                      "name": "Go",
+                      "color": "#00ADD8"
+                    }
+                  },
+                  {
+                    "size": 1607780,
+                    "node": {
+                      "name": "Java",
+                      "color": "#b07219"
+                    }
+                  },
+                  {
+                    "size": 1607780,
+                    "node": {
+                      "name": "Ruby",
+                      "color": "#701516"
+                    }
+                  },
+                  {
+                    "size": 964668,
+                    "node": {
+                      "name": "Kotlin",
+                      "color": "#A97BFF"
+                    }
+                  },
+                  {
+                    "size": 964668,
+                    "node": {
+                      "name": "Swift",
+                      "color": "#F05138"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "contributions": {
+              "totalCount": 182218
+            },
+            "repository": {
+              "nameWithOwner": "fixture-stress/legacy",
+              "url": "https://github.com/fixture-stress/legacy",
+              "isPrivate": false,
+              "isFork": false,
+              "stargazerCount": 1000,
+              "primaryLanguage": {
+                "name": "Java",
+                "color": "#b07219"
+              },
+              "languages": {
+                "totalSize": 38813700,
+                "edges": [
+                  {
+                    "size": 19406850,
+                    "node": {
+                      "name": "Java",
+                      "color": "#b07219"
+                    }
+                  },
+                  {
+                    "size": 11644110,
+                    "node": {
+                      "name": "Ruby",
+                      "color": "#701516"
+                    }
+                  },
+                  {
+                    "size": 7762740,
+                    "node": {
+                      "name": "Roff Manpage",
+                      "color": null
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "pullRequestReviewContributionsByRepository": []
+      }
+    },
+    "mergedPRs": {
+      "issueCount": 54734
+    }
+  }
+}

@@ -19,7 +19,10 @@
     "test:e2e": "playwright test --pass-with-no-tests",
     "check:years": "tsx scripts/check-year-literals.ts",
     "format": "prettier --write \"{app,src,scripts,tests}/**/*.{ts,tsx,mts,css}\" \"*.{ts,mjs}\"",
-    "verify": "pnpm lint && pnpm typecheck && pnpm test && pnpm check:years"
+    "verify": "pnpm lint && pnpm typecheck && pnpm test && pnpm check:years",
+    "fixtures:gen": "tsx scripts/gen-fixtures.ts",
+    "calibrate": "tsx scripts/calibrate.ts",
+    "coverage:core": "vitest run --coverage --coverage.provider=v8 --coverage.include=src/core/** --coverage.thresholds.lines=95"
   },
   "dependencies": {
     "motion": "15.0.2",
@@ -36,6 +39,7 @@
     "@types/node": "24.19.5",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
+    "@vitest/coverage-v8": "5.1.2",
     "eslint": "9.39.5",
     "eslint-config-next": "16.5.1",
     "prettier": "3.10.2",

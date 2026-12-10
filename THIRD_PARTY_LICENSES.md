@@ -42,6 +42,7 @@ self-hosted image optimization) are governed by their own licenses.
 | `typescript` | Apache-2.0 |
 | `eslint`, `@eslint/js`, `eslint-config-next`, `typescript-eslint` | MIT |
 | `vitest` | MIT |
+| `@vitest/coverage-v8` | MIT |
 | `@playwright/test` | Apache-2.0 |
 | `prettier` | MIT |
 | `tsx` | MIT |
