@@ -1,0 +1,48 @@
+{
+  "name": "gitreel",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Your year on GitHub, as a shareable video. Open source, no accounts, no tracking.",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@12.23.0",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint --max-warnings=0 .",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test --pass-with-no-tests",
+    "check:years": "tsx scripts/check-year-literals.ts",
+    "format": "prettier --write \"{app,src,scripts,tests}/**/*.{ts,tsx,mts,css}\" \"*.{ts,mjs}\"",
+    "verify": "pnpm lint && pnpm typecheck && pnpm test && pnpm check:years"
+  },
+  "dependencies": {
+    "motion": "15.0.2",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "0.0.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.5",
+    "@playwright/test": "1.65.2",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.1",
+    "prettier": "3.10.2",
+    "tailwindcss": "4.3.5",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.75.0",
+    "vitest": "5.1.2"
+  }
+}

@@ -1,0 +1,48 @@
+# Third-party licenses
+
+GitReel's own code is MIT-licensed (see [LICENSE](LICENSE)). It ships or depends on
+the third-party components below, each under its own license. Only permissive
+licenses are accepted (MIT, ISC, BSD, Apache-2.0, and MPL-2.0 for unmodified files);
+every new dependency gets a section here.
+
+## Fonts
+
+All fonts are self-hosted from `public/fonts/` as static instances (woff2 for the web,
+ttf for Open Graph images). They remain under the **SIL Open Font License 1.1**; the
+full license text and copyright notices are in [`public/fonts/OFL.txt`](public/fonts/OFL.txt).
+The `.ttf` files are the static instances from the Google Fonts family downloads, unmodified.
+The `.woff2` files are the same instances subset to Latin + Latin Extended with fontTools
+(`pyftsubset`, all layout features kept); the font names are unchanged. The fonts are
+not sold by themselves.
+
+| Family | Weights | Files | License | Upstream |
+|---|---|---|---|---|
+| Bricolage Grotesque | 700, 800 | `BricolageGrotesque-{Bold,ExtraBold}.{woff2,ttf}` | OFL-1.1 | https://github.com/ateliertriay/bricolage |
+| Geist (Sans) | 400, 500, 600 | `Geist-{Regular,Medium,SemiBold}.{woff2,ttf}` | OFL-1.1 | https://github.com/vercel/geist-font |
+| Geist Mono | 500 | `GeistMono-Medium.{woff2,ttf}` | OFL-1.1 | https://github.com/vercel/geist-font |
+
+## Runtime dependencies
+
+| Package | Use | License |
+|---|---|---|
+| `next` | framework (App Router, `next/font`, `next/og`) | MIT |
+| `react`, `react-dom` | UI | MIT |
+| `motion` (with `framer-motion`, `motion-dom`, `motion-utils`) | DOM chrome animation | MIT |
+| `zod` | schema validation | MIT |
+| `server-only` | server/client boundary guard | MIT |
+
+Packages that Next.js itself bundles or depends on (for example `sharp`/libvips for
+self-hosted image optimization) are governed by their own licenses.
+
+## Build and development tools (not shipped to browsers)
+
+| Package | License |
+|---|---|
+| `tailwindcss`, `@tailwindcss/postcss` (generated CSS includes Tailwind's preflight, MIT) | MIT |
+| `typescript` | Apache-2.0 |
+| `eslint`, `@eslint/js`, `eslint-config-next`, `typescript-eslint` | MIT |
+| `vitest` | MIT |
+| `@playwright/test` | Apache-2.0 |
+| `prettier` | MIT |
+| `tsx` | MIT |
+| `@types/node`, `@types/react`, `@types/react-dom` | MIT |
