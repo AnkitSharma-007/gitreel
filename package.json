@@ -22,7 +22,9 @@
     "verify": "pnpm lint && pnpm typecheck && pnpm test && pnpm check:years",
     "fixtures:gen": "tsx scripts/gen-fixtures.ts",
     "calibrate": "tsx scripts/calibrate.ts",
-    "coverage:core": "vitest run --coverage --coverage.provider=v8 --coverage.include=src/core/** --coverage.thresholds.lines=95"
+    "coverage:core": "vitest run --coverage --coverage.provider=v8 --coverage.include=src/core/** --coverage.thresholds.lines=95",
+    "github:check": "tsx --conditions=react-server scripts/github-check.ts",
+    "fixtures:capture": "tsx --conditions=react-server scripts/capture-fixture.ts"
   },
   "dependencies": {
     "@lottiefiles/dotlottie-web": "0.83.2",

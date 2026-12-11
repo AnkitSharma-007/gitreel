@@ -12,7 +12,6 @@ import {
   realSleep,
   SIMULATED_UPSTREAM_DELAY_MS,
 } from '@/server/github/fixture-source';
-import { LiveGitHubSource } from '@/server/github/live-source';
 
 const dir = fileURLToPath(new URL('../../../fixtures/github/', import.meta.url));
 const tokens: TokenProvider = {
@@ -146,13 +145,5 @@ describe('FixtureSource', () => {
     expect(await codeOf(broken.fetchRaw('fixture-x', fixtureYear, tokens))).toBe('other: EACCES');
     await codeOf(broken.fetchRaw('fixture-x', fixtureYear, tokens));
     expect(calls).toBe(2); // failed reads are not cached
-  });
-});
-
-describe('LiveGitHubSource stub', () => {
-  it('throws until P04 implements it', async () => {
-    const live = new LiveGitHubSource();
-    expect(live.kind).toBe('live');
-    await expect(live.fetchRaw()).rejects.toThrow('not implemented (P04)');
   });
 });
