@@ -33,6 +33,8 @@ not sold by themselves.
 | `three` | WebGL2 GPU layer and post-processing | MIT |
 | `@lottiefiles/dotlottie-web` (bundles the ThorVG-based `dotlottie-player.wasm`, served from our own origin) | Lottie layer | MIT |
 | `mediabunny` | MP4 muxing and AAC demuxing (used unmodified; source at https://github.com/Vanilagy/mediabunny) | MPL-2.0 |
+| `@upstash/redis` (with `uncrypto`) | server-side cache on Upstash Redis REST (SDK telemetry disabled) | MIT |
+| `@upstash/ratelimit` (with `@upstash/core-analytics`) | per-IP limit on uncached lookups (server only; analytics disabled) | MIT |
 
 Packages that Next.js itself bundles or depends on (for example `sharp`/libvips for
 self-hosted image optimization) are governed by their own licenses.
