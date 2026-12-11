@@ -4,7 +4,10 @@ const PORT = Number(process.env.PORT ?? 3000);
 const baseURL = `http://localhost:${PORT}`;
 
 export default defineConfig({
-  testDir: './tests/e2e',
+  // Browser harness tests (golden frames, parity, export). Unit tests run in Vitest.
+  testDir: './tests',
+  testIgnore: ['unit/**'],
+  testMatch: '**/*.spec.ts',
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 1 : 0,

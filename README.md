@@ -41,7 +41,7 @@ calls and no GitHub API quota used.
 | `pnpm lint` | ESLint, including import-boundary rules |
 | `pnpm typecheck` | Route type generation + `tsc --noEmit` |
 | `pnpm test` | Unit tests (Vitest) |
-| `pnpm test:e2e` | End-to-end tests (Playwright, Google Chrome channel) |
+| `pnpm test:browser` | Browser harness tests (Playwright, Google Chrome channel) |
 | `pnpm check:years` | Fails on hardcoded years outside `src/config/app.ts` |
 | `pnpm verify` | lint + typecheck + test + check:years (what CI runs, plus `pnpm build`) |
 

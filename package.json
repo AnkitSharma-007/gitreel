@@ -16,7 +16,7 @@
     "lint": "eslint --max-warnings=0 .",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
-    "test:e2e": "playwright test --pass-with-no-tests",
+    "test:browser": "playwright test --pass-with-no-tests",
     "check:years": "tsx scripts/check-year-literals.ts",
     "format": "prettier --write \"{app,src,scripts,tests}/**/*.{ts,tsx,mts,css}\" \"*.{ts,mjs}\"",
     "verify": "pnpm lint && pnpm typecheck && pnpm test && pnpm check:years",
@@ -29,7 +29,9 @@
     "music:compose": "node scripts/music/compose.ts",
     "music:encode": "bash scripts/encode-audio.sh",
     "music:check": "node scripts/music/check.ts",
-    "music:cues": "node scripts/music/cue-sheet.ts"
+    "music:cues": "node scripts/music/cue-sheet.ts",
+    "scenes:frames": "tsx scripts/scenes-frames.ts",
+    "golden:update": "UPDATE_GOLDEN=1 playwright test --grep @golden"
   },
   "dependencies": {
     "@lottiefiles/dotlottie-web": "0.83.2",
