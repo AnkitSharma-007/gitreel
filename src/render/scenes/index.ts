@@ -8,12 +8,16 @@
 import type { SceneId } from '../timeline';
 import type { SceneModule, SceneRegistry } from '../types';
 import { PLACEHOLDER_SCENES } from './_placeholder';
+import { opener } from './01-opener';
+import { heatwave } from './02-heatwave';
+import { streak } from './03-streak';
+import { stack } from './04-stack';
 
 export const SCENE_REGISTRY: SceneRegistry = Object.freeze({
-  opener: PLACEHOLDER_SCENES.opener, // P13: 01-opener.ts
-  heatwave: PLACEHOLDER_SCENES.heatwave, // P13: 02-heatwave.ts
-  streak: PLACEHOLDER_SCENES.streak, // P13: 03-streak.ts
-  stack: PLACEHOLDER_SCENES.stack, // P13: 04-stack.ts
+  opener: opener as SceneModule, // P13: 01-opener.ts
+  heatwave: heatwave as SceneModule, // P13: 02-heatwave.ts
+  streak: streak as SceneModule, // P13: 03-streak.ts
+  stack: stack as SceneModule, // P13: 04-stack.ts
   impact: PLACEHOLDER_SCENES.impact, // P14: 05-impact.ts
   archetype: PLACEHOLDER_SCENES.archetype, // P14: 06-archetype.ts
   finale: PLACEHOLDER_SCENES.finale, // P14: 07-finale.ts
