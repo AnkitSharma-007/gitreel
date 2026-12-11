@@ -20,6 +20,10 @@ const WINDOWS = [
   { id: 'heatwave', start: 3, end: 9 },
   { id: 'streak', start: 9, end: 13 },
   { id: 'stack', start: 13, end: 17 },
+  // P14 (scenes 5–7).
+  { id: 'impact', start: 17, end: 21 },
+  { id: 'archetype', start: 21, end: 25 },
+  { id: 'finale', start: 25, end: 28 },
 ];
 
 test.describe.configure({ mode: 'serial' });
