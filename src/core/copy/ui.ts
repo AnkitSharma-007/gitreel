@@ -108,6 +108,12 @@ export const UI = {
     },
     /** Note shown when stale cached data is served during a GitHub problem. */
     stale: (date: string) => `Showing data from ${date}. Fresh numbers are on the way.`,
+    /** Generic 404 for unknown routes (P11). */
+    pageNotFound: {
+      title: 'This page doesn’t exist',
+      body: 'Look up a GitHub username to see their year in code.',
+      action: 'Go to the start',
+    },
   },
 
   story: {
@@ -125,6 +131,15 @@ export const UI = {
     replay: 'Watch again',
     makeYours: 'Make your own',
     roleDescription: 'story',
+    // Added by P11 (story chrome).
+    /** Accessible name of the story region. */
+    regionLabel: (login: string) => `@${login}’s year in code`,
+    /** Progress-bar seek buttons. */
+    sceneOf: (index: number, total: number) => `Scene ${index} of ${total}`,
+    previewLandscape: 'Preview 16:9',
+    previewPortrait: 'Back to 9:16',
+    /** Toast after the GPU context was lost twice (the story continues in the Lite look). */
+    liteFallback: 'Switched to a lighter look for this device.',
   },
 
   inAppBrowser: {

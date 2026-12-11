@@ -1,45 +1,56 @@
 /**
- * TEMPORARY debug view (P05): shows the raw `WrappedStats` JSON or the error code.
- * P11 replaces this file with the real story page.
+ * `/[username]`: the story page (plan §1.2, Phase 4).
  *
- * Redirects (308) to the canonical login case returned by GitHub.
+ * - RSC: `WrappedService.get` → `WrappedStats` inlined into the payload (no client fetch).
+ * - Canonical case: 308 to GitHub's spelling of the login.
+ * - ISR for every path at runtime (`generateStaticParams` → `[]`, 12 h revalidate, a
+ *   cost guard from §10.4). Request-time APIs (`headers()`, `searchParams`) are not used,
+ *   so the per-IP limiter applies to `/api/wrapped` only; `?tone=` is read on the client.
+ * - Transient failures (`RATE_LIMITED`, `UPSTREAM_*`) are thrown so ISR never caches
+ *   them; `error.tsx` shows the matching state from the error digest.
  */
 import type { Route } from 'next';
-import { headers } from 'next/headers';
 import { permanentRedirect } from 'next/navigation';
-import { clientIpFrom } from '@/server/ratelimit';
+import { Suspense } from 'react';
+import { StateView } from '@/components/states/StateView';
+import { isTransientOutcome, outcomeOf, transientError } from '@/components/states/outcome';
+import { StorySkeleton } from '@/components/story/StorySkeleton';
+import { WrappedExperience } from '@/components/story/WrappedExperience';
 import { getWrappedService } from '@/server/wrapped-service';
 
+export const revalidate = 43200;
 export const maxDuration = 15;
 
-export default async function WrappedDebugPage({ params }: PageProps<'/[username]'>) {
-  const { username } = await params;
-  const result = await getWrappedService().get(username, {
-    clientIp: clientIpFrom(await headers()),
-  });
+export function generateStaticParams(): { username: string }[] {
+  return [];
+}
+
+function decodeSegment(s: string): string {
+  try {
+    return decodeURIComponent(s);
+  } catch {
+    return s;
+  }
+}
+
+export default async function UserPage({ params }: PageProps<'/[username]'>) {
+  const username = decodeSegment((await params).username);
+  const result = await getWrappedService().get(username);
 
   if (result.ok && result.login !== username) {
     permanentRedirect(`/${encodeURIComponent(result.login)}` as Route);
   }
 
-  return (
-    <main className="mx-auto flex max-w-3xl flex-col gap-4 px-6 py-10">
-      <header className="flex flex-wrap items-baseline gap-3">
-        <h1 className="font-display text-3xl font-extrabold tracking-tight">{result.login}</h1>
-        <span className="text-paper-64 font-mono text-sm">debug view · cache: {result.cache}</span>
-      </header>
-      {result.ok ? (
-        <pre className="bg-ink-900 overflow-x-auto rounded-xl p-4 font-mono text-xs leading-relaxed">
-          {JSON.stringify(result.stats, null, 2)}
-        </pre>
-      ) : (
-        <p className="font-mono text-lg">
-          error: <strong>{result.error.code}</strong>
-          {result.error.retryAfter !== undefined
-            ? ` (retry in ${result.error.retryAfter} s)`
-            : null}
-        </p>
-      )}
-    </main>
-  );
+  const outcome = outcomeOf(result);
+  if (outcome.kind === 'story' || outcome.kind === 'low-activity') {
+    return (
+      <Suspense fallback={<StorySkeleton />}>
+        <WrappedExperience stats={outcome.stats} />
+      </Suspense>
+    );
+  }
+  if (isTransientOutcome(outcome) && !result.ok) {
+    throw transientError(result.error.code, result.error.retryAfter);
+  }
+  return <StateView outcome={outcome} />;
 }
