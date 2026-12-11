@@ -30,6 +30,9 @@ not sold by themselves.
 | `motion` (with `framer-motion`, `motion-dom`, `motion-utils`) | DOM chrome animation | MIT |
 | `zod` | schema validation | MIT |
 | `server-only` | server/client boundary guard | MIT |
+| `three` | WebGL2 GPU layer and post-processing | MIT |
+| `@lottiefiles/dotlottie-web` (bundles the ThorVG-based `dotlottie-player.wasm`, served from our own origin) | Lottie layer | MIT |
+| `mediabunny` | MP4 muxing and AAC demuxing (used unmodified; source at https://github.com/Vanilagy/mediabunny) | MPL-2.0 |
 
 Packages that Next.js itself bundles or depends on (for example `sharp`/libvips for
 self-hosted image optimization) are governed by their own licenses.
@@ -46,4 +49,11 @@ self-hosted image optimization) are governed by their own licenses.
 | `@playwright/test` | Apache-2.0 |
 | `prettier` | MIT |
 | `tsx` | MIT |
-| `@types/node`, `@types/react`, `@types/react-dom` | MIT |
+| `@types/node`, `@types/react`, `@types/react-dom`, `@types/three` | MIT |
+
+## Media assets
+
+| File | Origin | License |
+|---|---|---|
+| `spikes/gpu-encode/assets/spike-badge.json` | Hand-written Lottie test animation (GitReel contributors) | CC0-1.0 |
+| `spikes/gpu-encode/assets/tone-3s.m4a` | Synthetic test tone generated with a local `ffmpeg` (dev tool, not distributed) | CC0-1.0 |
