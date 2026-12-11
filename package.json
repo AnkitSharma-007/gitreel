@@ -31,7 +31,10 @@
     "music:check": "node scripts/music/check.ts",
     "music:cues": "node scripts/music/cue-sheet.ts",
     "scenes:frames": "tsx scripts/scenes-frames.ts",
-    "golden:update": "UPDATE_GOLDEN=1 playwright test --grep @golden"
+    "golden:update": "UPDATE_GOLDEN=1 playwright test --grep @golden",
+    "lottie:build": "tsx scripts/lottie/build.ts",
+    "lottie:preview": "tsx scripts/lottie/preview.ts",
+    "lottie:measure": "LOTTIE_MEASURE=1 playwright test tests/lottie/measure.spec.ts"
   },
   "dependencies": {
     "@lottiefiles/dotlottie-web": "0.83.2",
