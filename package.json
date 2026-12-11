@@ -35,7 +35,9 @@
     "lottie:build": "tsx scripts/lottie/build.ts",
     "lottie:preview": "tsx scripts/lottie/preview.ts",
     "lottie:measure": "LOTTIE_MEASURE=1 playwright test tests/lottie/measure.spec.ts",
-    "luts:gen": "tsx scripts/gen-luts.ts"
+    "luts:gen": "tsx scripts/gen-luts.ts",
+    "verify:mp4": "tsx scripts/verify-mp4.ts",
+    "test:export": "playwright test tests/export"
   },
   "dependencies": {
     "@lottiefiles/dotlottie-web": "0.83.2",
