@@ -2,7 +2,8 @@ import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import type { ReactNode } from 'react';
 
-import { APP_NAME, getSiteUrl } from '@/config/app';
+import { APP_NAME, getSiteUrl, TARGET_YEAR } from '@/config/app';
+import { UI } from '@/core/copy';
 import { THEME_COLOR } from '@/config/tokens';
 
 import './globals.css';
@@ -37,10 +38,18 @@ const geistMono = localFont({
   fallback: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
 });
 
+// Landing metadata and the defaults every route inherits (P16). The share image is
+// `app/opengraph-image.tsx` (also emitted as `twitter:image`).
+const title = UI.meta.title(APP_NAME, TARGET_YEAR);
+const description = UI.meta.description(TARGET_YEAR);
+
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
-  title: APP_NAME,
-  description: 'Your year on GitHub, as a shareable video.',
+  title,
+  description,
+  applicationName: APP_NAME,
+  openGraph: { type: 'website', siteName: APP_NAME, title, description },
+  twitter: { card: 'summary_large_image', title, description },
 };
 
 export const viewport: Viewport = {

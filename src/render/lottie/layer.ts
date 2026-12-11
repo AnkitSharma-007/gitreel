@@ -55,14 +55,28 @@ interface Player {
 
 let dotLottie: Promise<DotLottieModule> | null = null;
 
-/** The dotLottie module, with the WASM pinned to our own origin (no CDN fallback). */
+/**
+ * jsDelivr copy of the WASM for `NEXT_PUBLIC_ASSET_CDN=jsdelivr` (plan §10.5 kill switch).
+ * Keep the version equal to `@lottiefiles/dotlottie-web` in package.json.
+ */
+const JSDELIVR_WASM_URL =
+  'https://cdn.jsdelivr.net/npm/@lottiefiles/dotlottie-web@0.83.2/dist/dotlottie-player.wasm';
+
+/**
+ * The dotLottie module, with the WASM pinned to our own origin, or to the version-pinned
+ * jsDelivr URL when the asset-CDN switch is on (a third-party request, allowed by the CSP
+ * only in that mode). The package's own CDN fallback is never used.
+ */
 function loadDotLottie(): Promise<DotLottieModule> {
   dotLottie ??= import('@lottiefiles/dotlottie-web').then((mod) => {
-    const wasm = new URL(
-      '../../../node_modules/@lottiefiles/dotlottie-web/dist/dotlottie-player.wasm',
-      import.meta.url,
-    );
-    mod.DotLottie.setWasmUrl(wasm.href);
+    const wasm =
+      process.env.NEXT_PUBLIC_ASSET_CDN?.trim() === 'jsdelivr'
+        ? JSDELIVR_WASM_URL
+        : new URL(
+            '../../../node_modules/@lottiefiles/dotlottie-web/dist/dotlottie-player.wasm',
+            import.meta.url,
+          ).href;
+    mod.DotLottie.setWasmUrl(wasm);
     return mod;
   });
   return dotLottie;

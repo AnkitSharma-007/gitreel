@@ -1,3 +1,4 @@
+import { Busy } from './Busy';
 import { InvalidUsername } from './InvalidUsername';
 import { NotFound } from './NotFound';
 import { Organization } from './Organization';
@@ -18,5 +19,7 @@ export function StateView({ outcome, onRetry }: { outcome: StateOutcome; onRetry
       return <RateLimited retryAfter={outcome.retryAfter} onRetry={onRetry} />;
     case 'upstream-error':
       return <UpstreamError onRetry={onRetry} />;
+    case 'busy':
+      return <Busy />;
   }
 }

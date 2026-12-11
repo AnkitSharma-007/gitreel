@@ -20,14 +20,21 @@ export type Outcome =
   | { kind: 'not-found'; login: string; suggestion: string | null }
   | { kind: 'organization'; login: string }
   | { kind: 'rate-limited'; login: string; retryAfter: number }
-  | { kind: 'upstream-error'; login: string; code: 'UPSTREAM_ERROR' | 'UPSTREAM_TIMEOUT' };
+  | { kind: 'upstream-error'; login: string; code: 'UPSTREAM_ERROR' | 'UPSTREAM_TIMEOUT' }
+  /** `FEATURED_ONLY` kill switch (P16): an uncached lookup was refused. */
+  | { kind: 'busy'; login: string };
 
 export type StateOutcome = Exclude<Outcome, { kind: 'story' | 'low-activity' }>;
 
 /** The subset of `WrappedResult` (src/server/wrapped-service.ts) the page needs. */
 export type LookupResult =
   | { ok: true; login: string; stats: WrappedStats }
-  | { ok: false; login: string; error: { code: WrappedErrorCode; retryAfter?: number } };
+  | {
+      ok: false;
+      login: string;
+      error: { code: WrappedErrorCode; retryAfter?: number };
+      busy?: boolean;
+    };
 
 /** Used when a 429 carries no `retryAfter`. */
 export const DEFAULT_RETRY_AFTER = 30;
@@ -56,6 +63,7 @@ export function outcomeOf(result: LookupResult): Outcome {
       ? { kind: 'low-activity', stats: result.stats }
       : { kind: 'story', stats: result.stats };
   }
+  if (result.busy) return { kind: 'busy', login: result.login };
   return errorOutcome(result.login, result.error.code, result.error.retryAfter);
 }
 
@@ -85,12 +93,24 @@ export function errorOutcome(
 
 /** Whether the outcome must not be cached (thrown by the page, see the file comment). */
 export function isTransientOutcome(o: Outcome): boolean {
-  return o.kind === 'rate-limited' || o.kind === 'upstream-error';
+  return o.kind === 'rate-limited' || o.kind === 'upstream-error' || o.kind === 'busy';
 }
 
 // ── Digest transport for transient errors ────────────────────────────────
 
 export const TRANSIENT_DIGEST_PREFIX = 'GITREEL_TRANSIENT';
+/** Digest of the busy error (`FEATURED_ONLY`). */
+export const BUSY_DIGEST = 'GITREEL_BUSY';
+
+/** The error the page throws for a transient outcome (busy, or a transient error code). */
+export function transientErrorFor(
+  outcome: Outcome,
+  error: { code: WrappedErrorCode; retryAfter?: number },
+): Error & { digest: string } {
+  return outcome.kind === 'busy'
+    ? Object.assign(new Error('Busy: featured-only mode'), { digest: BUSY_DIGEST })
+    : transientError(error.code, error.retryAfter);
+}
 
 /** `GITREEL_TRANSIENT;{code};{retryAfter}` (retryAfter may be empty). */
 export function transientDigest(code: WrappedErrorCode, retryAfter?: number): string {
@@ -123,7 +143,9 @@ export function transientError(
  * generic upstream error with a retry.
  */
 export function outcomeFromError(error: unknown, login: string): StateOutcome {
-  const parsed = parseTransientDigest((error as { digest?: unknown } | null)?.digest);
+  const digest = (error as { digest?: unknown } | null)?.digest;
+  if (digest === BUSY_DIGEST) return { kind: 'busy', login };
+  const parsed = parseTransientDigest(digest);
   return parsed
     ? errorOutcome(login, parsed.code, parsed.retryAfter)
     : { kind: 'upstream-error', login, code: 'UPSTREAM_ERROR' };

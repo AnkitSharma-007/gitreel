@@ -41,6 +41,7 @@ import { getCacheStore, wrappedCacheKey } from './cache/index';
 import { SingleFlight, type SingleFlightOptions } from './cache/single-flight';
 import type { CacheStore } from './contracts';
 import { getDataBinding, type DataBinding } from './data-source';
+import { BUSY_RETRY_AFTER, isFeaturedLogin, killSwitchesFromEnv } from './kill-switches';
 import { serverLog, type Logger } from './log';
 import { getRateLimiter, type RateLimiter } from './ratelimit';
 
@@ -69,6 +70,8 @@ export type WrappedResult =
       login: string;
       error: WrappedError;
       cache: Extract<CacheStatus, 'negative' | 'miss' | 'bypass'>;
+      /** Refused by the `FEATURED_ONLY` kill switch (`error` is a `RATE_LIMITED`). */
+      busy?: true;
     };
 
 // ── Cache entries ───────────────────────────────────────────────────────
@@ -233,10 +236,25 @@ export class WrappedService {
 
     const key = wrappedCacheKey(this.year, login);
     const entry = await this.read(key);
+    // `FEATURED_ONLY` kill switch (plan §10.5): cached profiles are still served (stale
+    // ones without a background refresh unless featured); uncached ones never reach GitHub.
+    const featuredOnly = killSwitchesFromEnv().featuredOnly && !isFeaturedLogin(login);
     if (entry) {
       const result = this.fromEntry(entry, login, now);
-      if (result.cache === 'stale') this.scheduleRefresh(login, key, now);
+      if (result.cache === 'stale' && !featuredOnly) this.scheduleRefresh(login, key, now);
       return result;
+    }
+    if (featuredOnly) {
+      return {
+        ok: false,
+        login,
+        error: new WrappedError('RATE_LIMITED', {
+          message: 'featured-only mode',
+          retryAfter: BUSY_RETRY_AFTER,
+        }),
+        cache: 'bypass',
+        busy: true,
+      };
     }
 
     if (options.clientIp && this.limiter) {

@@ -13,7 +13,7 @@ import type { Route } from 'next';
 import { permanentRedirect } from 'next/navigation';
 import { Suspense } from 'react';
 import { StateView } from '@/components/states/StateView';
-import { isTransientOutcome, outcomeOf, transientError } from '@/components/states/outcome';
+import { isTransientOutcome, outcomeOf, transientErrorFor } from '@/components/states/outcome';
 import { StorySkeleton } from '@/components/story/StorySkeleton';
 import { WrappedExperience } from '@/components/story/WrappedExperience';
 import { getWrappedService } from '@/server/wrapped-service';
@@ -50,7 +50,7 @@ export default async function UserPage({ params }: PageProps<'/[username]'>) {
     );
   }
   if (isTransientOutcome(outcome) && !result.ok) {
-    throw transientError(result.error.code, result.error.retryAfter);
+    throw transientErrorFor(outcome, result.error);
   }
   return <StateView outcome={outcome} />;
 }
