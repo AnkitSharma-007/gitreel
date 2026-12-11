@@ -1,0 +1,24 @@
+GitReel soundtrack: music-28s.m4a, music-16s.m4a
+
+These audio files were generated entirely by code: the synthesizer and arrangement in
+scripts/music/compose.ts (and the modules it imports under scripts/music/), rendered to
+WAV and encoded by scripts/encode-audio.sh. No samples, loops or recordings were used.
+Re-create them with:
+
+    pnpm music:compose && pnpm music:encode
+
+CC0 1.0 Universal (CC0-1.0) Public Domain Dedication
+
+To the extent possible under law, the GitReel contributors have waived all copyright
+and related or neighboring rights to these audio files. This work is published from
+the contributors' respective jurisdictions. You can copy, modify, distribute and
+perform the work, even for commercial purposes, all without asking permission.
+
+In no way are the patent or trademark rights of any person affected by CC0, nor are
+the rights that other persons may have in the work or in how the work is used, such as
+publicity or privacy rights. Unless expressly stated otherwise, the people who
+associated a work with this deed make no warranties about the work, and disclaim
+liability for all uses of the work, to the fullest extent permitted by applicable law.
+When using or citing the work, you should not imply endorsement by the authors.
+
+Full legal text: https://creativecommons.org/publicdomain/zero/1.0/legalcode

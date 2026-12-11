@@ -25,7 +25,11 @@
     "coverage:core": "vitest run --coverage --coverage.provider=v8 --coverage.include=src/core/** --coverage.thresholds.lines=95",
     "github:check": "tsx --conditions=react-server scripts/github-check.ts",
     "fixtures:capture": "tsx --conditions=react-server scripts/capture-fixture.ts",
-    "copy:preview": "tsx scripts/copy-preview.ts"
+    "copy:preview": "tsx scripts/copy-preview.ts",
+    "music:compose": "node scripts/music/compose.ts",
+    "music:encode": "bash scripts/encode-audio.sh",
+    "music:check": "node scripts/music/check.ts",
+    "music:cues": "node scripts/music/cue-sheet.ts"
   },
   "dependencies": {
     "@lottiefiles/dotlottie-web": "0.83.2",
