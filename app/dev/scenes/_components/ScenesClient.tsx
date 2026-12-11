@@ -34,6 +34,8 @@ interface Settings {
   capture: boolean;
   /** `?scenes=placeholder`: render the P08 placeholders even after real scenes land. */
   placeholders: boolean;
+  /** `?scenes=dev-layers`: P10's GPU layer demo. */
+  demo: boolean;
   overlay: boolean;
   speed: number;
   source: 'fixture' | 'api';
@@ -49,6 +51,7 @@ function parseSettings(q: Record<string, string | undefined>): Settings {
     tier: tier === 'A' || tier === 'B' || tier === 'C' ? tier : tier === 'LITE' ? 'C' : 'auto',
     capture: q.capture === '1',
     placeholders: q.scenes === 'placeholder',
+    demo: q.scenes === 'dev-layers',
     overlay: q.overlay === '1',
     speed: Number(q.speed) > 0 ? Number(q.speed) : 1,
     source: q.source === 'api' ? 'api' : 'fixture',
@@ -166,6 +169,7 @@ export default function ScenesClient({
       avatar: avatarBitmap,
       capture: initial.capture,
       placeholders: initial.placeholders,
+      demo: initial.demo,
     });
   }, [
     controller,
@@ -178,6 +182,7 @@ export default function ScenesClient({
     avatarBitmap,
     initial.capture,
     initial.placeholders,
+    initial.demo,
   ]);
 
   useEffect(() => controller.setOverlay(overlay), [controller, overlay]);

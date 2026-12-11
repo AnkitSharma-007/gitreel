@@ -260,11 +260,13 @@ describe('Lite compositor', () => {
 });
 
 describe('createCompositor', () => {
-  it('has no GPU module before P10', async () => {
-    await expect(loadGpuCompositor()).resolves.toBeNull();
+  it('loads the P10 GPU module through the dynamic-import slot', async () => {
+    const gpu = await loadGpuCompositor();
+    expect(typeof gpu?.createGpuCompositor).toBe('function');
+    expect(typeof gpu?.createLottieRenderer).toBe('function');
   });
 
-  it.each(['A', 'B', 'C', 'D'] as const)('tier %s → Lite (tier C) until P10', async (tier) => {
+  it.each(['A', 'B', 'C', 'D'] as const)('tier %s → Lite (tier C) in Node', async (tier) => {
     const input = buildRenderInput(fixtureStats('fixture-heavy'), 'clean', '9:16', tier);
     const { canvas } = createFakeCanvas(1080, 1920);
     // The Lite grain needs a scratch canvas; Node has no OffscreenCanvas, so stub one.

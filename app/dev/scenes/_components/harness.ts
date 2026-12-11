@@ -44,8 +44,11 @@ export interface HistoryEntry {
 export interface GitReelHarness {
   ready: boolean;
   state(): HarnessState;
-  /** Render the live compositor at `t`; reports what was drawn. */
-  renderAt(t: number): { sceneId: string; drawn: string[]; ms: number };
+  /** Render the live compositor at `t` (P10: optional render options); reports what was drawn. */
+  renderAt(
+    t: number,
+    opts?: { motionBlurSamples?: 1 | 2 | 4 },
+  ): { sceneId: string; drawn: string[]; ms: number };
   /** Render `t` (default: current) on a fresh logical-size main-thread canvas. */
   capture(t?: number, scale?: number): Promise<CaptureResult>;
   /** Render `t` in the worker on an OffscreenCanvas and compare with `capture(t)`. */
@@ -59,6 +62,23 @@ export interface GitReelHarness {
   ended(): Promise<void>;
   history: HistoryEntry[];
   frameTimes(): number[];
+  /** Live GPU compositor diagnostics (P10), or null on Lite. */
+  gpuInfo(): unknown;
+  /** Create, render and dispose a fresh compositor: its diagnostics before/after (P10). */
+  disposeProbe(t?: number): Promise<{ before: unknown; after: unknown }>;
+  /** GPU-synced frame-time benchmark of the live canvas (P10; `?bench=1` shows it on screen). */
+  benchmark(): BenchmarkResult;
+}
+
+export interface BenchmarkResult {
+  tier: string;
+  w: number;
+  h: number;
+  n: number;
+  p50: number;
+  p95: number;
+  max: number;
+  userAgent: string;
 }
 
 declare global {

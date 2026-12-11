@@ -7,11 +7,14 @@ import {
   answerTierProbe,
   createCompositor,
   loadFontBuffers,
+  loadGpuCompositor,
   PLACEHOLDER_SCENES,
   type FontBuffer,
   type RenderInput,
+  type SceneRegistry,
   type Tier,
 } from '@/render';
+import { createGpuDemoRegistry } from '@/render/gpu/demo';
 
 export interface WorkerRenderRequest {
   type: 'render';
@@ -24,6 +27,8 @@ export interface WorkerRenderRequest {
   tier: Tier;
   /** Use the placeholder registry. */
   placeholders: boolean;
+  /** Use P10's GPU demo registry. */
+  demo?: boolean;
 }
 
 export type WorkerRenderResponse =
@@ -44,19 +49,34 @@ const scope = self as unknown as {
 };
 
 let fonts: Promise<boolean> | null = null;
+let demoRegistry: SceneRegistry | null = null;
+
+type Settleable = Partial<{ ready(): Promise<void> }>;
 
 async function render(req: WorkerRenderRequest): Promise<void> {
   fonts ??= loadFontBuffers(req.fonts);
   const fontsReady = await fonts;
   const canvas = new OffscreenCanvas(req.w, req.h);
   const input: RenderInput = { ...req.input, assets: { ...req.input.assets, fontsReady } };
-  const compositor = await createCompositor(canvas, input, req.tier, {
-    scenes: req.placeholders ? PLACEHOLDER_SCENES : undefined,
-  });
+  const scenes = req.demo
+    ? (demoRegistry ??= createGpuDemoRegistry())
+    : req.placeholders
+      ? PLACEHOLDER_SCENES
+      : undefined;
+  const gpu = await loadGpuCompositor();
+  const lottie = (await gpu?.createLottieRenderer?.(input).catch(() => null)) ?? null;
+  const compositor = await createCompositor(canvas, input, req.tier, { scenes, lottie });
+  await (compositor as Settleable).ready?.();
+  await (lottie as Settleable | null)?.ready?.();
   const t0 = performance.now();
   compositor.render(req.t);
   const ms = performance.now() - t0;
-  const ctx = canvas.getContext('2d') as OffscreenCanvasRenderingContext2D;
+  // Copy in the same task (works for 2D and WebGL canvases alike).
+  const copy = new OffscreenCanvas(req.w, req.h);
+  const ctx = copy.getContext('2d', {
+    willReadFrequently: true,
+  }) as OffscreenCanvasRenderingContext2D;
+  ctx.drawImage(canvas, 0, 0);
   const img = ctx.getImageData(0, 0, req.w, req.h);
   compositor.dispose();
   const data = img.data.buffer as ArrayBuffer;

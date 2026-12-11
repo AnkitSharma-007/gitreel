@@ -25,7 +25,7 @@ import type {
  * import so `three`/dotLottie stay out of the initial chunk.
  */
 async function importGpuModule(): Promise<unknown> {
-  return null;
+  return import('./gpu');
 }
 
 function isGpuModule(m: unknown): m is GpuModule {
