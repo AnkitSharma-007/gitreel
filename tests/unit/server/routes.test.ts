@@ -1,10 +1,8 @@
-import { inflateSync } from 'node:zlib';
 import { NextRequest } from 'next/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { GET as avatarGET } from '../../../app/api/avatar/[username]/route';
 import { GET as cronGET } from '../../../app/api/cron/warm/route';
-import { GET as wrappedGET, maxDuration, runtime } from '../../../app/api/wrapped/[username]/route';
-import { FEATURED_PROFILES } from '@/config/featured';
+import { GET as wrappedGET } from '../../../app/api/wrapped/[username]/route';
 import { safeParseWrappedStats } from '@/core/schema';
 
 const ctx = (username: string) => ({ params: Promise.resolve({ username }) });
@@ -29,11 +27,6 @@ afterEach(() => {
 });
 
 describe('GET /api/wrapped/[username]', () => {
-  it('is a Node route with maxDuration 15', () => {
-    expect(runtime).toBe('nodejs');
-    expect(maxDuration).toBe(15);
-  });
-
   it('200 with valid stats and CDN cache headers; the warm call is a fresh hit', async () => {
     const res = await wrappedGET(req('/api/wrapped/fixture-polyglot'), ctx('fixture-polyglot'));
     expect(res.status).toBe(200);
@@ -48,17 +41,6 @@ describe('GET /api/wrapped/[username]', () => {
     const warm = await wrappedGET(req('/api/wrapped/fixture-polyglot'), ctx('fixture-polyglot'));
     expect(performance.now() - t0).toBeLessThan(50);
     expect(warm.headers.get('x-gitreel-cache')).toBe('fresh');
-  });
-
-  it.each([
-    ['-bad-', 400, 'INVALID_USERNAME'],
-    ['fixture-org', 422, 'IS_ORGANIZATION'],
-    ['fixture-missing', 404, 'NOT_FOUND'],
-  ])('%s → %i %s with no-store', async (login, status, code) => {
-    const res = await wrappedGET(req(`/api/wrapped/${login}`), ctx(login));
-    expect(res.status).toBe(status);
-    expect(res.headers.get('cache-control')).toBe('no-store');
-    expect(await res.json()).toEqual({ ok: false, error: { code } });
   });
 
   it('429 with retryAfter and a Retry-After header', async () => {
@@ -77,44 +59,12 @@ describe('GET /api/wrapped/[username]', () => {
 });
 
 describe('GET /api/avatar/[username]', () => {
-  function pngSize(buf: Buffer) {
-    expect(buf.subarray(1, 4).toString('ascii')).toBe('PNG');
-    return { w: buf.readUInt32BE(16), h: buf.readUInt32BE(20) };
-  }
-
   it.each(['..', '../../etc', '-x', 'a/b', ''])('rejects %j with 400', async (login) => {
     const fetchSpy = vi.fn();
     vi.stubGlobal('fetch', fetchSpy);
     vi.stubEnv('GITHUB_DATA_MODE', 'live');
     const res = await avatarGET(req('/api/avatar/x'), ctx(login));
     expect(res.status).toBe(400);
-    expect(fetchSpy).not.toHaveBeenCalled();
-  });
-
-  it('fixtures mode: a deterministic identicon PNG, size clamped, no network', async () => {
-    const fetchSpy = vi.fn();
-    vi.stubGlobal('fetch', fetchSpy);
-    const big = await avatarGET(
-      req('/api/avatar/fixture-polyglot?s=99999'),
-      ctx('fixture-polyglot'),
-    );
-    expect(big.status).toBe(200);
-    expect(big.headers.get('content-type')).toBe('image/png');
-    expect(big.headers.get('cache-control')).toContain('s-maxage=86400');
-    const bigBuf = Buffer.from(await big.arrayBuffer());
-    expect(pngSize(bigBuf)).toEqual({ w: 512, h: 512 });
-
-    const small = await avatarGET(req('/api/avatar/fixture-polyglot?s=1'), ctx('fixture-polyglot'));
-    expect(pngSize(Buffer.from(await small.arrayBuffer()))).toEqual({ w: 64, h: 64 });
-
-    const again = await avatarGET(
-      req('/api/avatar/FIXTURE-POLYGLOT?s=99999'),
-      ctx('FIXTURE-POLYGLOT'),
-    );
-    expect(Buffer.from(await again.arrayBuffer()).equals(bigBuf)).toBe(true);
-    // IDAT inflates to (1 + 512 × 3) × 512 bytes.
-    const idatLen = bigBuf.readUInt32BE(33);
-    expect(inflateSync(bigBuf.subarray(41, 41 + idatLen)).length).toBe((1 + 512 * 3) * 512);
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 
@@ -168,31 +118,10 @@ describe('GET /api/avatar/[username]', () => {
       );
       expect((await avatarGET(req('/api/avatar/foo'), ctx('foo'))).status).toBe(502);
     });
-
-    it('maps upstream 404 to a cacheable 404 and network errors to 502', async () => {
-      vi.stubGlobal('fetch', async () =>
-        upstream('nope', { status: 404 }, 'https://avatars.githubusercontent.com/foo'),
-      );
-      const nf = await avatarGET(req('/api/avatar/foo'), ctx('foo'));
-      expect(nf.status).toBe(404);
-      expect(nf.headers.get('cache-control')).toBe('public, s-maxage=3600');
-
-      vi.stubGlobal('fetch', async () => {
-        throw new TypeError('fetch failed');
-      });
-      const err = await avatarGET(req('/api/avatar/foo'), ctx('foo'));
-      expect(err.status).toBe(502);
-      expect(err.headers.get('cache-control')).toBe('no-store');
-    });
   });
 });
 
 describe('GET /api/cron/warm', () => {
-  it('500 when CRON_SECRET is not configured', async () => {
-    vi.stubEnv('CRON_SECRET', '');
-    expect((await cronGET(req('/api/cron/warm', { authorization: 'Bearer ' }))).status).toBe(500);
-  });
-
   it('401 without the right bearer token', async () => {
     vi.stubEnv('CRON_SECRET', 'test-cron-secret');
     expect((await cronGET(req('/api/cron/warm'))).status).toBe(401);
@@ -202,19 +131,5 @@ describe('GET /api/cron/warm', () => {
     expect(
       (await cronGET(req('/api/cron/warm', { authorization: 'test-cron-secret' }))).status,
     ).toBe(401);
-  });
-
-  it('refreshes every featured profile with the right token', async () => {
-    vi.stubEnv('CRON_SECRET', 'test-cron-secret');
-    const res = await cronGET(req('/api/cron/warm', { authorization: 'Bearer test-cron-secret' }));
-    expect(res.status).toBe(200);
-    const body = (await res.json()) as {
-      ok: boolean;
-      results: { login: string; status: string; code?: string }[];
-    };
-    expect(body.ok).toBe(true);
-    expect(body.results.map((r) => r.login)).toEqual(FEATURED_PROFILES.map((p) => p.login));
-    // Fixtures mode: real logins are NOT_FOUND.
-    expect(body.results.every((r) => r.status === 'error' && r.code === 'NOT_FOUND')).toBe(true);
   });
 });

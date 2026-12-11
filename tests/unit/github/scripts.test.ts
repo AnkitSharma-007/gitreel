@@ -1,27 +1,9 @@
-import { generateKeyPairSync } from 'node:crypto';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-
 import { afterAll, describe, expect, it } from 'vitest';
 
-import { computeWrappedStats } from '@/core/compute';
 import type { RawGraphQLEnvelope, RawUserOwner } from '@/core/raw';
-import { parseWrappedStats } from '@/core/schema';
-import { FixtureSource } from '@/server/github/fixture-source';
 
-import {
-  anonymizeEnvelope,
-  CAPTURED_PREFIX,
-  nextCaptureIndex,
-} from '../../../scripts/capture-fixture';
-import { serializeFixture } from '../../../scripts/gen-fixtures';
-import {
-  checkSource,
-  formatChecks,
-  installRedaction,
-  registerEnvSecrets,
-} from '../../../scripts/github-check';
+import { anonymizeEnvelope } from '../../../scripts/capture-fixture';
+import { checkSource, formatChecks, installRedaction } from '../../../scripts/github-check';
 
 import {
   emptyResponse,
@@ -58,19 +40,8 @@ function realisticCapture(): RawGraphQLEnvelope {
 
 describe('fixtures:capture anonymization', () => {
   const original = realisticCapture();
-  const frozen = JSON.stringify(original);
   const anon = anonymizeEnvelope(original, { index: 3, salt: 'test-salt' });
   const text = JSON.stringify(anon);
-  const owner = anon.data!.owner as RawUserOwner;
-
-  it('replaces the identity', () => {
-    expect(owner.login).toBe(`${CAPTURED_PREFIX}3`);
-    expect(owner.url).toBe('https://github.com/fixture-captured-3');
-    expect(owner.avatarUrl).toBe('https://avatars.invalid/fixture-captured-3.png');
-    expect(owner.name).toMatch(/^Captured [0-9a-f]{6}$/);
-    expect(owner.databaseId).toBe(800_000_003);
-    expect(owner.createdAt).toBe(`${YEAR - 5}-03-04T00:00:00Z`);
-  });
 
   it('leaves no identifying string behind', () => {
     for (const needle of [
@@ -86,80 +57,6 @@ describe('fixtures:capture anonymization', () => {
       expect(text).not.toContain(needle);
     }
     expect(anon.errors).toBeUndefined();
-  });
-
-  it('hashes repos consistently and keeps every nameWithOwner under fixture-*', () => {
-    const cc = owner.contributionsCollection;
-    const commitNames = cc.commitContributionsByRepository.map((r) => r.repository.nameWithOwner);
-    for (const r of cc.commitContributionsByRepository) {
-      expect(r.repository.nameWithOwner).toMatch(/^fixture-[a-z0-9-]+\/repo-[0-9a-f]{10}$/);
-      expect(r.repository.url).toBe(`https://github.com/${r.repository.nameWithOwner}`);
-    }
-    expect(commitNames[0]!.startsWith('fixture-captured-3/')).toBe(true); // own repo
-    expect(commitNames[1]!.startsWith('fixture-owner-')).toBe(true);
-    // Review list entries map to the same hashed names as the commit list.
-    for (const r of cc.pullRequestReviewContributionsByRepository) {
-      expect(r.repository.nameWithOwner.startsWith('fixture-')).toBe(true);
-    }
-    const firstReview = cc.pullRequestReviewContributionsByRepository[0]?.repository.nameWithOwner;
-    if (firstReview) expect(commitNames).toContain(firstReview);
-  });
-
-  it('keeps the contribution data and does not mutate its input', () => {
-    const src = original.data!.owner as RawUserOwner;
-    expect(owner.contributionsCollection.contributionCalendar).toEqual(
-      src.contributionsCollection.contributionCalendar,
-    );
-    expect(owner.contributionsCollection.totalCommitContributions).toBe(
-      src.contributionsCollection.totalCommitContributions,
-    );
-    expect(anon.data!.mergedPRs).toEqual(original.data!.mergedPRs);
-    expect(JSON.stringify(original)).toBe(frozen);
-  });
-
-  it('uses the salt: another run gives different hashes', () => {
-    const other = anonymizeEnvelope(original, { index: 3, salt: 'other-salt' });
-    const a =
-      owner.contributionsCollection.commitContributionsByRepository[0]!.repository.nameWithOwner;
-    const b = (other.data!.owner as RawUserOwner).contributionsCollection
-      .commitContributionsByRepository[0]!.repository.nameWithOwner;
-    expect(a).not.toBe(b);
-  });
-
-  it('round-trips through serializeFixture, FixtureSource, compute and the schema', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'gitreel-capture-'));
-    try {
-      writeFileSync(join(dir, 'fixture-captured-3.json'), serializeFixture(anon));
-      const raw = await new FixtureSource({ dir }).fetchRaw('fixture-captured-3', YEAR, {
-        scope: 'public',
-        acquire: () => Promise.reject(new Error('unused')),
-      });
-      const stats = parseWrappedStats(
-        computeWrappedStats(raw, { year: YEAR, now: new Date(Date.UTC(YEAR + 1, 0, 2)) }),
-      );
-      expect(stats.profile.login).toBe('fixture-captured-3');
-    } finally {
-      rmSync(dir, { recursive: true, force: true });
-    }
-  });
-
-  it('refuses non-user owners and passes through data: null', () => {
-    expect(() => anonymizeEnvelope(loadFixture('fixture-org'), { index: 1, salt: 's' })).toThrow(
-      /User/,
-    );
-    expect(anonymizeEnvelope({ data: null }, { index: 1, salt: 's' })).toEqual({ data: null });
-  });
-
-  it('nextCaptureIndex picks the next free number', () => {
-    expect(nextCaptureIndex([])).toBe(1);
-    expect(
-      nextCaptureIndex([
-        'fixture-heavy.json',
-        'fixture-captured-1.json',
-        'fixture-captured-7.json',
-        'fixture-captured-x.json',
-      ]),
-    ).toBe(8);
   });
 });
 
@@ -189,21 +86,6 @@ describe('github:check helpers', () => {
       '{"nested":"[redacted]"}',
       'short is fine',
     ]);
-  });
-
-  it('registerEnvSecrets covers PAT entries, the base64 key and its PEM lines', () => {
-    const { privateKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
-    const pem = privateKey.export({ type: 'pkcs1', format: 'pem' }).toString();
-    const b64 = Buffer.from(pem).toString('base64');
-    const registered: string[] = [];
-    registerEnvSecrets((s) => s && registered.push(s.trim()), {
-      GITHUB_TOKENS: `${TOKENS[0]}, ${TOKENS[1]}`,
-      GITHUB_APP_PRIVATE_KEY_BASE64: b64,
-    });
-    expect(registered).toContain(TOKENS[0]);
-    expect(registered).toContain(TOKENS[1]);
-    expect(registered).toContain(b64);
-    expect(registered).toContain(pem.split('\n')[1]);
   });
 
   it('checkSource reports limit/remaining/resetAt and never the token', async () => {

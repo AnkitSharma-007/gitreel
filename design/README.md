@@ -38,7 +38,7 @@ All motion graphics are **authored as code** with a small TypeScript DSL in `scr
 
 ### Format: plain `.json`, not `.lottie`
 
-`pnpm lottie:measure` compares both formats in Google Chrome with dotlottie-web 0.83.2 (WASM warmed up, 15 interleaved runs, median). Measured 2026-12-11 on an M-series Mac:
+A one-off comparison of both formats in Google Chrome with dotlottie-web 0.83.2 (WASM warmed up, 15 interleaved runs, median), measured 2026-12-11 on an M-series Mac:
 
 | asset | json | json gzip | .lottie | json load | .lottie load |
 | --- | --- | --- | --- | --- | --- |
@@ -71,9 +71,9 @@ Layout of `scripts/lottie/`:
 - `catalog.ts`: the asset list, file names and manifest. `audit.ts`: the automated checks. `board.ts`: the style board. `build.ts`: the CLI.
 - `harness.ts` / `preview.ts` / `phash.ts` / `dotlottie.ts`: browser test harness, contact sheet, perceptual hash, and the `.lottie` writer used for the measurement.
 
-**To change a badge**, edit its entry in `BADGES` (`outline` = plate silhouette, `draw` = emblem parts, back to front). Then run `pnpm lottie:build && pnpm lottie:preview --filter <id>` and check the browser tests. The pHash test requires every pair of badges in a tone to differ by ≥ 10 bits on the final frame, so keep silhouettes distinct.
+**To change a badge**, edit its entry in `BADGES` (`outline` = plate silhouette, `draw` = emblem parts, back to front). Then run `pnpm lottie:build && pnpm lottie:preview --filter <id>` and check the contact sheet. Keep silhouettes distinct: badges in a tone should stay easy to tell apart on the final frame.
 
-**To add an asset**, add a design to `ICONS` / `STICKERS` (or a new list wired into `catalog()`). Then regenerate, and update the counts in `tests/unit/lottie/assets.test.ts` and `tests/lottie/lottie.spec.ts`.
+**To add an asset**, add a design to `ICONS` / `STICKERS` (or a new list wired into `catalog()`), then regenerate. The unit audit (`tests/unit/lottie/assets.test.ts`) checks every file in `public/lottie/`.
 
 Rules every asset must keep:
 

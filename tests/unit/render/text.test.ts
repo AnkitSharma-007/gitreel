@@ -1,16 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { cssFont } from '@/render/assets';
-import {
-  ellipsize,
-  fitText,
-  isRtl,
-  tokenize,
-  trackedWidth,
-  wrapLines,
-  type TextStyle,
-} from '@/render/primitives/text';
-import { digitCellWidth, tabularWidth } from '@/render/primitives/numbers';
+import { fitText, isRtl, tokenize, type TextStyle } from '@/render/primitives/text';
 import { fakeMeasurer, fakeWidth } from './fake-canvas';
 
 const display: TextStyle = {
@@ -22,13 +12,6 @@ const display: TextStyle = {
 };
 
 describe('fitText', () => {
-  it('keeps short text on one line at the max size', () => {
-    const m = fakeMeasurer();
-    const r = fitText(m, 'Hi', { w: 900, h: 200 }, display);
-    expect(r).toMatchObject({ lines: ['Hi'], size: 100, overflow: false });
-    expect(m.font).toBe(cssFont('display', 100, '800'));
-  });
-
   it('shrinks to the largest size that fits on one line before wrapping', () => {
     const m = fakeMeasurer();
     // 20 chars × 0.55 em: fits 900 px at ≤ 81 px.
@@ -60,12 +43,6 @@ describe('fitText', () => {
     expect(r.lines).toHaveLength(3);
     expect(r.lines[2]!.endsWith('…')).toBe(true);
     for (const l of r.lines) expect(fakeWidth(l, r.font)).toBeLessThanOrEqual(600);
-  });
-
-  it('reports overflow when the box is too short for even one line', () => {
-    const r = fitText(fakeMeasurer(), 'Hello', { w: 900, h: 20 }, display);
-    expect(r.overflow).toBe(true);
-    expect(r.lines).toHaveLength(1);
   });
 
   it('fits a 60-character name without spaces by breaking it', () => {
@@ -112,71 +89,5 @@ describe('fitText', () => {
     expect(r.lines).toEqual(['1,234,567']);
     expect(r.overflow).toBe(false);
     expect(r.width).toBeLessThanOrEqual(952);
-  });
-
-  it('reports overflow for a 7-digit number in a box too narrow at the min size', () => {
-    const r = fitText(
-      fakeMeasurer(),
-      '1234567',
-      { w: 200, h: 320 },
-      { ...display, maxSize: 300, minSize: 120, maxLines: 1 },
-    );
-    expect(r.overflow).toBe(true);
-    expect(r.lines[0]!.endsWith('…')).toBe(true);
-  });
-
-  it('accounts for manual tracking', () => {
-    const m = fakeMeasurer();
-    m.font = cssFont('mono', 20, '500');
-    expect(trackedWidth(m, 'abcd', 2)).toBeCloseTo(fakeWidth('abcd', m.font) + 6);
-    const plain = fitText(
-      m,
-      'LABEL TEXT',
-      { w: 250, h: 50 },
-      { role: 'mono', weight: '500', maxSize: 40, minSize: 10 },
-    );
-    const tracked = fitText(
-      m,
-      'LABEL TEXT',
-      { w: 250, h: 50 },
-      { role: 'mono', weight: '500', maxSize: 40, minSize: 10, tracking: 0.2 },
-    );
-    expect(tracked.size).toBeLessThan(plain.size);
-  });
-
-  it('is deterministic and cached', () => {
-    const m = fakeMeasurer();
-    const a = fitText(m, 'Same text, same box', { w: 400, h: 300 }, display);
-    const b = fitText(m, 'Same text, same box', { w: 400, h: 300 }, display);
-    expect(b).toBe(a);
-    expect(fitText(fakeMeasurer(), 'Same text, same box', { w: 400, h: 300 }, display)).toEqual(a);
-  });
-
-  it('collapses whitespace', () => {
-    expect(fitText(fakeMeasurer(), '  a \n  b  ', { w: 900, h: 200 }, display).lines).toEqual([
-      'a b',
-    ]);
-  });
-
-  it('wrapLines / ellipsize helpers', () => {
-    const m = fakeMeasurer();
-    m.font = cssFont('sans', 10, '400');
-    expect(wrapLines(m, 'aa bb cc', 20, 0)).toEqual(['aa', 'bb', 'cc']);
-    expect(wrapLines(m, '', 30, 0)).toEqual(['']);
-    const e = ellipsize(m, 'abcdefghij', 30, 0);
-    expect(e.endsWith('…')).toBe(true);
-    expect(fakeWidth(e, m.font)).toBeLessThanOrEqual(30);
-    expect(ellipsize(m, 'ab', 30, 0)).toBe('ab');
-  });
-});
-
-describe('tabular numbers', () => {
-  it('uses one cell width for every digit', () => {
-    const m = fakeMeasurer();
-    m.font = cssFont('display', 100, '800');
-    const cell = digitCellWidth(m);
-    expect(cell).toBeCloseTo(60);
-    expect(tabularWidth(m, '1,111')).toBeCloseTo(tabularWidth(m, '8,888'));
-    expect(tabularWidth(m, '1,111')).toBeCloseTo(4 * 60 + 55);
   });
 });

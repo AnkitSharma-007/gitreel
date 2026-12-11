@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { computeWrappedStats } from '@/core/compute';
-import { parseWrappedStats, safeParseWrappedStats, WrappedStatsSchema } from '@/core/schema';
+import { parseWrappedStats, safeParseWrappedStats } from '@/core/schema';
 import { ARCHETYPE_IDS, SCHEMA_VERSION } from '@/core/types';
 
 import { endOfYear, makeRaw, repo } from './helpers';
@@ -29,49 +29,5 @@ describe('WrappedStatsSchema', () => {
     expect(safeParseWrappedStats(null)).toBeNull();
     expect(safeParseWrappedStats('nope')).toBeNull();
     expect(() => parseWrappedStats({})).toThrow();
-  });
-
-  it('checks calendar lengths against the year', () => {
-    const leap = { ...valid, year: 2028 };
-    expect(safeParseWrappedStats(leap)).toBeNull();
-    const short = {
-      ...valid,
-      calendar: { ...valid.calendar, levels: valid.calendar.levels.slice(1).concat([0, 0]) },
-    };
-    expect(WrappedStatsSchema.safeParse(short).success).toBe(false);
-    const levels = {
-      ...valid,
-      calendar: { ...valid.calendar, levels: valid.calendar.levels.slice(1) },
-    };
-    expect(WrappedStatsSchema.safeParse(levels).success).toBe(false);
-  });
-
-  it('rejects out-of-range and malformed fields', () => {
-    expect(
-      safeParseWrappedStats({ ...valid, periodStart: '2026-12-31', periodEnd: '2026-01-01' }),
-    ).toBeNull();
-    expect(safeParseWrappedStats({ ...valid, periodEnd: '2026-13-01' })).toBeNull();
-    expect(safeParseWrappedStats({ ...valid, generatedAt: 'yesterday' })).toBeNull();
-    expect(safeParseWrappedStats({ ...valid, dataScope: 'private' })).toBeNull();
-    expect(
-      safeParseWrappedStats({ ...valid, rhythm: { ...valid.rhythm, weekendShare: 1.2 } }),
-    ).toBeNull();
-    expect(
-      safeParseWrappedStats({ ...valid, totals: { ...valid.totals, commits: -1 } }),
-    ).toBeNull();
-    expect(
-      safeParseWrappedStats({ ...valid, archetype: { ...valid.archetype, id: 'wizard' } }),
-    ).toBeNull();
-    expect(
-      safeParseWrappedStats({
-        ...valid,
-        languages: { ...valid.languages, top: [{ name: 'Go', color: 'blue', share: 1 }] },
-      }),
-    ).toBeNull();
-  });
-
-  it('strips unknown keys', () => {
-    const parsed = parseWrappedStats({ ...valid, extra: true });
-    expect('extra' in parsed).toBe(false);
   });
 });

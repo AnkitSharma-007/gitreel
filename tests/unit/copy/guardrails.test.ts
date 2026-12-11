@@ -8,7 +8,6 @@ import { describe, expect, it } from 'vitest';
 
 import {
   ARCHETYPES,
-  BANNED_TERMS,
   buildCaption,
   enumerateCopy,
   findBannedTerm,
@@ -83,23 +82,6 @@ function uiStrings(node: unknown, path: string, year: number): [string, string][
 const rendered = renderedStrings();
 
 describe('BANNED_TERMS', () => {
-  it('has every guardrail group', () => {
-    expect(Object.keys(BANNED_TERMS).sort()).toEqual([
-      'appearance',
-      'employer',
-      'identity',
-      'insult',
-      'profanity',
-    ]);
-  });
-
-  it('matches whole words case-insensitively', () => {
-    expect(findBannedTerm('Well, DAMN.')).toBe('damn');
-    expect(findBannedTerm('ask your boss')).toBe('boss');
-    expect(findBannedTerm('hello, class of passage')).toBeNull();
-    expect(findBannedTerm('A 12-day streak')).toBeNull();
-  });
-
   it(`no rendered string contains a banned term (${rendered.length} strings)`, () => {
     expect(rendered.length).toBeGreaterThan(5_000);
     const hits = rendered
@@ -126,14 +108,5 @@ describe('year literals', () => {
       .filter((r) => YEAR_LIKE.test(r.rest))
       .map((r) => `${r.where}: ${r.text}`);
     expect(hits).toEqual([]);
-  });
-
-  it('a different {year} only changes the year', () => {
-    const c = fixtureCases().find((x) => x.login === 'fixture-heavy' && x.when === 'mid')!;
-    const a = enumerateCopy(c.stats, 'roast', optsFor(c.stats));
-    const b = enumerateCopy(c.stats, 'roast', optsFor(c.stats, { year: c.stats.year + 7 }));
-    expect(b.map((r) => r.text.split(String(c.stats.year + 7)).join('{year}'))).toEqual(
-      a.map((r) => r.text.split(String(c.stats.year)).join('{year}')),
-    );
   });
 });

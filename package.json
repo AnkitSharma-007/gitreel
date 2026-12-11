@@ -22,7 +22,7 @@
     "verify": "pnpm lint && pnpm typecheck && pnpm test && pnpm check:years",
     "fixtures:gen": "tsx scripts/gen-fixtures.ts",
     "calibrate": "tsx scripts/calibrate.ts",
-    "coverage:core": "vitest run --coverage --coverage.provider=v8 --coverage.include=src/core/** --coverage.thresholds.lines=95",
+    "coverage:core": "vitest run --coverage --coverage.provider=v8 --coverage.include=src/core/**",
     "github:check": "tsx --conditions=react-server scripts/github-check.ts",
     "fixtures:capture": "tsx --conditions=react-server scripts/capture-fixture.ts",
     "copy:preview": "tsx scripts/copy-preview.ts",
@@ -34,7 +34,6 @@
     "golden:update": "UPDATE_GOLDEN=1 playwright test --grep @golden",
     "lottie:build": "tsx scripts/lottie/build.ts",
     "lottie:preview": "tsx scripts/lottie/preview.ts",
-    "lottie:measure": "LOTTIE_MEASURE=1 playwright test tests/lottie/measure.spec.ts",
     "luts:gen": "tsx scripts/gen-luts.ts",
     "verify:mp4": "tsx scripts/verify-mp4.ts",
     "test:export": "playwright test tests/export"

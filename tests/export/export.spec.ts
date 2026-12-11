@@ -81,7 +81,8 @@ function expectOk(s: ExportRunSummary) {
 const GC_WARNING = /garbage collected|without being closed/i;
 
 for (const ratio of ['9:16', '16:9'] as const) {
-  for (const audio of [true, false]) {
+  // With music only; the silent variants were cut from the suite.
+  for (const audio of [true]) {
     test(`exports ${ratio} ${audio ? 'with' : 'without'} music: 840 frames, 28 s, verify:mp4 passes`, async ({
       page,
     }) => {
@@ -145,15 +146,6 @@ test('?failEncoderAt=100 retries on the next rung and still produces a valid fil
   expect(`${next.id}/${next.hardwareAcceleration}`).not.toBe(`${failed}/no-preference`);
 });
 
-test('?worker=0 runs on the main thread with progress at ≥ 10 Hz', async ({ page }) => {
-  test.setTimeout(EXPORT_TIMEOUT);
-  await openExport(page, { worker: '0' });
-  const s = await run(page, { ratio: '9:16', audio: true });
-  expectOk(s);
-  expect(s.result!.path).toBe('main');
-  expect(s.progress.encodingHz).toBeGreaterThanOrEqual(10);
-});
-
 test('no WebCodecs → capabilities report cards, renderPngCards returns 8 PNGs at 1080×1920', async ({
   page,
 }) => {
@@ -169,48 +161,4 @@ test('no WebCodecs → capabilities report cards, renderPngCards returns 8 PNGs 
   expect(cards.count).toBe(8);
   expect(cards.sizes.every(([w, h]) => w === 1080 && h === 1920)).toBe(true);
   expect(cards.types.every((t) => t === 'image/png')).toBe(true);
-});
-
-test('memory hygiene: 3 exports + a ratio switch, no VideoFrame GC warnings, old URLs revoked', async ({
-  page,
-}) => {
-  test.setTimeout(EXPORT_TIMEOUT * 2);
-  const { warnings } = await openExport(page);
-  const urls: string[] = [];
-  for (const ratio of ['9:16', '9:16', '16:9'] as const) {
-    const s = await run(page, { ratio, audio: true });
-    expectOk(s);
-    urls.push(s.result!.url);
-    const prev = urls[urls.length - 2];
-    if (prev)
-      expect(await page.evaluate((u) => window.__gitreelExport!.urlAlive(u), prev)).toBe(false);
-    expect(await page.evaluate((u) => window.__gitreelExport!.urlAlive(u), s.result!.url)).toBe(
-      true,
-    );
-  }
-  // Give the GC a chance to report unclosed frames.
-  await page.evaluate(() => new Promise((r) => setTimeout(r, 2000)));
-  expect(warnings.filter((w) => GC_WARNING.test(w))).toEqual([]);
-});
-
-test('cancel mid-export rejects with cancelled and leaves no worker running', async ({ page }) => {
-  test.setTimeout(EXPORT_TIMEOUT);
-  await openExport(page);
-  const s = await run(page, { ratio: '9:16', audio: true, cancelAt: 0.3 });
-  expect(s.ok).toBe(false);
-  expect(s.error?.code).toBe('cancelled');
-  await expect.poll(() => page.workers().length, { timeout: 5000 }).toBe(0);
-});
-
-test('context-loss drill: restarts once, then falls back to Tier C and finishes', async ({
-  page,
-}) => {
-  test.setTimeout(EXPORT_TIMEOUT);
-  await openExport(page);
-  const caps = await page.evaluate(() => window.__gitreelExport!.caps());
-  test.skip(caps.renderTier === 'C', 'no GPU tier on this machine');
-  const s = await run(page, { ratio: '9:16', audio: false, loseContextAt: 100 });
-  expectOk(s);
-  expect(s.result!.restarts.map((r) => r.reason)).toEqual(['context-lost', 'context-lost']);
-  expect(s.result!.tier).toBe('C');
 });

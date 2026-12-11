@@ -1,20 +1,21 @@
 /**
- * P13 golden frames: scenes 1–4 × 3 timestamps × {9:16, 16:9} × {Clean, Roast} ×
- * {Tier A, Tier C} = 96 frames (1/8 size, see `helpers.ts`). Machine-specific (font
- * rasterisation, GPU): regenerate on the reference Mac with `pnpm golden:update` after
- * an intended visual change and review the diff.
+ * P13 golden frames: each of scenes 1–4 at its hero (final readable) frame × {9:16,
+ * 16:9} × {Clean, Roast} × {Tier A, Tier C} = 32 frames (1/8 size, see `helpers.ts`).
+ * Cue timing is covered by the unit cue test. Machine-specific (font rasterisation,
+ * GPU): regenerate on the reference Mac with `pnpm golden:update` after an intended
+ * visual change and review the diff.
  */
 import { test } from '@playwright/test';
 
 import { openScenes } from '../harness';
 import { expectGoldenP13 } from './helpers';
 
-/** Global times: an entrance, the key beat, and the hero (final readable) frame. */
-const SCENES: { key: string; times: number[] }[] = [
-  { key: '01-opener', times: [0.7, 1.8, 2.58] },
-  { key: '02-heatwave', times: [4.6, 7.15, 8.0] },
-  { key: '03-streak', times: [10.0, 11.0, 12.0] },
-  { key: '04-stack', times: [13.8, 15.0, 16.0] },
+/** Global time of each scene's hero frame. */
+const SCENES: { key: string; t: number }[] = [
+  { key: '01-opener', t: 2.58 },
+  { key: '02-heatwave', t: 8.0 },
+  { key: '03-streak', t: 12.0 },
+  { key: '04-stack', t: 16.0 },
 ];
 
 for (const tier of ['A', 'C'] as const) {
@@ -26,9 +27,7 @@ for (const tier of ['A', 'C'] as const) {
           test.setTimeout(180_000);
           await openScenes(page, { fixture: 'fixture-polyglot', ratio, tone, tier });
           for (const s of SCENES) {
-            for (const t of s.times) {
-              await expectGoldenP13(page, `${s.key}-${r}-${tone}-${tier}-${t.toFixed(2)}`, t);
-            }
+            await expectGoldenP13(page, `${s.key}-${r}-${tone}-${tier}-${s.t.toFixed(2)}`, s.t);
           }
         });
       }

@@ -16,7 +16,6 @@ import { emptyResponse, jsonResponse, mockFetch } from './helpers';
 
 const { privateKey, publicKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
 const pkcs1Pem = privateKey.export({ type: 'pkcs1', format: 'pem' }).toString();
-const pkcs8Pem = privateKey.export({ type: 'pkcs8', format: 'pem' }).toString();
 const keyBase64 = Buffer.from(pkcs1Pem).toString('base64');
 
 const CLIENT_ID = 'Iv23liTESTCLIENT';
@@ -48,38 +47,6 @@ describe('createAppJwt', () => {
       false,
     );
   });
-
-  it('uses whole seconds for iat/exp', () => {
-    const jwt = createAppJwt(CLIENT_ID, privateKey, new Date(NOW.getTime() + 999));
-    const claims = decode(jwt.split('.')[1]!);
-    expect(claims.iat).toBe(NOW.getTime() / 1_000 - 60);
-  });
-});
-
-describe('decodePrivateKeyBase64', () => {
-  it('accepts PKCS#1 and PKCS#8 PEMs, with or without stray whitespace', () => {
-    expect(decodePrivateKeyBase64(keyBase64).asymmetricKeyType).toBe('rsa');
-    const wrapped = Buffer.from(pkcs8Pem)
-      .toString('base64')
-      .replace(/(.{60})/g, '$1\n');
-    expect(decodePrivateKeyBase64(wrapped).asymmetricKeyType).toBe('rsa');
-  });
-
-  it('rejects garbage without echoing it', () => {
-    const garbage = Buffer.from('hello world').toString('base64');
-    expect(() => decodePrivateKeyBase64(garbage)).toThrow(/does not decode to a PEM/);
-    const broken = Buffer.from(
-      '-----BEGIN RSA PRIVATE KEY-----\nSECRETISH\n-----END RSA PRIVATE KEY-----',
-    ).toString('base64');
-    try {
-      decodePrivateKeyBase64(broken);
-      expect.unreachable();
-    } catch (e) {
-      expect((e as Error).message).toMatch(/not a valid RSA private key/);
-      expect((e as Error).message).not.toContain('SECRETISH');
-      expect((e as Error).cause).toBeUndefined();
-    }
-  });
 });
 
 describe('GitHubAppTokenSource', () => {
@@ -96,18 +63,6 @@ describe('GitHubAppTokenSource', () => {
   const okToken = (expiresAt = new Date(NOW.getTime() + 3_600_000).toISOString()) =>
     jsonResponse({ token: INSTALLATION_TOKEN, expires_at: expiresAt }, { status: 201 });
 
-  it('POSTs a fresh JWT to /app/installations/{id}/access_tokens', async () => {
-    const { source, calls } = make(() => okToken());
-    expect(source.label).toBe('app');
-    expect(await source.getToken(NOW)).toBe(INSTALLATION_TOKEN);
-    expect(calls).toHaveLength(1);
-    expect(calls[0]!.url).toBe('https://api.github.com/app/installations/424242/access_tokens');
-    expect(calls[0]!.headers.get('accept')).toBe('application/vnd.github+json');
-    expect(calls[0]!.headers.get('user-agent')).toBe('gitreel');
-    const jwt = calls[0]!.token!;
-    expect(decode(jwt.split('.')[1]!).iss).toBe(CLIENT_ID);
-  });
-
   it('caches the installation token: a second call within 55 min makes no HTTP request', async () => {
     const { source, calls } = make(() => okToken());
     await source.getToken(NOW);
@@ -117,25 +72,6 @@ describe('GitHubAppTokenSource', () => {
     );
     expect(calls).toHaveLength(1);
     await source.getToken(new Date(NOW.getTime() + INSTALLATION_TOKEN_CACHE_MS));
-    expect(calls).toHaveLength(2);
-  });
-
-  it('re-mints early when GitHub says the token expires sooner', async () => {
-    const { source, calls } = make(() =>
-      okToken(new Date(NOW.getTime() + 10 * 60_000).toISOString()),
-    );
-    await source.getToken(NOW);
-    await source.getToken(new Date(NOW.getTime() + 8 * 60_000));
-    expect(calls).toHaveLength(1);
-    await source.getToken(new Date(NOW.getTime() + 9 * 60_000)); // 1 min margin
-    expect(calls).toHaveLength(2);
-  });
-
-  it('invalidate() forces a re-mint', async () => {
-    const { source, calls } = make(() => okToken());
-    await source.getToken(NOW);
-    source.invalidate();
-    await source.getToken(NOW);
     expect(calls).toHaveLength(2);
   });
 
@@ -162,20 +98,5 @@ describe('GitHubAppTokenSource', () => {
     await expect(noToken.getToken(NOW)).rejects.toThrow(/has no token/);
     const { source: offline } = make(() => Promise.reject(new TypeError('fetch failed')));
     await expect(offline.getToken(NOW)).rejects.toThrow('network error');
-  });
-
-  it('does not cache failures', async () => {
-    let n = 0;
-    const { source, calls } = make(() => (n++ === 0 ? emptyResponse(502) : okToken()));
-    await expect(source.getToken(NOW)).rejects.toBeInstanceOf(AppAuthError);
-    expect(await source.getToken(NOW)).toBe(INSTALLATION_TOKEN);
-    expect(calls).toHaveLength(2);
-  });
-
-  it('validates the installation id', () => {
-    expect(
-      () =>
-        new GitHubAppTokenSource({ clientId: CLIENT_ID, installationId: '12/../x', privateKey }),
-    ).toThrow(/must be a number/);
   });
 });

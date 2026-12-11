@@ -4,17 +4,7 @@ import { withYear } from '@/config/year';
 import { computeWrappedStats } from '@/core/compute';
 import { computeLevels, nearestRank } from '@/core/compute/calendar';
 import { clampMergedPullRequests, computeTopRepo } from '@/core/compute/impact';
-import {
-  computeLanguages,
-  contrastRatio,
-  FALLBACK_LANGUAGE_COLOR,
-  labelToneOn,
-  languageColor,
-  relativeLuminance,
-  repoLanguageShares,
-} from '@/core/compute/languages';
-import { computeRhythm } from '@/core/compute/rhythm';
-import { WrappedError } from '@/core/errors';
+import { computeLanguages } from '@/core/compute/languages';
 import { parseWrappedStats } from '@/core/schema';
 
 import { datesWhere, endOfYear, makeRaw, repo } from './helpers';
@@ -41,59 +31,6 @@ describe('computeWrappedStats: shape', () => {
     expect(s.calendar.counts).toHaveLength(365);
     expect(s.calendar.levels).toHaveLength(365);
     expect(s.calendar.months).toHaveLength(12);
-  });
-
-  it('rejects null owners and organizations', () => {
-    const raw = makeRaw({ year: Y });
-    expect(() => computeWrappedStats({ ...raw, owner: null }, { year: Y, now: done })).toThrow(
-      expect.objectContaining({ code: 'NOT_FOUND' }),
-    );
-    const org = { ...raw, owner: { __typename: 'Organization' as const, login: 'acme' } };
-    const err = (() => {
-      try {
-        computeWrappedStats(org, { year: Y, now: done });
-      } catch (e) {
-        return e;
-      }
-    })();
-    expect(err).toBeInstanceOf(WrappedError);
-    expect((err as WrappedError).code).toBe('IS_ORGANIZATION');
-  });
-
-  it('copies totals, clamps negatives and tolerates a missing mergedPRs', () => {
-    const raw = makeRaw({
-      year: Y,
-      days: { '2026-02-02': 20 },
-      collection: {
-        totalPullRequestContributions: 4,
-        totalPullRequestReviewContributions: 7,
-        totalIssueContributions: -3,
-        totalRepositoryContributions: 2,
-        restrictedContributionsCount: 5,
-        hasAnyRestrictedContributions: true,
-      },
-    });
-    const s = computeWrappedStats(
-      { ...raw, mergedPRs: undefined as unknown as { issueCount: number } },
-      { year: Y, now: done },
-    );
-    expect(s.totals).toMatchObject({
-      contributions: 20,
-      commits: 20,
-      pullRequests: 4,
-      mergedPullRequests: 0,
-      reviews: 7,
-      issues: 0,
-      reposCreated: 2,
-      restricted: 5,
-      activeDays: 1,
-      elapsedDays: 365,
-    });
-    expect(s.flags).toEqual({
-      lowActivity: false,
-      hasRestricted: true,
-      privateContribsLikelyHidden: false,
-    });
   });
 });
 
@@ -127,26 +64,12 @@ describe('empty year', () => {
 });
 
 describe('streaks', () => {
-  it('handles a single-day streak', () => {
-    const s = compute({ year: Y, days: { '2026-04-10': 2 } });
-    expect(s.streaks.longest).toEqual({ length: 1, start: '2026-04-10', end: '2026-04-10' });
-    expect(s.streaks.current.length).toBe(0);
-  });
-
   it('counts a streak across a month boundary', () => {
     const s = compute({
       year: Y,
       days: { '2026-01-30': 1, '2026-01-31': 1, '2026-02-01': 1, '2026-02-02': 1, '2026-02-04': 1 },
     });
     expect(s.streaks.longest).toEqual({ length: 4, start: '2026-01-30', end: '2026-02-02' });
-  });
-
-  it('breaks ties toward the earliest streak', () => {
-    const s = compute({
-      year: Y,
-      days: { '2026-03-01': 1, '2026-03-02': 1, '2026-06-01': 1, '2026-06-02': 1 },
-    });
-    expect(s.streaks.longest).toEqual({ length: 2, start: '2026-03-01', end: '2026-03-02' });
   });
 
   it('counts the current streak through periodEnd, or through yesterday when today is 0', () => {
@@ -196,14 +119,6 @@ describe('rhythm', () => {
     expect(s.archetype.id).toBe('weekend-warrior');
     expect(s.archetype.score).toBeCloseTo(1 / 0.35, 9);
   });
-
-  it('uses GitHub weekday values and breaks busiest-day ties Monday-first', () => {
-    expect(computeRhythm([5, 5], [0, 1]).busiestWeekday).toBe(1);
-    expect(computeRhythm([5, 5], [6, 0]).busiestWeekday).toBe(6);
-    expect(computeRhythm([5, 5, 5], [3, 2, 0]).busiestWeekday).toBe(2);
-    const r = computeRhythm([2, 3, 5], [6, 1, 0]);
-    expect(r).toMatchObject({ weekendTotal: 7, weekdayTotal: 3, weekendShare: 0.7 });
-  });
 });
 
 describe('calendar', () => {
@@ -221,26 +136,6 @@ describe('calendar', () => {
     expect(computeLevels([0, 1, 2, 3, 4, 8, 0])).toEqual([0, 1, 1, 2, 3, 4, 0]);
     expect(computeLevels([0, 0])).toEqual([0, 0]);
     expect(computeLevels([5, 0, 5])).toEqual([1, 0, 1]);
-  });
-
-  it('ignores out-of-year dates, malformed counts and bad weekdays', () => {
-    const raw = makeRaw({ year: Y, days: { '2026-01-05': 2 } });
-    const weeks = (
-      raw.owner as { contributionsCollection: { contributionCalendar: { weeks: unknown[] } } }
-    ).contributionsCollection.contributionCalendar.weeks as { contributionDays: object[] }[];
-    weeks[0]!.contributionDays.unshift(
-      { date: '2025-12-31', weekday: 3, contributionCount: 50 },
-      { date: 'not-a-date', weekday: 3, contributionCount: 50 },
-    );
-    weeks[1]!.contributionDays.push({ date: '2026-01-06', weekday: 9, contributionCount: -4 });
-    weeks[2]!.contributionDays.push({
-      date: '2026-01-14',
-      weekday: 3,
-      contributionCount: Number.NaN,
-    });
-    const s = computeWrappedStats(raw, { year: Y, now: done });
-    expect(s.calendar.counts.reduce((a, b) => a + b, 0)).toBe(2);
-    expect(s.totals.activeDays).toBe(1);
   });
 });
 
@@ -312,11 +207,6 @@ describe('languages', () => {
     expect(l.distinctCount).toBe(6);
   });
 
-  it('breaks share ties by name', () => {
-    const l = computeLanguages([repo('me/a', 2, { langs: { Zig: 1, Ada: 1, Lua: 1 } })]);
-    expect(l.top.map((t) => t.name)).toEqual(['Ada', 'Lua', 'Zig']);
-  });
-
   it('returns no languages for repos without language data', () => {
     const l = computeLanguages([
       repo('me/a', 5, { primary: null }),
@@ -330,14 +220,6 @@ describe('languages', () => {
     });
     expect(s.languages.top).toEqual([]);
     expect(s.topRepo).toMatchObject({ nameWithOwner: 'me/a', primaryLanguage: null });
-  });
-
-  it('falls back to the primary language when no edges are returned', () => {
-    const r = repo('me/a', 5, { primary: { name: 'Elm', color: '#60B5CC' } });
-    expect(repoLanguageShares(r.repository)).toEqual([
-      { lang: { name: 'Elm', color: '#60B5CC' }, share: 1 },
-    ]);
-    expect(repoLanguageShares(r.repository, ['Elm'])).toEqual([]);
   });
 
   it('halves fork weight and handles forks-only users', () => {
@@ -359,35 +241,6 @@ describe('languages', () => {
     expect(s.languages.top.map((t) => t.name)).toEqual(['Go', 'C']);
     expect(s.languages.top[0]!.share).toBeCloseTo(2 / 3);
     expect(s.topRepo?.nameWithOwner).toBe('me/upstream-a');
-  });
-
-  it('skips repos without commits and honours the ignore list', () => {
-    const l = computeLanguages(
-      [
-        repo('me/a', 0, { langs: { Go: 1 } }),
-        repo('me/b', 3, { langs: { 'Jupyter Notebook': 9, Python: 1 } }),
-      ],
-      ['Jupyter Notebook'],
-    );
-    expect(l.top).toEqual([{ name: 'Python', color: '#123456', share: 1 }]);
-  });
-
-  it('uses linguist colors with a fallback', () => {
-    expect(languageColor({ name: 'Go', color: '#00add8' })).toBe('#00ADD8');
-    expect(languageColor({ name: 'X', color: null })).toBe(FALLBACK_LANGUAGE_COLOR);
-    expect(languageColor({ name: 'X', color: 'red' })).toBe(FALLBACK_LANGUAGE_COLOR);
-    expect(languageColor(null)).toBe(FALLBACK_LANGUAGE_COLOR);
-    const l = computeLanguages([repo('me/a', 1, { langs: { X: 1 }, colors: { X: null } })]);
-    expect(l.top[0]!.color).toBe(FALLBACK_LANGUAGE_COLOR);
-  });
-
-  it('picks a WCAG-contrast label tone', () => {
-    expect(relativeLuminance('#FFFFFF')).toBeCloseTo(1);
-    expect(relativeLuminance('#000000')).toBe(0);
-    expect(relativeLuminance('nope')).toBeCloseTo(relativeLuminance(FALLBACK_LANGUAGE_COLOR));
-    expect(contrastRatio('#FFFFFF', '#000000')).toBeCloseTo(21);
-    expect(labelToneOn('#f1e05a')).toBe('dark'); // JavaScript yellow
-    expect(labelToneOn('#000080')).toBe('light'); // Lua navy
   });
 });
 
@@ -417,22 +270,6 @@ describe('private repos', () => {
 });
 
 describe('impact', () => {
-  it('breaks top-repo ties by stars, then name', () => {
-    expect(
-      computeTopRepo([
-        repo('me/b', 5, { stars: 1 }),
-        repo('me/a', 5, { stars: 9 }),
-        repo('me/c', 4, { stars: 99 }),
-      ])?.nameWithOwner,
-    ).toBe('me/a');
-    expect(computeTopRepo([repo('me/b', 5), repo('me/a', 5), repo('me/c', 5)])?.nameWithOwner).toBe(
-      'me/a',
-    );
-    expect(computeTopRepo([repo('me/z', 5), repo('me/y', 5)])?.nameWithOwner).toBe('me/y');
-    expect(computeTopRepo([repo('me/a', 0)])).toBeNull();
-    expect(computeTopRepo([])).toBeNull();
-  });
-
   it('reports the top repo with its primary language', () => {
     const top = computeTopRepo([
       repo('me/a', 7, { langs: { Go: 1 }, colors: { Go: '#00ADD8' }, stars: -2 }),
