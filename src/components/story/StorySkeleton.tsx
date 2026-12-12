@@ -59,14 +59,33 @@ export function OpenerFirstFrame() {
 }
 
 /** Blurred gradient fill around the stage (cheap CSS layer). */
-export function StageBackdrop({ from, to }: { from?: string; to?: string }) {
+export function StageBackdrop({
+  from,
+  to,
+  layout = 'sides',
+}: {
+  from?: string;
+  to?: string;
+  /**
+   * `sides`: glows beside the stage (desktop, landscape). `bands`: the stage spans the
+   * width and the chrome sits above and below it, so one soft glow per band.
+   */
+  layout?: 'sides' | 'bands';
+}) {
+  const a = from ?? 'rgba(122,92,255,0.35)';
+  const b = to ?? 'rgba(46,230,214,0.18)';
+  const background =
+    layout === 'bands'
+      ? `radial-gradient(90% 14% at 50% 0%, ${a}, transparent 100%), radial-gradient(90% 14% at 50% 100%, ${b}, transparent 100%)`
+      : `radial-gradient(60% 50% at 30% 20%, ${a}, transparent 70%), radial-gradient(60% 50% at 70% 85%, ${b}, transparent 70%)`;
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 opacity-70 blur-3xl transition-[background] duration-700 motion-reduce:transition-none"
-      style={{
-        background: `radial-gradient(60% 50% at 30% 20%, ${from ?? 'rgba(122,92,255,0.35)'}, transparent 70%), radial-gradient(60% 50% at 70% 85%, ${to ?? 'rgba(46,230,214,0.18)'}, transparent 70%)`,
-      }}
+      className={cn(
+        'pointer-events-none absolute inset-0 blur-3xl transition-[background] duration-700 motion-reduce:transition-none',
+        layout === 'bands' ? 'opacity-45' : 'opacity-70',
+      )}
+      style={{ background }}
     />
   );
 }

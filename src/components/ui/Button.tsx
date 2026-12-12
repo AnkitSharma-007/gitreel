@@ -9,12 +9,17 @@ const BASE =
   'inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-2xl font-semibold ' +
   'transition-[background-color,opacity,transform] duration-150 select-none ' +
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan ' +
-  'active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none';
+  'active:scale-[0.98] disabled:cursor-not-allowed disabled:active:scale-100 motion-reduce:transition-none';
 
 const VARIANTS: Record<ButtonVariant, string> = {
-  primary: 'bg-paper text-ink-950 hover:bg-paper/90',
-  secondary: 'bg-ink-900/80 text-paper ring-1 ring-ink-700 hover:bg-ink-700/80 backdrop-blur',
-  ghost: 'text-paper hover:bg-paper/10',
+  // Disabled primary is a dark, inactive button rather than a half-transparent white one
+  // (which reads as a muddy grey over the landing gradient).
+  primary:
+    'bg-paper text-ink-950 not-disabled:hover:bg-paper/90 ' +
+    'disabled:bg-ink-900/80 disabled:text-paper-64 disabled:ring-1 disabled:ring-ink-700 disabled:backdrop-blur',
+  secondary:
+    'bg-ink-900/80 text-paper ring-1 ring-ink-700 not-disabled:hover:bg-ink-700/80 backdrop-blur disabled:opacity-50',
+  ghost: 'text-paper not-disabled:hover:bg-paper/10 disabled:opacity-50',
 };
 
 const SIZES: Record<ButtonSize, string> = {

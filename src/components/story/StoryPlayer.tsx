@@ -51,6 +51,26 @@ export interface StoryPlayerProps {
 
 const noSubscribe = () => () => {};
 
+/** Space (CSS px) the chrome needs above + below the stage: 2 × 4.5rem, as in 16:9. */
+const CHROME_BANDS_PX = 144;
+
+function subscribeResize(onChange: () => void): () => void {
+  window.addEventListener('resize', onChange);
+  return () => window.removeEventListener('resize', onChange);
+}
+
+/**
+ * Whether the 9:16 stage (`STAGE_PORTRAIT`: full width on phones, 92dvh tall from `sm`)
+ * leaves room for the chrome above and below it, as on most tall phones. Then the chrome
+ * sits outside the frame instead of over the scene's own titles.
+ */
+function portraitHasChromeBands(): boolean {
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  const stageH = Math.min((w * 16) / 9, (w >= 640 ? 0.92 : 1) * h);
+  return h - stageH >= CHROME_BANDS_PX;
+}
+
 /**
  * Loads a tone's LUT into the GPU layer's per-tone memo (`loadLutData`), so switching
  * tone later makes no request. Dynamic: `three` is already loaded on GPU tiers.
@@ -338,10 +358,14 @@ export function StoryPlayer({
   const [from, to] = palette.scenes[sceneId];
   const landscape = effectiveRatio === '16:9';
   const chromeHidden = holding;
+  const bands = useSyncExternalStore(subscribeResize, portraitHasChromeBands, () => false);
+  // 16:9 preview, or a portrait screen with room: the chrome sits above and below the
+  // frame instead of over it.
+  const chromeOutside = landscape || bands;
 
   return (
     <div className="bg-ink-950 fixed inset-0 flex items-center justify-center overflow-hidden">
-      <StageBackdrop from={from} to={to} />
+      <StageBackdrop from={from} to={to} layout={!landscape && bands ? 'bands' : 'sides'} />
       <audio ref={audioRef} src={AUDIO_SRC[variant]} preload="none" />
 
       {caps.viewport === 'desktop' ? (
@@ -362,8 +386,7 @@ export function StoryPlayer({
         aria-label={UI.story.regionLabel(login)}
         className={cn(
           'relative select-none [-webkit-touch-callout:none] [-webkit-user-select:none]',
-          // 16:9 preview: the chrome sits above and below the frame instead of over it.
-          landscape && 'py-[4.5rem]',
+          chromeOutside && 'py-[4.5rem]',
         )}
       >
         <div
@@ -385,7 +408,7 @@ export function StoryPlayer({
         <div
           className={cn(
             'pointer-events-none absolute inset-x-0 top-0 px-3 pt-[max(0.25rem,env(safe-area-inset-top))] pb-6 transition-opacity duration-200 motion-reduce:transition-none',
-            !landscape && 'bg-gradient-to-b from-black/45 to-transparent',
+            !chromeOutside && 'bg-gradient-to-b from-black/45 to-transparent',
             chromeHidden && 'opacity-0',
           )}
         >
@@ -429,9 +452,17 @@ export function StoryPlayer({
           ) : null}
         </div>
 
-        {/* Finale CTAs: inside the bottom safe zone, above the bar, so the end card stays visible. */}
+        {/* Finale CTAs: in the frame's empty bottom safe zone (under the watermark), clear
+            of the control bar, so the end card stays visible. */}
         {view.ended ? (
-          <div className="absolute inset-x-0 bottom-[calc(4.25rem+env(safe-area-inset-bottom))] flex justify-center gap-2 px-3">
+          <div
+            className={cn(
+              'absolute inset-x-0 flex justify-center gap-2 px-3',
+              chromeOutside
+                ? 'bottom-[calc(4.5rem+0.75rem)]'
+                : 'bottom-[calc(4.75rem+env(safe-area-inset-bottom))]',
+            )}
+          >
             <Button
               ref={ctaRef}
               variant="secondary"
@@ -450,7 +481,7 @@ export function StoryPlayer({
         <div
           className={cn(
             'pointer-events-none absolute inset-x-0 bottom-0 flex items-center gap-2 px-3 pt-8 pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-opacity duration-200 motion-reduce:transition-none',
-            !landscape && 'bg-gradient-to-t from-black/45 to-transparent',
+            !chromeOutside && 'bg-gradient-to-t from-black/45 to-transparent',
             chromeHidden && 'opacity-0',
           )}
         >
