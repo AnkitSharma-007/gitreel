@@ -77,7 +77,7 @@ export function songCues(variant: TimelineVariant): SongCues {
 
 /**
  * Sections per variant:
- * - full (28 s): intro 0–drop, drop–groove, groove–build (arp enters at `arp`),
+ * - full (35 s): intro 0–drop, drop–groove, groove–build (arp enters at `arp`),
  *   build–hit, peak hit–outro, outro–end;
  * - low-activity (16 s): intro, drop, a one-bar build ending on the hit, peak, outro.
  */

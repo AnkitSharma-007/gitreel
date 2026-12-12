@@ -67,7 +67,7 @@ export interface ExportJob {
   stats: WrappedStats;
   tone: Tone;
   ratio: Ratio;
-  /** Mux the pre-encoded music (`/audio/music-28s.m4a` or `-16s`). */
+  /** Mux the pre-encoded music (`/audio/music-35s.m4a` or `-16s`). */
   withAudio: boolean;
   /**
    * The story variant. Defaults to the one `stats` implies (`flags.lowActivity` → `'low'`,
@@ -91,7 +91,7 @@ export interface ExportProgress {
   sceneIndex: number;
   /** Scenes in this story (7, or 4 for low activity). */
   sceneCount: number;
-  /** Frames encoded so far in this attempt, and the total (840 or 480). */
+  /** Frames encoded so far in this attempt, and the total (1050 or 480). */
   frame: number;
   frames: number;
   /** 0 for the first attempt, +1 per restart. */
@@ -134,7 +134,7 @@ export interface ExportResult {
   /** Where the encode ran. */
   path: 'worker' | 'main';
   frames: number;
-  /** Seconds: 28 or 16. */
+  /** Seconds: 35 or 16. */
   duration: number;
   restarts: readonly ExportRestart[];
   /** For the `?debug=1` report and the `/dev/export` harness. */

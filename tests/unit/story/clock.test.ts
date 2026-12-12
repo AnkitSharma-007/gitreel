@@ -22,8 +22,8 @@ function play(s: ClockState, seconds: number): ClockState {
 
 describe('story clock', () => {
   it('advances with ticks and crosses scene boundaries', () => {
-    const s = play(initialClock('full'), 3.5);
-    expect(s.t).toBeCloseTo(3.5, 5);
+    const s = play(initialClock('full'), 5.5);
+    expect(s.t).toBeCloseTo(5.5, 5);
     expect(sceneIndexOf(s)).toBe(1);
   });
 

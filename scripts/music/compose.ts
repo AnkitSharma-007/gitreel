@@ -4,11 +4,11 @@
  * dependencies, so plain Node 24 runs it:
  *
  *   node scripts/music/compose.ts                      # both variants, release seed
- *   node scripts/music/compose.ts --variant 28 --seed 2
+ *   node scripts/music/compose.ts --variant 35 --seed 2
  *   node scripts/music/compose.ts --variant 16 --out /tmp/x.wav
  *
- * Output defaults to `design/music/preview/music-<28|16>s.wav` for the release seed and
- * `music-<28|16>s-seed<n>.wav` otherwise (WAVs are git-ignored). Encode with
+ * Output defaults to `design/music/preview/music-<35|16>s.wav` for the release seed and
+ * `music-<35|16>s-seed<n>.wav` otherwise (WAVs are git-ignored). Encode with
  * `scripts/encode-audio.sh`. Released under CC0-1.0 (see public/audio/LICENSE.txt).
  */
 import { createHash } from 'node:crypto';
@@ -29,12 +29,12 @@ export const RELEASE_SEED = 1;
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 export const PREVIEW_DIR = join(ROOT, 'design/music/preview');
 
-export const VARIANTS: Record<'28' | '16', TimelineVariant> = {
-  '28': 'full',
+export const VARIANTS: Record<'35' | '16', TimelineVariant> = {
+  '35': 'full',
   '16': 'low-activity',
 };
 
-export function defaultWavName(len: '28' | '16', seed: number): string {
+export function defaultWavName(len: '35' | '16', seed: number): string {
   return seed === RELEASE_SEED ? `music-${len}s.wav` : `music-${len}s-seed${seed}.wav`;
 }
 
@@ -45,7 +45,7 @@ export interface ComposeResult {
 }
 
 /** Renders one variant and writes the WAV. */
-export function compose(len: '28' | '16', seed: number, out: string, log = true): ComposeResult {
+export function compose(len: '35' | '16', seed: number, out: string, log = true): ComposeResult {
   const variant = VARIANTS[len];
   const t0 = performance.now();
   const song = renderSong({ variant, seed });
@@ -74,19 +74,19 @@ export function compose(len: '28' | '16', seed: number, out: string, log = true)
 }
 
 function parseArgs(argv: readonly string[]): {
-  lens: ('28' | '16')[];
+  lens: ('35' | '16')[];
   seed: number;
   out?: string;
   quiet: boolean;
 } {
-  let lens: ('28' | '16')[] = ['28', '16'];
+  let lens: ('35' | '16')[] = ['35', '16'];
   let seed = RELEASE_SEED;
   let out: string | undefined;
   let quiet = false;
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     const v = argv[i + 1];
-    if (a === '--variant' && (v === '28' || v === '16')) {
+    if (a === '--variant' && (v === '35' || v === '16')) {
       lens = [v];
       i++;
     } else if (a === '--seed' && v !== undefined && /^\d+$/.test(v) && Number(v) >= 1) {
@@ -99,7 +99,7 @@ function parseArgs(argv: readonly string[]): {
       quiet = true;
     } else {
       throw new Error(
-        `usage: compose.ts [--variant 28|16] [--seed <n ≥ 1>] [--out file.wav] [--quiet] (bad arg: ${a})`,
+        `usage: compose.ts [--variant 35|16] [--seed <n ≥ 1>] [--out file.wav] [--quiet] (bad arg: ${a})`,
       );
     }
   }

@@ -73,7 +73,7 @@ or shipped to browsers:
 
 | File | Origin | License |
 |---|---|---|
-| `public/audio/music-28s.m4a`, `public/audio/music-16s.m4a` | Original soundtrack composed as code by `scripts/music/compose.ts` (no samples), encoded with a local `ffmpeg` (dev tool, not distributed). See `public/audio/LICENSE.txt` | CC0-1.0 |
+| `public/audio/music-35s.m4a`, `public/audio/music-16s.m4a` | Original soundtrack composed as code by `scripts/music/compose.ts` (no samples), encoded with a local `ffmpeg` (dev tool, not distributed). See `public/audio/LICENSE.txt` | CC0-1.0 |
 | `public/lottie/*.json` (10 archetype badges × Clean/Roast, 4 icons, 3 finale stickers × Clean/Roast) + `manifest.json` | Original motion graphics generated as code by `scripts/lottie/` (no third-party artwork, raster images or fonts). See `public/lottie/LICENSE.txt` | CC0-1.0 |
 | `public/textures/lut-clean.png`, `public/textures/lut-roast.png` | Original colour-grade LUTs generated as code by `scripts/gen-luts.ts` from `src/render/gpu/lut-grade.ts`. See `public/textures/LICENSE.txt` | CC0-1.0 |
 | `design/style-board.html` | Generated design reference (`pnpm lottie:build`). Embeds the CC0 Lottie files above, the OFL-1.1 fonts from `public/fonts/` and an unmodified copy of `@lottiefiles/dotlottie-web` (JS + WASM, MIT; only its trailing `export` statement is rewritten so the page runs from `file://`) | CC0-1.0 (page); embedded components keep their own licenses |

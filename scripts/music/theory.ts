@@ -123,21 +123,25 @@ const STYLES: readonly Style[] = [
     full: {
       intro: [
         ['VImaj9', 1],
+        ['iv9', 1],
         ['VII69', 0.5],
       ],
       drop: [
         ['i9', 1],
         ['VImaj9', 1],
         ['IIImaj9', 1],
+        ['VII69', 1],
       ],
       groove: [
         ['i9', 1],
         ['VImaj9', 1],
         ['IIImaj9', 1],
         ['VII69', 1],
+        ['VImaj9', 1],
       ],
       build: [
         ['iv9', 1],
+        ['VImaj9', 1],
         ['Vsus', 0.5],
         ['V7', 0.5],
       ],
@@ -146,7 +150,7 @@ const STYLES: readonly Style[] = [
         ['VImaj9', 0.5],
         ['VII69', 0.5],
       ],
-      outro: [['iAdd9', 1.5]],
+      outro: [['iAdd9', 1]],
     },
     low: {
       intro: [
@@ -180,20 +184,24 @@ const STYLES: readonly Style[] = [
     full: {
       intro: [
         ['iv9', 1],
+        ['VImaj9', 1],
         ['Vsus', 0.5],
       ],
       drop: [
         ['i9', 1],
         ['v7', 1],
         ['VImaj9', 1],
+        ['VII69', 1],
       ],
       groove: [
         ['i9', 1],
         ['v7', 1],
         ['VImaj9', 1],
         ['iv9', 1],
+        ['v7', 1],
       ],
       build: [
+        ['iv9', 1],
         ['VImaj9', 1],
         ['VII69', 1],
       ],
@@ -202,7 +210,7 @@ const STYLES: readonly Style[] = [
         ['iv9', 0.5],
         ['VII69', 0.5],
       ],
-      outro: [['iAdd9', 1.5]],
+      outro: [['iAdd9', 1]],
     },
     low: {
       intro: [
@@ -233,20 +241,24 @@ const STYLES: readonly Style[] = [
     full: {
       intro: [
         ['IIImaj9', 1],
+        ['VImaj9', 1],
         ['VII69', 0.5],
       ],
       drop: [
         ['VImaj9', 1],
         ['VII69', 1],
         ['i9', 1],
+        ['v7', 1],
       ],
       groove: [
         ['VImaj9', 1],
         ['VII69', 1],
         ['i9', 1],
         ['v7', 1],
+        ['VII69', 1],
       ],
       build: [
+        ['VImaj9', 1],
         ['iv9', 1],
         ['Vsus', 0.5],
         ['V7', 0.5],
@@ -256,7 +268,7 @@ const STYLES: readonly Style[] = [
         ['VImaj9', 0.5],
         ['VII69', 0.5],
       ],
-      outro: [['iAdd9', 1.5]],
+      outro: [['iAdd9', 1]],
     },
     low: {
       intro: [

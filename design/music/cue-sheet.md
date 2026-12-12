@@ -9,25 +9,28 @@
   preceded by a short dip (drop) or a 16th-note gap (hit). Checked by `pnpm music:check`.
 - **Ending:** baked tail; a raised-cosine fade over the last 1.2 s reaches silence exactly at the end.
 
-## Full story: 28.000 s (`public/audio/music-28s.m4a`)
+## Full story: 35.000 s (`public/audio/music-35s.m4a`)
 
 | Time (s) | Bar | Section | Chords | Instruments | Cues |
 | --- | --- | --- | --- | --- | --- |
 | 0.0–1.0 | pickup | intro | VImaj9 (A♭maj9) | pad (filter opening), typing bells, counter ticks, noise + saw riser | `start` 0.0, `handleTypeOn` 0.5 |
-| 1.0–3.0 | pickup | intro | VImaj9 (A♭maj9) → VII69 (B♭6/9) @2.0 | pad (filter opening), typing bells, counter ticks, noise + saw riser | `counterStart` 1.0, `counterLand` 2.5 |
-| 3.0–5.0 | 1 | drop | i9 (Cm9) | kick, clap, open hats, offbeat bass, full pad, crash | `drop` 3.0 |
-| 5.0–7.0 | 2 | drop | VImaj9 (A♭maj9) | kick, clap, open hats, offbeat bass, full pad, crash |  |
-| 7.0–9.0 | 3 | drop | IIImaj9 (E♭maj9) | kick, clap, open hats, offbeat bass, full pad, crash | `skylineReveal` 7.0 |
-| 9.0–11.0 | 4 | groove | i9 (Cm9) | kick, clap, 16th hats, rolling bass, pad, pluck arp (from the arp cue) | `groove` 9.0 |
-| 11.0–13.0 | 5 | groove | VImaj9 (A♭maj9) | kick, clap, 16th hats, rolling bass, pad, pluck arp (from the arp cue) | `roastLine` 11.0 |
-| 13.0–15.0 | 6 | groove | IIImaj9 (E♭maj9) | kick, clap, 16th hats, rolling bass, pad, pluck arp (from the arp cue) | `arp` 13.0 |
-| 15.0–17.0 | 7 | groove | VII69 (B♭6/9) | kick, clap, 16th hats, rolling bass, pad, pluck arp (from the arp cue) |  |
-| 17.0–19.0 | 8 | build | iv9 (Fm9) | snare roll 8ths→16ths→32nds, riser, pad + arp filter sweep, kick drops out, gap | `build` 17.0 |
-| 19.0–21.0 | 9 | build | Vsus (G7sus4) → V7 (G7) @20.0 | snare roll 8ths→16ths→32nds, riser, pad + arp filter sweep, kick drops out, gap |  |
-| 21.0–23.0 | 10 | peak | i9 (Cm9) | impact boom + crash, kick, clap, hats, rolling bass, pad, arp, FM-bell lead | `hit` 21.0 |
-| 23.0–25.0 | 11 | peak | VImaj9 (A♭maj9) → VII69 (B♭6/9) @24.0 | impact boom + crash, kick, clap, hats, rolling bass, pad, arp, FM-bell lead |  |
-| 25.0–27.0 | 12 | outro | iAdd9 (Cm(add9)) | final chord, crash, sub, bells, reverb/delay tail fading to silence | `outro` 25.0, `watermark` 26.0 |
-| 27.0–28.0 | 13 | outro | iAdd9 (Cm(add9)) | final chord, crash, sub, bells, reverb/delay tail fading to silence | `end` 28.0 |
+| 1.0–3.0 | pickup | intro | VImaj9 (A♭maj9) → iv9 (Fm9) @2.0 | pad (filter opening), typing bells, counter ticks, noise + saw riser | `counterStart` 1.0, `counterLand` 2.5 |
+| 3.0–5.0 | pickup | intro | iv9 (Fm9) → VII69 (B♭6/9) @4.0 | pad (filter opening), typing bells, counter ticks, noise + saw riser |  |
+| 5.0–7.0 | 1 | drop | i9 (Cm9) | kick, clap, open hats, offbeat bass, full pad, crash | `drop` 5.0 |
+| 7.0–9.0 | 2 | drop | VImaj9 (A♭maj9) | kick, clap, open hats, offbeat bass, full pad, crash |  |
+| 9.0–11.0 | 3 | drop | IIImaj9 (E♭maj9) | kick, clap, open hats, offbeat bass, full pad, crash | `skylineReveal` 10.0 |
+| 11.0–13.0 | 4 | drop | VII69 (B♭6/9) | kick, clap, open hats, offbeat bass, full pad, crash |  |
+| 13.0–15.0 | 5 | groove | i9 (Cm9) | kick, clap, 16th hats, rolling bass, pad, pluck arp (from the arp cue) | `groove` 13.0 |
+| 15.0–17.0 | 6 | groove | VImaj9 (A♭maj9) | kick, clap, 16th hats, rolling bass, pad, pluck arp (from the arp cue) | `roastLine` 15.5 |
+| 17.0–19.0 | 7 | groove | IIImaj9 (E♭maj9) | kick, clap, 16th hats, rolling bass, pad, pluck arp (from the arp cue) | `arp` 18.0 |
+| 19.0–21.0 | 8 | groove | VII69 (B♭6/9) | kick, clap, 16th hats, rolling bass, pad, pluck arp (from the arp cue) |  |
+| 21.0–23.0 | 9 | groove | VImaj9 (A♭maj9) | kick, clap, 16th hats, rolling bass, pad, pluck arp (from the arp cue) |  |
+| 23.0–25.0 | 10 | build | iv9 (Fm9) | snare roll 8ths→16ths→32nds, riser, pad + arp filter sweep, kick drops out, gap | `build` 23.0 |
+| 25.0–27.0 | 11 | build | VImaj9 (A♭maj9) | snare roll 8ths→16ths→32nds, riser, pad + arp filter sweep, kick drops out, gap |  |
+| 27.0–29.0 | 12 | build | Vsus (G7sus4) → V7 (G7) @28.0 | snare roll 8ths→16ths→32nds, riser, pad + arp filter sweep, kick drops out, gap |  |
+| 29.0–31.0 | 13 | peak | i9 (Cm9) | impact boom + crash, kick, clap, hats, rolling bass, pad, arp, FM-bell lead | `hit` 29.0 |
+| 31.0–33.0 | 14 | peak | VImaj9 (A♭maj9) → VII69 (B♭6/9) @32.0 | impact boom + crash, kick, clap, hats, rolling bass, pad, arp, FM-bell lead |  |
+| 33.0–35.0 | 15 | outro | iAdd9 (Cm(add9)) | final chord, crash, sub, bells, reverb/delay tail fading to silence | `outro` 33.0, `watermark` 33.5, `end` 35.0 |
 
 ## Low-activity edit: 16.000 s (`public/audio/music-16s.m4a`)
 

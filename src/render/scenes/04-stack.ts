@@ -1,5 +1,5 @@
 /**
- * Scene 4 · Stack (13.0–17.0 s, plan §5.4).
+ * Scene 4 · Stack (18.0–23.0 s, plan §5.4).
  *
  * - **L0 (GPU):** the top languages as glowing orbit rings in their official linguist
  *   colours, ring thickness ∝ share (relative to the top language, so one ring never
@@ -207,7 +207,7 @@ function tint(input: RenderInput): readonly [string, string] {
 
 export const stack: SceneModule<StackLayout> = {
   id: 'stack',
-  // Every ring and percentage in (≤ 2.45 s): 16.0 s global.
+  // Every ring and percentage in (≤ 2.45 s): 21.0 s global.
   heroTime: 3.0,
   layout: (spec, input) => stackLayout(spec, input),
 

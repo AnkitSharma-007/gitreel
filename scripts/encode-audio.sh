@@ -4,8 +4,8 @@
 # 48 kHz stereo .m4a with the moov atom first (+faststart).
 #
 # Usage:
-#   scripts/encode-audio.sh                          # release: design/music/preview/music-{28,16}s.wav
-#                                                    #       -> public/audio/music-{28,16}s.m4a
+#   scripts/encode-audio.sh                          # release: design/music/preview/music-{35,16}s.wav
+#                                                    #       -> public/audio/music-{35,16}s.m4a
 #   scripts/encode-audio.sh <in.wav> <out.m4a> <seconds>
 #
 # Requires ffmpeg (any recent build with the native `aac` encoder). The output is
@@ -79,7 +79,7 @@ true_peak() {
 }
 
 if [[ $# -eq 0 ]]; then
-  encode "$ROOT/design/music/preview/music-28s.wav" "$ROOT/public/audio/music-28s.m4a" 28
+  encode "$ROOT/design/music/preview/music-35s.wav" "$ROOT/public/audio/music-35s.m4a" 35
   encode "$ROOT/design/music/preview/music-16s.wav" "$ROOT/public/audio/music-16s.m4a" 16
 elif [[ $# -eq 3 ]]; then
   encode "$1" "$2" "$3"

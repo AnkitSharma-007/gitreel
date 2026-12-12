@@ -1,6 +1,6 @@
 /**
  * Pre-encoded music → AAC packets (plan §2.3, step 4). No `AudioEncoder` anywhere: the
- * baked `music-28s.m4a` / `music-16s.m4a` (P07; fetched on the main thread by
+ * baked `music-35s.m4a` / `music-16s.m4a` (P07; fetched on the main thread by
  * `prefetchExportAudio` and transferred) is demuxed with mediabunny and its packets are
  * muxed as they are, which works the same on iOS, Android and desktop.
  *

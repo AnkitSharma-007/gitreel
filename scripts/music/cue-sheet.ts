@@ -81,7 +81,7 @@ export function cueSheet(seed: number): string {
     '  preceded by a short dip (drop) or a 16th-note gap (hit). Checked by `pnpm music:check`.',
     '- **Ending:** baked tail; a raised-cosine fade over the last 1.2 s reaches silence exactly at the end.',
     '',
-    `## Full story: ${DURATION.full.toFixed(3)} s (\`public/audio/music-28s.m4a\`)`,
+    `## Full story: ${DURATION.full.toFixed(3)} s (\`public/audio/music-35s.m4a\`)`,
     '',
     cueTable('full', seed),
     '',

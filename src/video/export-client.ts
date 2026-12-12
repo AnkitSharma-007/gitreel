@@ -87,9 +87,9 @@ export function exportFileName(login: string, ratio: Ratio, ext = 'mp4'): string
 
 // ── Assets (memoized per page) ────────────────────────────────────────
 
-/** Same-origin music files (year-agnostic names, P07): exactly 28.0 s / 16.0 s. */
+/** Same-origin music files (year-agnostic names, P07): exactly 35.0 s / 16.0 s. */
 export const MUSIC_URL: Readonly<Record<RenderVariant, string>> = Object.freeze({
-  full: '/audio/music-28s.m4a',
+  full: '/audio/music-35s.m4a',
   low: '/audio/music-16s.m4a',
 });
 

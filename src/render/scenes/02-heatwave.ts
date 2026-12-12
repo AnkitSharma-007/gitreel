@@ -1,14 +1,14 @@
 /**
- * Scene 2 · Heatwave (3.0–9.0 s, plan §5.4).
+ * Scene 2 · Heatwave (5.0–13.0 s, plan §5.4).
  *
- * - **In:** the zoom-blur transition lands on the 3.0 s drop (compositor, P10).
+ * - **In:** the zoom-blur transition lands on the 5.0 s drop (compositor, P10).
  * - **L0 (GPU):** the year as a 3D heat skyline (365 instanced bars, height = count,
  *   emissive = heat level). Portrait: 3×4 month blocks under a top-down tilt; landscape:
  *   the 53×7 strip, side-on. The camera dollies one month per half-beat (0.5–3.25 s
- *   local), then pulls back and lands on the whole year exactly at 7.0 s; the peak bar
- *   ignites (bloom) on that beat.
+ *   local), then pulls back (1.75 s) and lands on the whole year exactly at 10.0 s; the
+ *   peak bar ignites (bloom) on that beat.
  * - **Type:** kicker + headline; at the reveal the peak-day callout (projected onto the
- *   peak bar), the peak-month label and the caption. Final state from 4.45 s local.
+ *   peak bar), the peak-month label and the caption. Final state from 5.45 s local.
  * - **Tier C:** a 2D calendar in the same arrangement whose months light up one by one
  *   while a 2D "camera" follows them, then pulls back; the peak cell ignites.
  */
@@ -43,9 +43,10 @@ export const HEATWAVE_TIMING = Object.freeze({
   monthStep: 0.25,
   /** Pull-back starts once December is in focus… */
   pullBack: 0.5 + 11 * 0.25,
-  /** …and lands on the whole year on the 7.0 s cue. */
+  /** …and lands on the whole year on the 10.0 s cue. */
   reveal: CUES.skylineReveal - START,
-  peakMonthIn: 3.7,
+  /** 0.3 s before the reveal. */
+  peakMonthIn: CUES.skylineReveal - START - 0.3,
   calloutIn: CUES.skylineReveal - START,
   captionIn: CUES.skylineReveal - START,
 });
@@ -430,8 +431,8 @@ interface HeatwaveGpu {
 
 export const heatwave: SceneModule<HeatwaveLayout> = {
   id: 'heatwave',
-  // The whole year in frame, peak lit, every label in place (8.0 s global).
-  heroTime: 5.0,
+  // The whole year in frame, peak lit, every label in place (11.0 s global).
+  heroTime: 6.0,
   layout: (spec, input) => heatwaveLayout(spec, input),
 
   draw2dBackground(ctx, input, t, l) {

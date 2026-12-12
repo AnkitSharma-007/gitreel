@@ -37,7 +37,7 @@ function local(f: number, variant: TimelineVariant, id: string): number {
 }
 
 describe('P14 scenes 5–7 + low-activity', () => {
-  it('no fitText overflow; text inside the safe rect; finale legible at 27.5 s', () => {
+  it('no fitText overflow; text inside the safe rect; finale legible at 34.9 s', () => {
     let legibility = 0;
     for (const name of userFixtures()) {
       const stats = fixtureStats(name);
@@ -64,10 +64,10 @@ describe('P14 scenes 5–7 + low-activity', () => {
                 expect(rectInside(r.box, safe), where).toBe(true);
               }
               if (m.id === 'finale' && variant === 'full') {
-                // t = 27.5 s global: every block ≥ 28 logical px (legible at 50 % scale).
+                // t = 34.9 s global (the hero frame): every block ≥ 28 logical px (legible at 50 % scale).
                 const at: TextReport[] = [];
                 const sink = { ...input, debug: { text: (r: TextReport) => at.push(r) } };
-                const tLocal = local(27.5 * FPS, 'full', 'finale');
+                const tLocal = local(34.9 * FPS, 'full', 'finale');
                 m.draw2d(wideCtx().ctx, sink, tLocal, layout);
                 expect(at.some((r) => r.key === 'finale.watermark')).toBe(true);
                 for (const r of at) {
@@ -85,8 +85,8 @@ describe('P14 scenes 5–7 + low-activity', () => {
     expect(legibility).toBeGreaterThan(0);
   });
 
-  it('cues: tile flips on beats, the hit at 21.0 s / 9.0 s, watermark at 26.0 s / 14.0 s (±1 frame)', () => {
-    // Tile i starts flipping on beat i of Impact (17.0, 17.5, 18.0, 18.5 s).
+  it('cues: tile flips on beats, the hit at 29.0 s / 9.0 s, watermark at 33.5 s / 14.0 s (±1 frame)', () => {
+    // Tile i starts flipping on beat i of Impact (23.0, 23.5, 24.0, 24.5 s).
     for (let i = 0; i < 4; i++) {
       const beat = Math.round((CUES.build + i * BEAT) * FPS);
       expect(impactTile(local(beat, 'full', 'impact'), i)).toBe(0);
@@ -104,13 +104,13 @@ describe('P14 scenes 5–7 + low-activity', () => {
       expect(archetypeHit(local(f + 9, variant, 'archetype'))).toBe(0);
     }
 
-    for (const [variant, wm] of [
-      ['full', CUES.watermark],
-      ['low-activity', LOW_ACTIVITY_CUES.watermark],
+    for (const [variant, rv, wm] of [
+      ['full', 'full', CUES.watermark],
+      ['low-activity', 'low', LOW_ACTIVITY_CUES.watermark],
     ] as const) {
       const f = Math.round(wm * FPS);
-      expect(finaleWatermark(local(f - 1, variant, 'finale')).alpha).toBe(0);
-      expect(finaleWatermark(local(f, variant, 'finale')).alpha).toBe(1);
+      expect(finaleWatermark(local(f - 1, variant, 'finale'), rv).alpha).toBe(0);
+      expect(finaleWatermark(local(f, variant, 'finale'), rv).alpha).toBe(1);
     }
   });
 });

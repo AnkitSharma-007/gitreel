@@ -8,7 +8,7 @@
  * - determinism: two separate `compose.ts` runs with the release seed give WAVs with the
  *   same SHA-256 (skip with --no-determinism).
  *
- *   node scripts/music/check.ts [--file <path.m4a>:<28|16> ...] [--seed <n>] [--no-determinism]
+ *   node scripts/music/check.ts [--file <path.m4a>:<35|16> ...] [--seed <n>] [--no-determinism]
  */
 import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -94,7 +94,7 @@ function decodeF32(file: string): Float32Array[] {
   return [l, r];
 }
 
-export function checkFile(file: string, len: '28' | '16'): Line[] {
+export function checkFile(file: string, len: '35' | '16'): Line[] {
   const lines: Line[] = [];
   const seconds = Number(len);
   const probe = JSON.parse(
@@ -139,7 +139,7 @@ export function checkFile(file: string, len: '28' | '16'): Line[] {
   return lines;
 }
 
-export function checkDeterminism(len: '28' | '16', seed: number): Line {
+export function checkDeterminism(len: '35' | '16', seed: number): Line {
   const dir = mkdtempSync(join(tmpdir(), 'gitreel-music-'));
   try {
     const script = join(ROOT, 'scripts/music/compose.ts');
@@ -168,16 +168,16 @@ export function checkDeterminism(len: '28' | '16', seed: number): Line {
 }
 
 function main(argv: readonly string[]): number {
-  const files: [string, '28' | '16'][] = [];
+  const files: [string, '35' | '16'][] = [];
   let seed = RELEASE_SEED;
   let determinism = true;
   for (let k = 0; k < argv.length; k++) {
     const a = argv[k];
     const v = argv[k + 1];
     if (a === '--file' && v) {
-      const m = /^(.*):(28|16)$/.exec(v);
-      if (!m) throw new Error(`--file wants <path>:<28|16>, got ${v}`);
-      files.push([resolve(m[1] as string), m[2] as '28' | '16']);
+      const m = /^(.*):(35|16)$/.exec(v);
+      if (!m) throw new Error(`--file wants <path>:<35|16>, got ${v}`);
+      files.push([resolve(m[1] as string), m[2] as '35' | '16']);
       k++;
     } else if (a === '--seed' && v && /^\d+$/.test(v)) {
       seed = Number(v);
@@ -187,7 +187,7 @@ function main(argv: readonly string[]): number {
   }
   if (files.length === 0) {
     files.push(
-      [join(ROOT, 'public/audio/music-28s.m4a'), '28'],
+      [join(ROOT, 'public/audio/music-35s.m4a'), '35'],
       [join(ROOT, 'public/audio/music-16s.m4a'), '16'],
     );
   }
@@ -201,7 +201,7 @@ function main(argv: readonly string[]): number {
   }
   if (determinism) {
     console.log('compose.ts');
-    for (const len of ['28', '16'] as const) {
+    for (const len of ['35', '16'] as const) {
       const l = checkDeterminism(len, seed);
       if (!l.ok) failed++;
       console.log(`  ${l.ok ? '✓' : '✗'} ${l.name.padEnd(12)} ${l.detail}`);

@@ -46,7 +46,7 @@ export interface SceneWindow {
 }
 
 export const DURATION: { readonly [V in TimelineVariant]: number } = {
-  full: 28.0,
+  full: 35.0,
   'low-activity': 16.0,
 };
 
@@ -60,13 +60,13 @@ function windows(spec: readonly (readonly [SceneId, number, number])[]): readonl
 
 export const SCENES: { readonly [V in TimelineVariant]: readonly SceneWindow[] } = Object.freeze({
   full: windows([
-    ['opener', 0.0, 3.0],
-    ['heatwave', 3.0, 9.0],
-    ['streak', 9.0, 13.0],
-    ['stack', 13.0, 17.0],
-    ['impact', 17.0, 21.0],
-    ['archetype', 21.0, 25.0],
-    ['finale', 25.0, 28.0],
+    ['opener', 0.0, 5.0],
+    ['heatwave', 5.0, 13.0],
+    ['streak', 13.0, 18.0],
+    ['stack', 18.0, 23.0],
+    ['impact', 23.0, 29.0],
+    ['archetype', 29.0, 33.0],
+    ['finale', 33.0, 35.0],
   ]),
   'low-activity': windows([
     ['opener', 0.0, 3.0],
@@ -76,7 +76,7 @@ export const SCENES: { readonly [V in TimelineVariant]: readonly SceneWindow[] }
   ]),
 });
 
-/** Named times (seconds) of the 28 s story; also the music cue sheet (§5.10). */
+/** Named times (seconds) of the 35 s story; also the music cue sheet (§5.10). */
 export const CUES = Object.freeze({
   start: 0.0,
   /** `@handle` types on. */
@@ -86,24 +86,24 @@ export const CUES = Object.freeze({
   /** Counter lands on the beat; particle burst. */
   counterLand: 2.5,
   /** Music drop; Heatwave starts. */
-  drop: 3.0,
+  drop: 5.0,
   /** Camera pulls back to reveal the whole year. */
-  skylineReveal: 7.0,
+  skylineReveal: 10.0,
   /** Groove section; Streak starts. */
-  groove: 9.0,
+  groove: 13.0,
   /** Streak roast/clean line lands. */
-  roastLine: 11.0,
-  /** Arpeggio enters; Stack starts. */
-  arp: 13.0,
+  roastLine: 15.5,
+  /** Arpeggio enters; Stack starts (mid-bar: on the beat, half a bar after a downbeat). */
+  arp: 18.0,
   /** Build; Impact starts. */
-  build: 17.0,
+  build: 23.0,
   /** Impact hit; Archetype starts. */
-  hit: 21.0,
+  hit: 29.0,
   /** Outro; Finale starts. */
-  outro: 25.0,
+  outro: 33.0,
   /** Watermark `{siteHost}/{login}` appears. */
-  watermark: 26.0,
-  end: 28.0,
+  watermark: 33.5,
+  end: 35.0,
 } as const);
 
 /** Named times (seconds) of the 16 s low-activity story and music edit. */
@@ -131,7 +131,7 @@ export function variantFor(lowActivity: boolean): TimelineVariant {
   return lowActivity ? 'low-activity' : 'full';
 }
 
-/** Total frames: 840 (28 s) / 480 (16 s) at 30 fps. */
+/** Total frames: 1050 (35 s) / 480 (16 s) at 30 fps. */
 export function frameCount(variant: TimelineVariant): number {
   return Math.round(DURATION[variant] * FPS);
 }

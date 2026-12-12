@@ -1,4 +1,4 @@
 # Rendered previews are reproducible from `pnpm music:compose [--seed n]` and are large
-# (~8 MB per 28 s WAV), so none are committed.
+# (~10 MB per 35 s WAV), so none are committed.
 *.wav
 *.m4a

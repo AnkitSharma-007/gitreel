@@ -54,7 +54,7 @@ Y. Run `pnpm fixtures:gen --year Y`."
 None of this is required, but a new year is a good moment for it:
 
 - [ ] New music: audition other seeds with
-      `node scripts/music/compose.ts --variant 28 --seed <n>` (WAVs land in
+      `node scripts/music/compose.ts --variant 35 --seed <n>` (WAVs land in
       `design/music/preview/`). To ship one, set `RELEASE_SEED` in
       `scripts/music/compose.ts` (or change the patterns), then run `pnpm music:compose`,
       `pnpm music:encode` (needs `ffmpeg`), `pnpm music:check` and `pnpm music:cues`.

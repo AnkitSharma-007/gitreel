@@ -155,7 +155,7 @@ export function isStaleForDisplay(stats: WrappedStats, nowMs: number): boolean {
 export const AUDIO_DRIFT_S = 0.15;
 
 export const AUDIO_SRC: { readonly [V in TimelineVariant]: string } = Object.freeze({
-  full: '/audio/music-28s.m4a',
+  full: '/audio/music-35s.m4a',
   'low-activity': '/audio/music-16s.m4a',
 });
 

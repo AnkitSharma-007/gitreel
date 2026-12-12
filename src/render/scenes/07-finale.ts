@@ -1,10 +1,10 @@
 /**
- * Scene 7 · Finale (25.0–28.0 s; 13.0–16.0 s in the low-activity story, plan §5.4).
+ * Scene 7 · Finale (33.0–35.0 s; 13.0–16.0 s in the low-activity story, plan §5.4).
  *
  * - **Type:** the summary card settles: kicker, display name, year label, a stat grid
  *   (total, longest streak, top language, top-repo stars; the stars cell is dropped when
  *   there is no top repo), the archetype badge + name, sign-off and CTA. The watermark
- *   `{siteHost}/{login}` stamps in on the 26.0 s (14.0 s) cue.
+ *   `{siteHost}/{login}` stamps in on the 33.5 s (14.0 s) cue.
  * - **Lottie:** the year seal sticker (the year is drawn on its centre disc by the type
  *   layer) and the settled archetype badge.
  * - **L0 (GPU):** the brand flow field and subtle confetti. **Tier C:** 2D flow + confetti.
@@ -19,13 +19,14 @@ import { safeRect } from '../layout';
 import { badgeAsset, lottieFrame, lottieMeta, stickerAsset } from '../lottie/assets';
 import { mixHex, withAlpha } from '../palette';
 import { drawFitText } from '../primitives';
-import { CUES } from '../timeline';
+import { CUES, LOW_ACTIVITY_CUES } from '../timeline';
 import type {
   GpuHandle,
   LayoutSpec,
   LottiePlacement,
   Rect,
   RenderInput,
+  RenderVariant,
   SceneLayout,
   SceneModule,
 } from '../types';
@@ -33,8 +34,14 @@ import type { Confetti, FlowBackground } from '../gpu/objects';
 import { center, drawFitCounter, paintFlow, rect, rise, slotsOf } from './_shared/a-kit';
 import { drawCard, drawConfetti, withHoles, type Hole } from './_shared/b-kit';
 
-/** The watermark cue, seconds into the finale (26.0 − 25.0 = 14.0 − 13.0 = 1.0). */
-export const FINALE_WATERMARK = CUES.watermark - CUES.outro;
+/**
+ * The watermark cue, seconds into the finale, per story: full 33.5 − 33.0 = 0.5 (the
+ * 2 s finale settles early), low-activity 14.0 − 13.0 = 1.0.
+ */
+export const FINALE_WATERMARK: { readonly [V in RenderVariant]: number } = Object.freeze({
+  full: CUES.watermark - CUES.outro,
+  low: LOW_ACTIVITY_CUES.watermark - LOW_ACTIVITY_CUES.outro,
+});
 
 /** Scene-local timing (seconds). */
 export const FINALE_TIMING = Object.freeze({
@@ -51,14 +58,17 @@ export const FINALE_TIMING = Object.freeze({
   nameIn: 0.55,
   signoffIn: 0.7,
   ctaIn: 0.9,
-  watermark: FINALE_WATERMARK,
   confetti: 0.1,
 });
 
 /** Watermark: 0 before the cue frame, fully opaque from it (it stamps in on the beat). */
-export function finaleWatermark(tLocal: number): { alpha: number; settle: number } {
-  if (tLocal < FINALE_TIMING.watermark - 1e-6) return { alpha: 0, settle: 0 };
-  return { alpha: 1, settle: tween(tLocal, FINALE_TIMING.watermark, 0.35, easeOutExpo) };
+export function finaleWatermark(
+  tLocal: number,
+  variant: RenderVariant,
+): { alpha: number; settle: number } {
+  const at = FINALE_WATERMARK[variant];
+  if (tLocal < at - 1e-6) return { alpha: 0, settle: 0 };
+  return { alpha: 1, settle: tween(tLocal, at, 0.35, easeOutExpo) };
 }
 
 /** Minimum text size (logical px) of every settled finale block: legible at 50 % scale. */
@@ -171,8 +181,9 @@ function confettiColors(input: RenderInput): string[] {
 
 export const finale: SceneModule<FinaleLayout> = {
   id: 'finale',
-  // Everything settled, watermark in, confetti still falling (27.5 s / 15.5 s global).
-  heroTime: 2.5,
+  // Everything settled (the seal lands by 1.85 s), watermark in, confetti still falling
+  // (34.9 s / 14.9 s global). Inside the full story's 2 s finale.
+  heroTime: 1.9,
   layout: (spec, input) => finaleLayout(spec, input),
 
   draw2dBackground(ctx, input, t) {
@@ -425,7 +436,7 @@ export const finale: SceneModule<FinaleLayout> = {
     });
 
     // Watermark: stamps in on the cue.
-    const wm = finaleWatermark(t);
+    const wm = finaleWatermark(t, input.variant);
     if (wm.alpha > 0) {
       const box = b.watermark!;
       const wc = center(box);

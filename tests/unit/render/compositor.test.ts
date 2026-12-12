@@ -46,7 +46,7 @@ describe('registry', () => {
 describe('Lite compositor', () => {
   const stats = fixtureStats('fixture-polyglot');
 
-  it('switches scenes exactly at timeline boundaries (28 s)', () => {
+  it('switches scenes exactly at timeline boundaries (35 s)', () => {
     const calls: { id: SceneId; tLocal: number; kind: 'bg' | '2d' }[] = [];
     const input = buildRenderInput(stats, 'clean', '9:16', 'C');
     const { comp } = lite(input, spyRegistry(calls));
@@ -86,14 +86,14 @@ describe('Lite compositor', () => {
     const calls: { id: SceneId; tLocal: number; kind: 'bg' | '2d' }[] = [];
     const input = buildRenderInput(stats, 'clean', '9:16', 'C');
     const { comp, log } = lite(input, spyRegistry(calls));
-    comp.render(3 - TRANSITION / 2);
+    comp.render(5 - TRANSITION / 2);
     expect(calls.map((c) => c.id)).toEqual(['opener', 'opener', 'heatwave', 'heatwave']);
     expect(calls[2]!.tLocal).toBe(0);
     expect(
       log.filter((l) => l.startsWith('globalAlpha=')).some((l) => l === 'globalAlpha=0.5000'),
     ).toBe(true);
     calls.length = 0;
-    comp.render(3 - TRANSITION - 0.01);
+    comp.render(5 - TRANSITION - 0.01);
     expect(calls.map((c) => c.id)).toEqual(['opener', 'opener']);
   });
 });

@@ -28,7 +28,7 @@ export const COPY_SCENE_IDS = [
 ] as const;
 export type CopySceneId = (typeof COPY_SCENE_IDS)[number];
 
-/** Scene order of the 28 s story/video (`SCENES.full`). */
+/** Scene order of the 35 s story/video (`SCENES.full`). */
 export const FULL_SCENE_ORDER = [
   'opener',
   'heatwave',

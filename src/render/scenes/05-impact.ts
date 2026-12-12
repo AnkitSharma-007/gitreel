@@ -1,9 +1,10 @@
 /**
- * Scene 5 · Impact (17.0–21.0 s, plan §5.4).
+ * Scene 5 · Impact (23.0–29.0 s, plan §5.4).
  *
  * - **Type:** four stat tiles (commits, merged PRs, reviews, issues) flip in on
  *   consecutive beats (0, 0.5, 1.0, 1.5 s local), each number rolling while it turns.
- * - **Top repo card:** slides up on the 4th beat; its star counter counts up, then a
+ * - **Top repo card:** slides up on the 5th beat (2.0 s local), once the last tile has
+ *   turned; its star counter counts up, then a
  *   star shower bursts from the star icon (`icon-star` Lottie).
  * - **No top repo:** the card keeps the copy's no-repo text and drops the stars block
  *   (no counter, no icon, no shower).
@@ -40,11 +41,11 @@ export const IMPACT_TIMING = Object.freeze({
   beat: BEAT,
   flip: 0.45,
   roll: 0.6,
-  cardIn: 3 * BEAT,
+  cardIn: 4 * BEAT,
   cardDur: 0.6,
-  starsStart: 3 * BEAT + 0.2,
+  starsStart: 4 * BEAT + 0.2,
   starsDur: 0.6,
-  shower: 3 * BEAT + 0.4,
+  shower: 4 * BEAT + 0.4,
 });
 
 /** Flip progress 0 → 1 of tile `i` (linear; 0 up to the beat frame, > 0 right after). */
@@ -172,8 +173,8 @@ interface ImpactGpu {
 
 export const impact: SceneModule<ImpactLayout> = {
   id: 'impact',
-  // Every tile and the repo card are in (≤ 2.3 s): 20.0 s global, before the 20.6 s transition.
-  heroTime: 3.0,
+  // Every tile and the repo card are in (≤ 2.8 s): 26.5 s global, before the 28.6 s transition.
+  heroTime: 3.5,
   layout: (spec, input) => impactLayout(spec, input),
 
   draw2dBackground(ctx, input, t, l) {

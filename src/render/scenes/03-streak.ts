@@ -1,5 +1,5 @@
 /**
- * Scene 3 · Streak (9.0–13.0 s, plan §5.4).
+ * Scene 3 · Streak (13.0–18.0 s, plan §5.4).
  *
  * - **Type:** the longest-streak counter (with the Lottie flame), its label and range.
  * - **Trail:** a light trail draws the streak day by day through a two-row calendar
@@ -7,7 +7,7 @@
  *   type layer on every tier, so on A/B the GPU post bloom makes it glow, and GPU
  *   sparks lift off the head as it travels.
  * - **Ring:** the weekday/weekend split sweeps in as a two-colour ring.
- * - **Roast line** lands exactly on the 11.0 s cue and holds for 2 s.
+ * - **Roast line** lands exactly on the 15.5 s cue and holds for 2.5 s.
  *
  * 9:16: number top, trail, ring bottom. 16:9: number + trail left, ring right.
  */
@@ -51,11 +51,11 @@ export const STREAK_TIMING = Object.freeze({
   counterDur: 0.8,
   labelIn: 0.35,
   trailStart: 0.5,
-  trailDur: 1.2,
-  ringStart: 1.2,
+  trailDur: 1.6,
+  ringStart: 1.4,
   ringDur: 0.7,
-  splitIn: 1.35,
-  /** The roast line lands (fully in) on the 11.0 s cue. */
+  splitIn: 1.55,
+  /** The roast line lands (fully in) on the 15.5 s cue. */
   roastLand: CUES.roastLine - START,
   roastDur: 0.25,
 });
@@ -351,8 +351,8 @@ function trailBursts(input: RenderInput, l: StreakLayout) {
 
 export const streak: SceneModule<StreakLayout> = {
   id: 'streak',
-  // Roast line in (11.0 s) and held: 12.0 s global.
-  heroTime: 3.0,
+  // Roast line in (15.5 s) and held: 16.5 s global.
+  heroTime: 3.5,
   layout: (spec, input) => streakLayout(spec, input),
 
   draw2dBackground(ctx, input, t, l) {

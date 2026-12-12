@@ -1,5 +1,5 @@
 /**
- * Scene 1 · Opener (0.0–3.0 s, plan §5.4).
+ * Scene 1 · Opener (0.0–5.0 s; 0.0–3.0 s in the low-activity story, plan §5.4).
  *
  * - **L0 (GPU):** the flow gradient blooms from black; a rim-lit emblem (rotating
  *   duotone rim + halo) pops in around the avatar; on the 2.5 s beat a particle burst
@@ -266,7 +266,8 @@ interface OpenerGpu {
 
 export const opener: SceneModule<OpenerLayout> = {
   id: 'opener',
-  // The counter has landed (2.5 s) and the burst is flying. Before the 2.6 s transition.
+  // The counter has landed (2.5 s) and the burst is flying. Before the low-activity
+  // story's 2.6 s transition (the full story's is at 4.6 s); shared by both stories.
   heroTime: 2.58,
   layout: (spec, input) => openerLayout(spec, input),
 

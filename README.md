@@ -2,7 +2,7 @@
 
 **Your year on GitHub, as a short, shareable video.**
 
-Type a GitHub username and GitReel turns that person's public year into a 28-second
+Type a GitHub username and GitReel turns that person's public year into a 35-second
 animated story: contribution heatmap, streaks, languages, impact and a developer
 archetype, scored to an original soundtrack. Then export it as an MP4 for Stories, Reels,
 Shorts or a post, rendered and encoded **entirely in your browser**.

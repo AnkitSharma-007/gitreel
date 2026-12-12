@@ -242,7 +242,7 @@ export async function inspectMp4(data: ArrayBuffer | Uint8Array): Promise<Mp4Inf
 
 export interface Mp4Expectation {
   ratio: Ratio;
-  /** Seconds: 28 or 16. */
+  /** Seconds: 35 or 16. */
   duration: number;
   /** true = an AAC track must be present; false = none. */
   audio: boolean;

@@ -1,7 +1,7 @@
 /**
- * Scene 6 · Archetype (21.0–25.0 s; 9.0–13.0 s in the 16 s low-activity story, plan §5.4).
+ * Scene 6 · Archetype (29.0–33.0 s; 9.0–13.0 s in the 16 s low-activity story, plan §5.4).
  *
- * - **Hit (tLocal 0 = the 21.0 s / 9.0 s cue):** the post pass's chromatic-split
+ * - **Hit (tLocal 0 = the 29.0 s / 9.0 s cue):** the post pass's chromatic-split
  *   "impact frame" (A/B, `impactAfterglow`) plus a white flash on every tier; Tier C adds
  *   2D RGB-split glows and glitch bands as its stand-in. A GPU particle burst fires from
  *   the badge (2D sparks on Tier C).

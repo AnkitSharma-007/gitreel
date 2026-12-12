@@ -6,11 +6,11 @@ describe('reduced motion', () => {
   const hero = () => 1.5;
   it('holds each scene on its hero frame', () => {
     expect(renderTime(0.2, 'full', true, hero)).toBe(1.5);
-    expect(renderTime(2.9, 'full', true, hero)).toBe(1.5);
-    expect(renderTime(3.0, 'full', true, hero)).toBe(4.5);
-    // Inside the transition window (8.6–9.0) it is still Heatwave's hero frame: a cut.
-    expect(renderTime(8.8, 'full', true, hero)).toBe(4.5);
-    expect(renderTime(28, 'full', true, hero)).toBe(26.5);
+    expect(renderTime(4.9, 'full', true, hero)).toBe(1.5);
+    expect(renderTime(5.0, 'full', true, hero)).toBe(6.5);
+    // Inside the transition window (12.6–13.0) it is still Heatwave's hero frame: a cut.
+    expect(renderTime(12.8, 'full', true, hero)).toBe(6.5);
+    expect(renderTime(35, 'full', true, hero)).toBe(34.5);
   });
 });
 

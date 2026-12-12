@@ -49,7 +49,7 @@ describe('cardTimes', () => {
       expect(times[i]!.t).toBeGreaterThanOrEqual(s.start);
       expect(times[i]!.t).toBeLessThan(s.end);
     });
-    expect(times[7]!.t).toBeCloseTo(28 - 1 / 30, 6);
+    expect(times[7]!.t).toBeCloseTo(35 - 1 / 30, 6);
   });
 });
 
