@@ -1,5 +1,5 @@
 /**
- * Seeded randomness for the renderer (AGENTS.md determinism rule): the only allowed
+ * Seeded randomness for the renderer (CONTRIBUTING.md determinism rule): the only allowed
  * source of "random" numbers in `src/render`. Pure and worker-safe.
  */
 import { fnv1a } from '@/core/copy/hash';

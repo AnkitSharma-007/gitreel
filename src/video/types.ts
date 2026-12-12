@@ -3,7 +3,7 @@
  * export UI (P15) agree on.
  *
  * FROZEN CONTRACT (owner P12). Consumers: P15 (export sheet), P17 (QA). Changing a shape
- * needs owner approval (AGENTS.md).
+ * needs owner approval (CONTRIBUTING.md, "Stable interfaces").
  *
  * Types only, plus the small `ExportError` class. No mediabunny, no DOM access.
  */

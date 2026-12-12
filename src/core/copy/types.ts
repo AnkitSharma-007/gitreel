@@ -4,7 +4,7 @@
  *
  * FROZEN CONTRACT (owner P06). Consumed by P08 (placeholder scenes), P11 (story,
  * a11y mirror, state pages), P13/P14 (scenes), P15 (caption) and P16 (OG, metadata).
- * Renaming a slot or lowering a budget needs owner approval (AGENTS.md).
+ * Renaming a slot or lowering a budget needs owner approval (CONTRIBUTING.md, "Stable interfaces").
  *
  * Copy is derived on the client from `(stats, tone)`; it is never part of `WrappedStats`.
  * Scenes must render only these slots plus raw numbers/names from `WrappedStats`

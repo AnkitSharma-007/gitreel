@@ -3,7 +3,7 @@
  * module agrees on.
  *
  * FROZEN CONTRACT (owner P08). Consumers: P10 (GPU + Lottie layers), P11 (story),
- * P12 (export), P13/P14 (scenes), P15. Changing a shape needs owner approval (AGENTS.md).
+ * P12 (export), P13/P14 (scenes), P15. Changing a shape needs owner approval (CONTRIBUTING.md).
  *
  * Worker-safe: types only, no DOM globals beyond canvas/bitmap types.
  */

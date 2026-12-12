@@ -1,7 +1,7 @@
 /**
  * Structured server logging: one JSON object per line on `console.*`.
  *
- * Privacy rules (plan §1.4, AGENTS.md):
+ * Privacy rules (plan §1.4; README "Privacy"):
  * - never log tokens, keys or secrets: fields whose name looks secret are replaced
  *   by `[redacted]` before printing;
  * - no PII beyond the GitHub login: callers must not pass IP addresses, user agents
