@@ -4,6 +4,12 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
+    inputs:
+      update_goldens:
+        description: 'Regenerate the Linux golden frames (uploaded as the "goldens-linux" artifact) instead of comparing'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -59,3 +65,121 @@ jobs:
 
       - name: Build
         run: pnpm build
+
+  licenses:
+    name: Licenses
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - run: corepack enable
+      - name: Locate pnpm store
+        id: pnpm-store
+        run: echo "path=$(pnpm store path --silent)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        with:
+          path: ${{ steps.pnpm-store.outputs.path }}
+          key: pnpm-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: pnpm-${{ runner.os }}-
+      - run: pnpm install --frozen-lockfile
+      - name: Production dependency licenses + THIRD_PARTY_LICENSES.md coverage
+        run: pnpm check:licenses
+
+  # Browser harness (plan §7.3): golden frames, the /dev/export harness + verify-mp4, and
+  # export ≡ story parity, in Google Chrome (H.264 WebCodecs) against `pnpm dev`.
+  browser:
+    name: Browser harness (Chrome)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - run: corepack enable
+      - name: Locate pnpm store
+        id: pnpm-store
+        run: echo "path=$(pnpm store path --silent)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        with:
+          path: ${{ steps.pnpm-store.outputs.path }}
+          key: pnpm-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: pnpm-${{ runner.os }}-
+      - run: pnpm install --frozen-lockfile
+      - name: Install Google Chrome and ffmpeg
+        run: |
+          pnpm exec playwright install --with-deps chrome
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+
+      - name: Regenerate Linux golden frames
+        if: ${{ inputs.update_goldens }}
+        run: pnpm golden:update
+
+      - name: Upload Linux golden frames
+        if: ${{ inputs.update_goldens }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: goldens-linux
+          path: tests/render/__golden__/linux/
+
+      - name: Golden frames, export harness, parity
+        if: ${{ !inputs.update_goldens }}
+        run: pnpm test:browser
+
+      - name: Upload exported MP4s, parity frames and golden diffs
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-harness-results
+          path: |
+            test-results/
+            playwright-report/
+          retention-days: 14
+
+  # Page-load budgets on the production build: TTFSF + story-route JS (perf) and axe
+  # (a11y) on the landing, a story and a state page.
+  prod-scans:
+    name: Perf & a11y (production build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # GitHub runners have no GPU (SwiftShader WebGL) and slower cores than the
+      # reference machine, so CI holds TTFSF to a looser bound. The 2.0 s budget is
+      # held on the reference machine (`pnpm test:prod` there, no override).
+      PERF_TTFSF_BUDGET_MS: '6000'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - run: corepack enable
+      - name: Locate pnpm store
+        id: pnpm-store
+        run: echo "path=$(pnpm store path --silent)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        with:
+          path: ${{ steps.pnpm-store.outputs.path }}
+          key: pnpm-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: pnpm-${{ runner.os }}-
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chrome
+      - run: pnpm build
+      - name: Perf + a11y scans
+        run: pnpm test:prod
+
+      - name: Upload report
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: prod-scans-results
+          path: |
+            test-results/
+            playwright-report/
+          retention-days: 14

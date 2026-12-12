@@ -39,6 +39,17 @@ not sold by themselves.
 Packages that Next.js itself bundles or depends on (for example `sharp`/libvips for
 self-hosted image optimization) are governed by their own licenses.
 
+`pnpm check:licenses` (run in CI) checks every installed production package against
+the accepted licenses above (plus OFL-1.1 and CC0-1.0 for assets) and checks that this
+file lists every direct runtime dependency. Two packages of Next.js's own toolchain fall
+outside that list and are accepted as exceptions. Neither is part of the app's code
+or shipped to browsers:
+
+| Package | License | Why it is present |
+|---|---|---|
+| `@img/sharp-libvips-*` | LGPL-3.0-or-later | libvips, the native library behind Next's optional `sharp` image optimizer (server only, dynamically linked, unmodified; GitReel doesn't use `next/image`) |
+| `caniuse-lite` | CC-BY-4.0 | browser-support data that browserslist reads at build time |
+
 ## Build and development tools (not shipped to browsers)
 
 | Package | License |
@@ -57,8 +68,6 @@ self-hosted image optimization) are governed by their own licenses.
 
 | File | Origin | License |
 |---|---|---|
-| `spikes/gpu-encode/assets/spike-badge.json` | Hand-written Lottie test animation (GitReel contributors) | CC0-1.0 |
-| `spikes/gpu-encode/assets/tone-3s.m4a` | Synthetic test tone generated with a local `ffmpeg` (dev tool, not distributed) | CC0-1.0 |
 | `public/audio/music-28s.m4a`, `public/audio/music-16s.m4a` | Original soundtrack composed as code by `scripts/music/compose.ts` (no samples), encoded with a local `ffmpeg` (dev tool, not distributed). See `public/audio/LICENSE.txt` | CC0-1.0 |
 | `public/lottie/*.json` (10 archetype badges × Clean/Roast, 4 icons, 3 finale stickers × Clean/Roast) + `manifest.json` | Original motion graphics generated as code by `scripts/lottie/` (no third-party artwork, raster images or fonts). See `public/lottie/LICENSE.txt` | CC0-1.0 |
 | `public/textures/lut-clean.png`, `public/textures/lut-roast.png` | Original colour-grade LUTs generated as code by `scripts/gen-luts.ts` from `src/render/gpu/lut-grade.ts`. See `public/textures/LICENSE.txt` | CC0-1.0 |

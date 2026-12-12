@@ -10,7 +10,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
 
-import { GOLDEN_DIR, openScenes, UPDATE_GOLDEN } from '../harness';
+import { GOLDEN_DIR, openScenes, saveGoldenFailure, UPDATE_GOLDEN } from '../harness';
 
 const SCALE = 0.125;
 const SSIM = 0.99;
@@ -32,6 +32,7 @@ async function expectGoldenP14(page: Page, name: string, t: number): Promise<voi
     ([b64, time, scale]) => window.__gitreel!.compareGolden(b64, time, scale),
     [png, t, SCALE] as const,
   );
+  if (r.ssim < SSIM) await saveGoldenFailure(page, file, t, SCALE);
   expect(r.ssim, `${name}: SSIM ${r.ssim.toFixed(5)} (${r.diff} px differ)`).toBeGreaterThanOrEqual(
     SSIM,
   );

@@ -2,7 +2,7 @@
  * Shared Playwright helpers for the `/dev/scenes` harness (`window.__gitreel`).
  * Used by P08's specs and by P13/P14 golden frames.
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { expect, type Page } from '@playwright/test';
 
@@ -46,11 +46,44 @@ export async function openScenes(page: Page, q: SceneQuery = {}): Promise<void> 
   await page.waitForFunction(() => window.__gitreel?.ready === true, null, { timeout: 60_000 });
 }
 
-export const GOLDEN_DIR = path.join(process.cwd(), 'tests', 'render', '__golden__');
+const GOLDEN_ROOT = path.join(process.cwd(), 'tests', 'render', '__golden__');
+const LINUX_GOLDEN_DIR = path.join(GOLDEN_ROOT, 'linux');
+/** `UPDATE_GOLDEN=1` (`pnpm golden:update`) rewrites the golden set. */
+export const UPDATE_GOLDEN = process.env.UPDATE_GOLDEN === '1';
+/**
+ * Goldens are machine-specific (font rasterisation, GPU). The reference set comes from
+ * the reference Mac. Linux (CI, SwiftShader) keeps its own set under `__golden__/linux/`
+ * once one is committed (P17: the CI workflow's `update_goldens` run uploads it); until
+ * then Linux compares with the reference set.
+ */
+export const GOLDEN_DIR =
+  process.platform === 'linux' && (UPDATE_GOLDEN || existsSync(LINUX_GOLDEN_DIR))
+    ? LINUX_GOLDEN_DIR
+    : GOLDEN_ROOT;
+
+/**
+ * After a golden mismatch: keep the current frame next to the expected one under
+ * `test-results/golden-diff/` (uploaded by CI on failure).
+ */
+export async function saveGoldenFailure(
+  page: Page,
+  expectedFile: string,
+  t: number,
+  scale: number,
+): Promise<void> {
+  const rel = path.relative(GOLDEN_DIR, expectedFile).replace(/\.png$/, '');
+  const base = path.join(process.cwd(), 'test-results', 'golden-diff', rel);
+  mkdirSync(path.dirname(base), { recursive: true });
+  const cap = await page.evaluate(([time, s]) => window.__gitreel!.capture(time, s), [
+    t,
+    scale,
+  ] as const);
+  writeFileSync(`${base}.actual.png`, Buffer.from(cap.png, 'base64'));
+  copyFileSync(expectedFile, `${base}.expected.png`);
+}
 /** Golden frames are stored at half size to keep the repo small (grain defeats PNG compression). */
 export const GOLDEN_SCALE = 0.5;
 export const GOLDEN_SSIM = 0.995;
-export const UPDATE_GOLDEN = process.env.UPDATE_GOLDEN === '1';
 
 /**
  * Compare the current harness frame at `t` with `__golden__/{name}.png` (SSIM ≥
