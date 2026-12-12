@@ -51,6 +51,90 @@ export function textOn(bg: string): string {
     : COLORS['ink-950'];
 }
 
+// ── Language colours on ink ───────────────────────────────────────────
+
+/** Linguist colours below this contrast on ink-950 are lifted (C's #555555 is ~2.7). */
+export const LANGUAGE_MIN_CONTRAST = 5.5;
+/** Two language colours closer than this (sRGB distance, 0–441) are pushed apart. */
+export const LANGUAGE_MIN_DISTANCE = 80;
+
+function rgbToHsl(r: number, g: number, b: number): [number, number, number] {
+  const R = r / 255;
+  const G = g / 255;
+  const B = b / 255;
+  const max = Math.max(R, G, B);
+  const min = Math.min(R, G, B);
+  const l = (max + min) / 2;
+  const d = max - min;
+  if (d === 0) return [0, 0, l];
+  const s = d / (1 - Math.abs(2 * l - 1));
+  const h =
+    max === R
+      ? ((G - B) / d + (G < B ? 6 : 0)) * 60
+      : max === G
+        ? ((B - R) / d + 2) * 60
+        : ((R - G) / d + 4) * 60;
+  return [h, s, l];
+}
+
+function hslToHex(h: number, s: number, l: number): string {
+  const C = (1 - Math.abs(2 * l - 1)) * s;
+  const hp = (((h % 360) + 360) % 360) / 60;
+  const X = C * (1 - Math.abs((hp % 2) - 1));
+  const [r, g, b] =
+    hp < 1
+      ? [C, X, 0]
+      : hp < 2
+        ? [X, C, 0]
+        : hp < 3
+          ? [0, C, X]
+          : hp < 4
+            ? [0, X, C]
+            : hp < 5
+              ? [X, 0, C]
+              : [C, 0, X];
+  const m = l - C / 2;
+  return hexOf((r + m) * 255, (g + m) * 255, (b + m) * 255);
+}
+
+function rgbDistance(a: string, b: string): number {
+  const [ar, ag, ab] = rgbOf(a);
+  const [br, bg, bb] = rgbOf(b);
+  return Math.hypot(ar - br, ag - bg, ab - bb);
+}
+
+/** Mix toward white until the colour reads on ink-950 (keeps its hue). */
+function liftOnInk(hex: string): string {
+  let c = hex;
+  for (let i = 0; i < 12 && contrastRatio(c, COLORS['ink-950']) < LANGUAGE_MIN_CONTRAST; i++) {
+    c = mixHex(c, '#FFFFFF', 0.1);
+  }
+  return c;
+}
+
+/**
+ * The colours the language scene and the finale draw, in `languages.top` order: each
+ * linguist colour lifted to read on ink (so a dark one, such as C's grey, is not the
+ * dimmest ring on screen), and any colour too close to an earlier one nudged in hue or
+ * lightness so two languages never share a swatch (TypeScript and Lean are both blue).
+ */
+export function languageDisplayColors(colors: readonly string[]): string[] {
+  const out: string[] = [];
+  for (const raw of colors) {
+    const base = liftOnInk(HEX.test(raw) ? raw : '#8B8B9A');
+    const [h, s, l] = rgbToHsl(...rgbOf(base));
+    const variants = [
+      base,
+      ...[40, -40, 80, -80, 140].map((dh) => hslToHex(h + dh, Math.max(s, 0.45), l)),
+      hslToHex(h, s, Math.min(0.85, l + 0.18)),
+    ].map(liftOnInk);
+    const pick =
+      variants.find((v) => out.every((o) => rgbDistance(o, v) >= LANGUAGE_MIN_DISTANCE)) ?? base;
+    out.push(pick);
+  }
+  return out;
+}
+
 /** Calendar heat scale (levels 0–4): ink → volt, deliberately not GitHub green (§5.2). */
 export const HEAT_SCALE: Palette['heat'] = Object.freeze([
   COLORS['ink-700'],

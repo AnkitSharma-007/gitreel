@@ -1,14 +1,15 @@
 /**
- * Scene 2 · Heatwave (5.0–13.0 s, plan §5.4).
+ * Scene 2 · Heatwave (5.0–11.0 s, plan §5.4).
  *
  * - **In:** the zoom-blur transition lands on the 5.0 s drop (compositor, P10).
  * - **L0 (GPU):** the year as a 3D heat skyline (365 instanced bars, height = count,
  *   emissive = heat level). Portrait: 3×4 month blocks under a top-down tilt; landscape:
- *   the 53×7 strip, side-on. The camera dollies one month per half-beat (0.5–3.25 s
- *   local), then pulls back (1.75 s) and lands on the whole year exactly at 10.0 s; the
- *   peak bar ignites (bloom) on that beat.
+ *   the 53×7 strip, side-on. The camera sweeps one month per sixteenth (0.5–1.875 s
+ *   local), then pulls back (1.625 s) and lands on the whole year exactly at 8.5 s; the
+ *   peak bar ignites (bloom) on that beat. While the camera is close, a scrim under the
+ *   kicker and headline keeps the bars from running through the type.
  * - **Type:** kicker + headline; at the reveal the peak-day callout (projected onto the
- *   peak bar), the peak-month label and the caption. Final state from 5.45 s local.
+ *   peak bar), the peak-month label and the caption. Final state from 3.95 s local.
  * - **Tier C:** a 2D calendar in the same arrangement whose months light up one by one
  *   while a 2D "camera" follows them, then pulls back; the peak cell ignites.
  */
@@ -39,11 +40,11 @@ export const HEATWAVE_TIMING = Object.freeze({
   headlineIn: 0.3,
   /** Camera on January. */
   dollyStart: 0.5,
-  /** One month per half-beat (0.25 s). */
-  monthStep: 0.25,
+  /** One month per sixteenth (0.125 s). */
+  monthStep: 0.125,
   /** Pull-back starts once December is in focus… */
-  pullBack: 0.5 + 11 * 0.25,
-  /** …and lands on the whole year on the 10.0 s cue. */
+  pullBack: 0.5 + 11 * 0.125,
+  /** …and lands on the whole year on the 8.5 s cue. */
   reveal: CUES.skylineReveal - START,
   /** 0.3 s before the reveal. */
   peakMonthIn: CUES.skylineReveal - START - 0.3,
@@ -367,6 +368,26 @@ function drawCalendar2d(ctx: Ctx2D, input: RenderInput, l: HeatwaveLayout, t: nu
   }
 }
 
+/**
+ * While the camera is close the bars fill the frame and rise through the headline: a
+ * near-solid band under the type (to just past the headline) that fades out as the
+ * camera pulls back, so the wide shot is unchanged.
+ */
+function drawDollyScrim(ctx: Ctx2D, input: RenderInput, l: HeatwaveLayout, t: number): void {
+  const close = 1 - easeInOutCubic(heatwaveReveal(t));
+  if (close <= 0) return;
+  const portrait = input.layout.orientation === 'portrait';
+  const solid = l.boxes.headline.y + l.boxes.headline.h + 24;
+  const end = solid + (portrait ? 220 : 160);
+  const ink = input.palette.ink950;
+  const g = ctx.createLinearGradient(0, 0, 0, end);
+  g.addColorStop(0, withAlpha(ink, 0.9 * close));
+  g.addColorStop(solid / end, withAlpha(ink, 0.8 * close));
+  g.addColorStop(1, withAlpha(ink, 0));
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, input.layout.w, end);
+}
+
 // ── Callout ───────────────────────────────────────────────────────────
 
 function drawCallout(
@@ -431,8 +452,8 @@ interface HeatwaveGpu {
 
 export const heatwave: SceneModule<HeatwaveLayout> = {
   id: 'heatwave',
-  // The whole year in frame, peak lit, every label in place (11.0 s global).
-  heroTime: 6.0,
+  // The whole year in frame, peak lit, every label in place (9.6 s global).
+  heroTime: 4.6,
   layout: (spec, input) => heatwaveLayout(spec, input),
 
   draw2dBackground(ctx, input, t, l) {
@@ -457,6 +478,7 @@ export const heatwave: SceneModule<HeatwaveLayout> = {
 
     scrim(ctx, input, l.scrimTop, 'top', 0.82);
     scrim(ctx, input, l.scrimBottom, 'bottom', 0.86);
+    drawDollyScrim(ctx, input, l, t);
 
     const kIn = tween(t, T.kickerIn, 0.5, easeOutExpo);
     if (kIn > 0) {

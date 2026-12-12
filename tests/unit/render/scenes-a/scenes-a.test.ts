@@ -50,7 +50,7 @@ describe('P13 scenes 1–4', () => {
     }
   });
 
-  it('cues: counter land + burst at 2.5 s, drop at 3.0 s, Roast line at 11.0 s (±1 frame)', () => {
+  it('cues: counter land + burst at 2.5 s, drop at 5.0 s, Roast line at 13.5 s (±1 frame)', () => {
     const land = CUES.counterLand * FPS;
     expect(openerCounterProgress((land - 1) / FPS)).toBeLessThan(1);
     expect(openerCounterProgress(land / FPS)).toBe(1);

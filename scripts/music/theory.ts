@@ -130,7 +130,6 @@ const STYLES: readonly Style[] = [
         ['i9', 1],
         ['VImaj9', 1],
         ['IIImaj9', 1],
-        ['VII69', 1],
       ],
       groove: [
         ['i9', 1],
@@ -150,7 +149,7 @@ const STYLES: readonly Style[] = [
         ['VImaj9', 0.5],
         ['VII69', 0.5],
       ],
-      outro: [['iAdd9', 1]],
+      outro: [['iAdd9', 2]],
     },
     low: {
       intro: [
@@ -191,7 +190,6 @@ const STYLES: readonly Style[] = [
         ['i9', 1],
         ['v7', 1],
         ['VImaj9', 1],
-        ['VII69', 1],
       ],
       groove: [
         ['i9', 1],
@@ -210,7 +208,7 @@ const STYLES: readonly Style[] = [
         ['iv9', 0.5],
         ['VII69', 0.5],
       ],
-      outro: [['iAdd9', 1]],
+      outro: [['iAdd9', 2]],
     },
     low: {
       intro: [
@@ -248,7 +246,6 @@ const STYLES: readonly Style[] = [
         ['VImaj9', 1],
         ['VII69', 1],
         ['i9', 1],
-        ['v7', 1],
       ],
       groove: [
         ['VImaj9', 1],
@@ -268,7 +265,7 @@ const STYLES: readonly Style[] = [
         ['VImaj9', 0.5],
         ['VII69', 0.5],
       ],
-      outro: [['iAdd9', 1]],
+      outro: [['iAdd9', 2]],
     },
     low: {
       intro: [

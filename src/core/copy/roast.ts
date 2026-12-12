@@ -249,7 +249,7 @@ export const ROAST: ToneTemplates = {
     headline: {
       merger: [
         `${count(ctx.n.merged, 'merged PR')}. The merge button fears you.`,
-        `${formatNumber(ctx.n.merged)} merges. Did you read them all first?`,
+        `${count(ctx.n.merged, 'merge')}. Did you read them all first?`,
         `${count(ctx.n.merged, 'PR')} merged. Somebody approved all of those.`,
       ],
       reviewer: [
@@ -283,10 +283,11 @@ export const ROAST: ToneTemplates = {
       'You survived. Your graph barely did.',
       'Go outside. Then come back and do it all again.',
     ],
+    // The watermark under the card already carries the address.
     cta: [
-      `Get roasted at ${ctx.siteHost}`,
-      `Think you did better? ${ctx.siteHost}`,
-      `Roast yours: ${ctx.siteHost}`,
+      'Your turn to get roasted.',
+      'Think you did better? Prove it.',
+      'Roast yours. It’s free.',
     ],
   }),
 

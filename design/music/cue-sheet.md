@@ -17,20 +17,20 @@
 | 1.0–3.0 | pickup | intro | VImaj9 (A♭maj9) → iv9 (Fm9) @2.0 | pad (filter opening), typing bells, counter ticks, noise + saw riser | `counterStart` 1.0, `counterLand` 2.5 |
 | 3.0–5.0 | pickup | intro | iv9 (Fm9) → VII69 (B♭6/9) @4.0 | pad (filter opening), typing bells, counter ticks, noise + saw riser |  |
 | 5.0–7.0 | 1 | drop | i9 (Cm9) | kick, clap, open hats, offbeat bass, full pad, crash | `drop` 5.0 |
-| 7.0–9.0 | 2 | drop | VImaj9 (A♭maj9) | kick, clap, open hats, offbeat bass, full pad, crash |  |
-| 9.0–11.0 | 3 | drop | IIImaj9 (E♭maj9) | kick, clap, open hats, offbeat bass, full pad, crash | `skylineReveal` 10.0 |
-| 11.0–13.0 | 4 | drop | VII69 (B♭6/9) | kick, clap, open hats, offbeat bass, full pad, crash |  |
-| 13.0–15.0 | 5 | groove | i9 (Cm9) | kick, clap, 16th hats, rolling bass, pad, pluck arp (from the arp cue) | `groove` 13.0 |
-| 15.0–17.0 | 6 | groove | VImaj9 (A♭maj9) | kick, clap, 16th hats, rolling bass, pad, pluck arp (from the arp cue) | `roastLine` 15.5 |
-| 17.0–19.0 | 7 | groove | IIImaj9 (E♭maj9) | kick, clap, 16th hats, rolling bass, pad, pluck arp (from the arp cue) | `arp` 18.0 |
-| 19.0–21.0 | 8 | groove | VII69 (B♭6/9) | kick, clap, 16th hats, rolling bass, pad, pluck arp (from the arp cue) |  |
-| 21.0–23.0 | 9 | groove | VImaj9 (A♭maj9) | kick, clap, 16th hats, rolling bass, pad, pluck arp (from the arp cue) |  |
-| 23.0–25.0 | 10 | build | iv9 (Fm9) | snare roll 8ths→16ths→32nds, riser, pad + arp filter sweep, kick drops out, gap | `build` 23.0 |
-| 25.0–27.0 | 11 | build | VImaj9 (A♭maj9) | snare roll 8ths→16ths→32nds, riser, pad + arp filter sweep, kick drops out, gap |  |
-| 27.0–29.0 | 12 | build | Vsus (G7sus4) → V7 (G7) @28.0 | snare roll 8ths→16ths→32nds, riser, pad + arp filter sweep, kick drops out, gap |  |
-| 29.0–31.0 | 13 | peak | i9 (Cm9) | impact boom + crash, kick, clap, hats, rolling bass, pad, arp, FM-bell lead | `hit` 29.0 |
-| 31.0–33.0 | 14 | peak | VImaj9 (A♭maj9) → VII69 (B♭6/9) @32.0 | impact boom + crash, kick, clap, hats, rolling bass, pad, arp, FM-bell lead |  |
-| 33.0–35.0 | 15 | outro | iAdd9 (Cm(add9)) | final chord, crash, sub, bells, reverb/delay tail fading to silence | `outro` 33.0, `watermark` 33.5, `end` 35.0 |
+| 7.0–9.0 | 2 | drop | VImaj9 (A♭maj9) | kick, clap, open hats, offbeat bass, full pad, crash | `skylineReveal` 8.5 |
+| 9.0–11.0 | 3 | drop | IIImaj9 (E♭maj9) | kick, clap, open hats, offbeat bass, full pad, crash |  |
+| 11.0–13.0 | 4 | groove | i9 (Cm9) | kick, clap, 16th hats, rolling bass, pad, pluck arp (from the arp cue) | `groove` 11.0 |
+| 13.0–15.0 | 5 | groove | VImaj9 (A♭maj9) | kick, clap, 16th hats, rolling bass, pad, pluck arp (from the arp cue) | `roastLine` 13.5 |
+| 15.0–17.0 | 6 | groove | IIImaj9 (E♭maj9) | kick, clap, 16th hats, rolling bass, pad, pluck arp (from the arp cue) | `arp` 16.0 |
+| 17.0–19.0 | 7 | groove | VII69 (B♭6/9) | kick, clap, 16th hats, rolling bass, pad, pluck arp (from the arp cue) |  |
+| 19.0–21.0 | 8 | groove | VImaj9 (A♭maj9) | kick, clap, 16th hats, rolling bass, pad, pluck arp (from the arp cue) |  |
+| 21.0–23.0 | 9 | build | iv9 (Fm9) | snare roll 8ths→16ths→32nds, riser, pad + arp filter sweep, kick drops out, gap | `build` 21.0 |
+| 23.0–25.0 | 10 | build | VImaj9 (A♭maj9) | snare roll 8ths→16ths→32nds, riser, pad + arp filter sweep, kick drops out, gap |  |
+| 25.0–27.0 | 11 | build | Vsus (G7sus4) → V7 (G7) @26.0 | snare roll 8ths→16ths→32nds, riser, pad + arp filter sweep, kick drops out, gap |  |
+| 27.0–29.0 | 12 | peak | i9 (Cm9) | impact boom + crash, kick, clap, hats, rolling bass, pad, arp, FM-bell lead | `hit` 27.0 |
+| 29.0–31.0 | 13 | peak | VImaj9 (A♭maj9) → VII69 (B♭6/9) @30.0 | impact boom + crash, kick, clap, hats, rolling bass, pad, arp, FM-bell lead |  |
+| 31.0–33.0 | 14 | outro | iAdd9 (Cm(add9)) | final chord, crash, sub, bells, reverb/delay tail fading to silence | `outro` 31.0, `watermark` 32.0 |
+| 33.0–35.0 | 15 | outro | iAdd9 (Cm(add9)) | final chord, crash, sub, bells, reverb/delay tail fading to silence | `end` 35.0 |
 
 ## Low-activity edit: 16.000 s (`public/audio/music-16s.m4a`)
 

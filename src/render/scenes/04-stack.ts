@@ -1,10 +1,11 @@
 /**
- * Scene 4 · Stack (18.0–23.0 s, plan §5.4).
+ * Scene 4 · Stack (16.0–21.0 s, plan §5.4).
  *
  * - **L0 (GPU):** the top languages as glowing orbit rings in their official linguist
- *   colours, ring thickness ∝ share (relative to the top language, so one ring never
- *   vanishes), each sweeping in on its own beat; a near-neutral background so the
- *   language colours carry the scene.
+ *   colours (lifted to read on ink and kept distinct, `languageDisplayColors`), ring
+ *   thickness ∝ share (relative to the top language, so one ring never vanishes), each
+ *   sweeping in on its own beat; a near-neutral background so the language colours
+ *   carry the scene.
  * - **Type:** the giant top-language name; a legend whose percentages count up on the
  *   same beats; the caption.
  * - **No languages:** the "Language-agnostic" variant (neutral rings, no legend).
@@ -16,7 +17,7 @@ import { formatPercent } from '@/core/copy';
 import { BEAT } from '../timeline';
 import { clamp01, easeOutCubic, easeOutExpo, tween } from '../easing';
 import { safeRect } from '../layout';
-import { mixHex, withAlpha } from '../palette';
+import { languageDisplayColors, mixHex, withAlpha } from '../palette';
 import { createPrng, mixSeed } from '../prng';
 import { drawFitText } from '../primitives';
 import type {
@@ -64,11 +65,17 @@ export interface StackLayout extends SceneLayout {
   readonly rings: readonly RingSpec[];
   readonly orbit: { x: number; y: number; radius: number; tilt: number; roll: number };
   readonly agnostic: boolean;
+  /** Display colour of each top language (`languageDisplayColors`). */
+  readonly colors: readonly string[];
   /** Legend rows (language index, or -1 = "Other"). */
   readonly legend: readonly { index: number; dot: Rect; name: Rect; pct: Rect }[];
 }
 
-function ringSpecs(input: RenderInput, radius: number): { rings: RingSpec[]; agnostic: boolean } {
+function ringSpecs(
+  input: RenderInput,
+  radius: number,
+  colors: readonly string[],
+): { rings: RingSpec[]; agnostic: boolean } {
   const top = input.stats.languages.top;
   const p = input.palette;
   const agnostic = top.length === 0;
@@ -80,7 +87,7 @@ function ringSpecs(input: RenderInput, radius: number): { rings: RingSpec[]; agn
       ]
     : (() => {
         const max = Math.max(...top.map((l) => l.share), 1e-6);
-        return top.map((l) => ({ color: l.color, share: clamp01(l.share / max) }));
+        return top.map((l, i) => ({ color: colors[i]!, share: clamp01(l.share / max) }));
       })();
   const rings: RingSpec[] = [];
   let r = radius;
@@ -98,8 +105,9 @@ export function stackLayout(spec: LayoutSpec, input: RenderInput): StackLayout {
   const orbit = portrait
     ? { x: s.x + s.w / 2, y: 712, radius: 420, tilt: 0.5, roll: -0.18 }
     : { x: 1404, y: 540, radius: 420, tilt: 0.46, roll: -0.18 };
-  const { rings, agnostic } = ringSpecs(input, orbit.radius);
   const top = input.stats.languages.top;
+  const colors = languageDisplayColors(top.map((l) => l.color));
+  const { rings, agnostic } = ringSpecs(input, orbit.radius, colors);
   const rows = [
     ...top.map((_, i) => i),
     ...(input.stats.languages.otherShare >= 0.005 ? [-1] : []),
@@ -118,7 +126,9 @@ export function stackLayout(spec: LayoutSpec, input: RenderInput): StackLayout {
         headline: rect(s.x, 164, 820, 56),
         visual: rect(1004, 96, 800, 888),
         topLanguage: rect(s.x, 236, 840, 230),
-        legend: rect(s.x, 494, 760, 300),
+        // Narrower than the name column, so the percentages sit by their names rather
+        // than out by the rings.
+        legend: rect(s.x, 494, 600, 300),
         caption: rect(s.x, agnostic ? 520 : 820, 820, agnostic ? 220 : 180),
       };
   const legend: StackLayout['legend'][number][] = [];
@@ -142,7 +152,7 @@ export function stackLayout(spec: LayoutSpec, input: RenderInput): StackLayout {
       });
     });
   }
-  return { boxes, rings, orbit, agnostic, legend };
+  return { boxes, rings, orbit, agnostic, colors, legend };
 }
 
 // ── Rings (Tier C) ────────────────────────────────────────────────────
@@ -207,7 +217,7 @@ function tint(input: RenderInput): readonly [string, string] {
 
 export const stack: SceneModule<StackLayout> = {
   id: 'stack',
-  // Every ring and percentage in (≤ 2.45 s): 21.0 s global.
+  // Every ring and percentage in (≤ 2.45 s): 19.0 s global.
   heroTime: 3.0,
   layout: (spec, input) => stackLayout(spec, input),
 
@@ -285,7 +295,7 @@ export const stack: SceneModule<StackLayout> = {
       const lineW = Math.min(fit.bounds.w, 360) * easeOutCubic(tween(t, T.nameIn + 0.2, 0.5));
       if (lineW > 1) {
         const lx = align === 'center' ? fit.bounds.x + (fit.bounds.w - lineW) / 2 : fit.bounds.x;
-        ctx.fillStyle = top[0]?.color ?? p.primary;
+        ctx.fillStyle = l.colors[0] ?? p.primary;
         ctx.fillRect(lx, fit.bounds.y + fit.bounds.h + 6, lineW, 8);
       }
     }
@@ -297,7 +307,7 @@ export const stack: SceneModule<StackLayout> = {
       if (k <= 0) continue;
       const lang = row.index >= 0 ? top[row.index]! : null;
       const share = lang ? lang.share : input.stats.languages.otherShare;
-      const color = lang ? lang.color : mixHex(p.paper, p.ink950, 0.45);
+      const color = lang ? l.colors[row.index]! : mixHex(p.paper, p.ink950, 0.45);
       ctx.save();
       ctx.globalAlpha *= k;
       ctx.fillStyle = color;
@@ -324,7 +334,7 @@ export const stack: SceneModule<StackLayout> = {
         maxSize: 34,
         minSize: 22,
         maxLines: 1,
-        color: lang ? mixHex(p.paper, lang.color, 0.35) : p.paper64,
+        color: lang ? mixHex(p.paper, color, 0.35) : p.paper64,
         alpha: k,
         align: 'right',
         valign: 'middle',

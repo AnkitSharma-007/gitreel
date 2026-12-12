@@ -1,10 +1,12 @@
 /**
- * Scene 7 · Finale (33.0–35.0 s; 13.0–16.0 s in the low-activity story, plan §5.4).
+ * Scene 7 · Finale (31.0–35.0 s; 13.0–16.0 s in the low-activity story, plan §5.4).
  *
  * - **Type:** the summary card settles: kicker, display name, year label, a stat grid
  *   (total, longest streak, top language, top-repo stars; the stars cell is dropped when
- *   there is no top repo), the archetype badge + name, sign-off and CTA. The watermark
- *   `{siteHost}/{login}` stamps in on the 33.5 s (14.0 s) cue.
+ *   there is no top repo), the archetype badge + name, sign-off and CTA. The content
+ *   rises in with the card (never an empty card), everything is settled by ~1.9 s and
+ *   the full card then holds to the end. The watermark `{siteHost}/{login}` stamps in on
+ *   the 32.0 s (14.0 s) cue.
  * - **Lottie:** the year seal sticker (the year is drawn on its centre disc by the type
  *   layer) and the settled archetype badge.
  * - **L0 (GPU):** the brand flow field and subtle confetti. **Tier C:** 2D flow + confetti.
@@ -17,7 +19,7 @@
 import { clamp01, easeOutBack, easeOutExpo, tween } from '../easing';
 import { safeRect } from '../layout';
 import { badgeAsset, lottieFrame, lottieMeta, stickerAsset } from '../lottie/assets';
-import { mixHex, withAlpha } from '../palette';
+import { languageDisplayColors, mixHex, withAlpha } from '../palette';
 import { drawFitText } from '../primitives';
 import { CUES, LOW_ACTIVITY_CUES } from '../timeline';
 import type {
@@ -35,8 +37,8 @@ import { center, drawFitCounter, paintFlow, rect, rise, slotsOf } from './_share
 import { drawCard, drawConfetti, withHoles, type Hole } from './_shared/b-kit';
 
 /**
- * The watermark cue, seconds into the finale, per story: full 33.5 − 33.0 = 0.5 (the
- * 2 s finale settles early), low-activity 14.0 − 13.0 = 1.0.
+ * The watermark cue, seconds into the finale, per story: full 32.0 − 31.0 = 1.0,
+ * low-activity 14.0 − 13.0 = 1.0.
  */
 export const FINALE_WATERMARK: { readonly [V in RenderVariant]: number } = Object.freeze({
   full: CUES.watermark - CUES.outro,
@@ -47,11 +49,12 @@ export const FINALE_WATERMARK: { readonly [V in RenderVariant]: number } = Objec
 export const FINALE_TIMING = Object.freeze({
   cardIn: 0,
   cardDur: 0.55,
-  kickerIn: 0.1,
-  headlineIn: 0.15,
-  yearIn: 0.25,
-  cellsIn: 0.25,
-  cellStagger: 0.08,
+  // The type starts with the card, so the card is never shown empty.
+  kickerIn: 0,
+  headlineIn: 0.04,
+  yearIn: 0.12,
+  cellsIn: 0.1,
+  cellStagger: 0.07,
   sealIn: 0.35,
   sealYearIn: 1.0,
   badgeIn: 0.5,
@@ -182,7 +185,7 @@ function confettiColors(input: RenderInput): string[] {
 export const finale: SceneModule<FinaleLayout> = {
   id: 'finale',
   // Everything settled (the seal lands by 1.85 s), watermark in, confetti still falling
-  // (34.9 s / 14.9 s global). Inside the full story's 2 s finale.
+  // (32.9 s / 14.9 s global).
   heroTime: 1.9,
   layout: (spec, input) => finaleLayout(spec, input),
 
@@ -336,7 +339,7 @@ export const finale: SceneModule<FinaleLayout> = {
     const accent: Record<CellKind, string> = {
       total: p.primary,
       streak: p.secondary,
-      language: s.languages.top[0]?.color ?? p.volt,
+      language: s.languages.top[0] ? languageDisplayColors([s.languages.top[0].color])[0]! : p.volt,
       stars: p.volt,
     };
     l.cells.forEach((cell, i) => {

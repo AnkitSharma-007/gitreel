@@ -216,7 +216,7 @@ export const CLEAN: ToneTemplates = {
       headline: {
         merger: [
           `${count(ctx.n.merged, 'pull request')} merged. That’s real impact.`,
-          `${formatNumber(ctx.n.merged)} merges. You ship.`,
+          `${count(ctx.n.merged, 'merge')}. You ship.`,
           `${count(ctx.n.merged, 'pull request')} landed this year.`,
         ],
         reviewer: [
@@ -225,7 +225,7 @@ export const CLEAN: ToneTemplates = {
           `${count(ctx.n.reviews, 'code review')}. Quality has a guardian.`,
         ],
         committer: [
-          `${count(ctx.n.commits, 'commit')}, ${formatNumber(ctx.n.merged)} merged PRs, ${count(ctx.n.reviews, 'review')}.`,
+          `${count(ctx.n.commits, 'commit')}, ${count(ctx.n.merged, 'merged PR')}, ${count(ctx.n.reviews, 'review')}.`,
           `${count(ctx.n.commits, 'commit')} shipped this year.`,
           `Commit by commit, it added up to ${formatNumber(ctx.n.commits)}.`,
         ],
@@ -236,8 +236,9 @@ export const CLEAN: ToneTemplates = {
       issuesLabel: plural(ctx.n.issues, 'issue'),
       repoKicker: repo ? ['Top repo', 'Most-loved repo', 'Home base'] : 'Top repo',
       repoName: repo ? repo.name : 'No public repo this year',
+      // The stars have their own counter on the card, so the caption doesn't repeat them.
       repoCaption: repo
-        ? `${count(repo.commits, 'commit')} · ${count(repo.stars, 'star')}`
+        ? `${count(repo.commits, 'commit')} from you this year`
         : 'Your work lived in pull requests, reviews and issues.',
       starsLabel: plural(repo?.stars ?? 0, 'star'),
     };
@@ -277,10 +278,11 @@ export const CLEAN: ToneTemplates = {
             'Same time next year?',
           ],
       watermark: `${ctx.siteHost}/${ctx.login}`,
+      // The watermark under the card already carries the address.
       cta: [
-        `Get yours at ${ctx.siteHost}`,
-        `Make your own at ${ctx.siteHost}`,
-        `Your turn: ${ctx.siteHost}`,
+        'Get yours. It’s free, no sign-in.',
+        'Make your own in seconds.',
+        'Your turn. It’s free.',
       ],
     };
   },

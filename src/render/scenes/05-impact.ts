@@ -1,5 +1,5 @@
 /**
- * Scene 5 · Impact (23.0–29.0 s, plan §5.4).
+ * Scene 5 · Impact (21.0–27.0 s, plan §5.4).
  *
  * - **Type:** four stat tiles (commits, merged PRs, reviews, issues) flip in on
  *   consecutive beats (0, 0.5, 1.0, 1.5 s local), each number rolling while it turns.
@@ -173,7 +173,7 @@ interface ImpactGpu {
 
 export const impact: SceneModule<ImpactLayout> = {
   id: 'impact',
-  // Every tile and the repo card are in (≤ 2.8 s): 26.5 s global, before the 28.6 s transition.
+  // Every tile and the repo card are in (≤ 2.8 s): 24.5 s global, before the 26.6 s transition.
   heroTime: 3.5,
   layout: (spec, input) => impactLayout(spec, input),
 

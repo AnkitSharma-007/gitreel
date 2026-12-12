@@ -61,12 +61,12 @@ function windows(spec: readonly (readonly [SceneId, number, number])[]): readonl
 export const SCENES: { readonly [V in TimelineVariant]: readonly SceneWindow[] } = Object.freeze({
   full: windows([
     ['opener', 0.0, 5.0],
-    ['heatwave', 5.0, 13.0],
-    ['streak', 13.0, 18.0],
-    ['stack', 18.0, 23.0],
-    ['impact', 23.0, 29.0],
-    ['archetype', 29.0, 33.0],
-    ['finale', 33.0, 35.0],
+    ['heatwave', 5.0, 11.0],
+    ['streak', 11.0, 16.0],
+    ['stack', 16.0, 21.0],
+    ['impact', 21.0, 27.0],
+    ['archetype', 27.0, 31.0],
+    ['finale', 31.0, 35.0],
   ]),
   'low-activity': windows([
     ['opener', 0.0, 3.0],
@@ -88,21 +88,21 @@ export const CUES = Object.freeze({
   /** Music drop; Heatwave starts. */
   drop: 5.0,
   /** Camera pulls back to reveal the whole year. */
-  skylineReveal: 10.0,
+  skylineReveal: 8.5,
   /** Groove section; Streak starts. */
-  groove: 13.0,
+  groove: 11.0,
   /** Streak roast/clean line lands. */
-  roastLine: 15.5,
+  roastLine: 13.5,
   /** Arpeggio enters; Stack starts (mid-bar: on the beat, half a bar after a downbeat). */
-  arp: 18.0,
+  arp: 16.0,
   /** Build; Impact starts. */
-  build: 23.0,
+  build: 21.0,
   /** Impact hit; Archetype starts. */
-  hit: 29.0,
+  hit: 27.0,
   /** Outro; Finale starts. */
-  outro: 33.0,
+  outro: 31.0,
   /** Watermark `{siteHost}/{login}` appears. */
-  watermark: 33.5,
+  watermark: 32.0,
   end: 35.0,
 } as const);
 

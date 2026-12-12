@@ -1,7 +1,7 @@
 /**
- * Scene 6 · Archetype (29.0–33.0 s; 9.0–13.0 s in the 16 s low-activity story, plan §5.4).
+ * Scene 6 · Archetype (27.0–31.0 s; 9.0–13.0 s in the 16 s low-activity story, plan §5.4).
  *
- * - **Hit (tLocal 0 = the 29.0 s / 9.0 s cue):** the post pass's chromatic-split
+ * - **Hit (tLocal 0 = the 27.0 s / 9.0 s cue):** the post pass's chromatic-split
  *   "impact frame" (A/B, `impactAfterglow`) plus a white flash on every tier; Tier C adds
  *   2D RGB-split glows and glitch bands as its stand-in. A GPU particle burst fires from
  *   the badge (2D sparks on Tier C).
@@ -257,13 +257,14 @@ export const archetype: SceneModule<ArchetypeLayout> = {
     }
     const wIn = tween(t, T.whyIn, 0.6, easeOutExpo);
     if (wIn > 0) {
+      // Big enough to read on a phone (≈ 14 pt at 1080 px wide), a step below the blurb.
       drawFitText(ctx, c.why, b.why, {
         role: 'sans',
-        weight: '400',
-        maxSize: 32,
-        minSize: 22,
+        weight: '500',
+        maxSize: 40,
+        minSize: 28,
         maxLines: 4,
-        color: p.paper64,
+        color: mixHex(p.paper, p.ink950, 0.22),
         alpha: wIn,
         align,
         valign: 'top',

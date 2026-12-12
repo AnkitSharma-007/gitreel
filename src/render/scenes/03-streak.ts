@@ -1,13 +1,15 @@
 /**
- * Scene 3 · Streak (13.0–18.0 s, plan §5.4).
+ * Scene 3 · Streak (11.0–16.0 s, plan §5.4).
  *
  * - **Type:** the longest-streak counter (with the Lottie flame), its label and range.
  * - **Trail:** a light trail draws the streak day by day through a two-row calendar
- *   (Jan–Jun over Jul–Dec), lighting each cell as the head passes. It is drawn in the
- *   type layer on every tier, so on A/B the GPU post bloom makes it glow, and GPU
- *   sparks lift off the head as it travels.
+ *   (Jan–Jun over Jul–Dec), lighting each cell as the head passes; only the last two
+ *   weeks behind the head carry the line, and it fades once the streak is drawn, so the
+ *   settled frame shows the streak as lit days. It is drawn in the type layer on every
+ *   tier, so on A/B the GPU post bloom makes it glow, and GPU sparks lift off the head
+ *   as it travels.
  * - **Ring:** the weekday/weekend split sweeps in as a two-colour ring.
- * - **Roast line** lands exactly on the 15.5 s cue and holds for 2.5 s.
+ * - **Roast line** lands exactly on the 13.5 s cue and holds for 2.5 s.
  *
  * 9:16: number top, trail, ring bottom. 16:9: number + trail left, ring right.
  */
@@ -55,7 +57,7 @@ export const STREAK_TIMING = Object.freeze({
   ringStart: 1.4,
   ringDur: 0.7,
   splitIn: 1.55,
-  /** The roast line lands (fully in) on the 15.5 s cue. */
+  /** The roast line lands (fully in) on the 13.5 s cue. */
   roastLand: CUES.roastLine - START,
   roastDur: 0.25,
 });
@@ -87,7 +89,12 @@ interface CalCell {
   x: number;
   y: number;
   level: number;
+  /** Calendar half: 0 = first 27 weeks (top row), 1 = the rest. */
+  half: 0 | 1;
 }
+
+/** Days of trail drawn behind the head (two weeks); older streak days stay lit cells. */
+const TAIL_DAYS = 14;
 
 export interface StreakLayout extends SceneLayout {
   readonly boxes: {
@@ -126,6 +133,7 @@ function calendar(input: RenderInput, region: Rect): { cells: CalCell[]; cell: n
       x: ox + (col - half * HALF_WEEKS) * cell,
       y: oy + half * (7 * cell + halfGap) + ((first + i) % 7) * cell,
       level: levels[i] ?? 0,
+      half,
     });
   }
   return { cells, cell };
@@ -221,37 +229,45 @@ function drawCalendar(ctx: Ctx2D, input: RenderInput, l: StreakLayout, t: number
   if (!l.streak || !head || streakTrail(t) <= 0) return;
   const [a] = l.streak;
   const lit = Math.floor(head.f + 1e-6);
-  // Lit cells.
+  // Lit cells: solid volt with the grid gaps kept, so the streak reads as days (and the
+  // post bloom has a colour to work with instead of blowing out to a white block).
   ctx.beginPath();
   for (let i = 0; i <= lit; i++) {
     const c = l.cells[a + i]!;
     roundRect(ctx, c.x + off, c.y + off, size, size, rad);
   }
-  ctx.fillStyle = mixHex(p.volt, p.paper, 0.15);
+  ctx.fillStyle = p.volt;
   ctx.fill();
-  // The trail polyline (breaks between the two calendar halves).
-  const path = (width: number, style: string) => {
-    ctx.strokeStyle = style;
-    ctx.lineWidth = width;
+  // The trail: a comet tail over the last two weeks behind the head, fading out once
+  // the whole streak is drawn. It breaks between the two calendar halves.
+  const tailAlpha =
+    1 - tween(t, STREAK_TIMING.trailStart + STREAK_TIMING.trailDur, 0.5, easeOutCubic);
+  if (tailAlpha > 0) {
+    ctx.save();
     ctx.lineJoin = 'round';
     ctx.lineCap = 'round';
-    ctx.beginPath();
-    let prev = mid(l, a);
-    ctx.moveTo(prev.x, prev.y);
-    for (let i = 1; i <= lit; i++) {
-      const q = mid(l, a + i);
-      if (Math.abs(q.y - prev.y) > l.cell * 7) ctx.moveTo(q.x, q.y);
-      else ctx.lineTo(q.x, q.y);
-      prev = q;
+    for (let i = Math.max(0, lit - TAIL_DAYS); i <= lit; i++) {
+      const next = i < lit ? l.cells[a + i + 1]! : null;
+      if (next && next.half !== l.cells[a + i]!.half) continue;
+      // 1 at the head, 0 at the tail end.
+      const k = clamp01(1 - (lit - i) / TAIL_DAYS) * tailAlpha;
+      if (k <= 0) continue;
+      const q0 = mid(l, a + i);
+      const q1 = next ? mid(l, a + i + 1) : head;
+      ctx.beginPath();
+      ctx.moveTo(q0.x, q0.y);
+      ctx.lineTo(q1.x, q1.y);
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.strokeStyle = withAlpha(p.secondary, 0.3 * k);
+      ctx.lineWidth = l.cell * 0.5;
+      ctx.stroke();
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.strokeStyle = withAlpha(p.paper, 0.9 * k);
+      ctx.lineWidth = Math.max(3, l.cell * 0.16);
+      ctx.stroke();
     }
-    if (Math.abs(head.y - prev.y) <= l.cell * 7) ctx.lineTo(head.x, head.y);
-    ctx.stroke();
-  };
-  ctx.save();
-  ctx.globalCompositeOperation = 'lighter';
-  path(l.cell * 0.9, withAlpha(p.secondary, 0.22));
-  ctx.restore();
-  path(Math.max(3, l.cell * 0.22), withAlpha(p.paper, 0.95));
+    ctx.restore();
+  }
   const live = streakTrail(t) < 1 ? 1 : 0.55 + 0.45 * Math.cos((t - 1.7) * 6);
   glow(ctx, head.x, head.y, l.cell * 3.2, p.volt, 0.75 * live);
   glow(ctx, head.x, head.y, l.cell * 1.1, p.paper, 0.9 * live);
@@ -351,7 +367,7 @@ function trailBursts(input: RenderInput, l: StreakLayout) {
 
 export const streak: SceneModule<StreakLayout> = {
   id: 'streak',
-  // Roast line in (15.5 s) and held: 16.5 s global.
+  // Roast line in (13.5 s) and held: 14.5 s global.
   heroTime: 3.5,
   layout: (spec, input) => streakLayout(spec, input),
 

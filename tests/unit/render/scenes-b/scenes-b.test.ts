@@ -37,7 +37,7 @@ function local(f: number, variant: TimelineVariant, id: string): number {
 }
 
 describe('P14 scenes 5–7 + low-activity', () => {
-  it('no fitText overflow; text inside the safe rect; finale legible at 34.9 s', () => {
+  it('no fitText overflow; text inside the safe rect; finale legible at 32.9 s', () => {
     let legibility = 0;
     for (const name of userFixtures()) {
       const stats = fixtureStats(name);
@@ -64,10 +64,10 @@ describe('P14 scenes 5–7 + low-activity', () => {
                 expect(rectInside(r.box, safe), where).toBe(true);
               }
               if (m.id === 'finale' && variant === 'full') {
-                // t = 34.9 s global (the hero frame): every block ≥ 28 logical px (legible at 50 % scale).
+                // t = 32.9 s global (the hero frame): every block ≥ 28 logical px (legible at 50 % scale).
                 const at: TextReport[] = [];
                 const sink = { ...input, debug: { text: (r: TextReport) => at.push(r) } };
-                const tLocal = local(34.9 * FPS, 'full', 'finale');
+                const tLocal = local(32.9 * FPS, 'full', 'finale');
                 m.draw2d(wideCtx().ctx, sink, tLocal, layout);
                 expect(at.some((r) => r.key === 'finale.watermark')).toBe(true);
                 for (const r of at) {
@@ -85,8 +85,8 @@ describe('P14 scenes 5–7 + low-activity', () => {
     expect(legibility).toBeGreaterThan(0);
   });
 
-  it('cues: tile flips on beats, the hit at 29.0 s / 9.0 s, watermark at 33.5 s / 14.0 s (±1 frame)', () => {
-    // Tile i starts flipping on beat i of Impact (23.0, 23.5, 24.0, 24.5 s).
+  it('cues: tile flips on beats, the hit at 27.0 s / 9.0 s, watermark at 32.0 s / 14.0 s (±1 frame)', () => {
+    // Tile i starts flipping on beat i of Impact (21.0, 21.5, 22.0, 22.5 s).
     for (let i = 0; i < 4; i++) {
       const beat = Math.round((CUES.build + i * BEAT) * FPS);
       expect(impactTile(local(beat, 'full', 'impact'), i)).toBe(0);
