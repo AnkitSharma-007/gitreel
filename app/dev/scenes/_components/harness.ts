@@ -1,6 +1,5 @@
 /**
- * `window.__gitreel`: the API the Playwright harness (`tests/render/**`) and
- * `pnpm scenes:frames` drive. Dev page only.
+ * `window.__gitreel`: the API `pnpm scenes:frames` drives. Dev page only.
  */
 
 export interface HarnessState {

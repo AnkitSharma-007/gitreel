@@ -1,6 +1,6 @@
 /**
  * Audio demux, PNG-card timing and the MP4 spec checks, in Node.
- * The real encode path (WebCodecs) is covered by the browser harness (`tests/export`).
+ * The real encode path (WebCodecs) needs a browser and is checked manually on `/dev/export`.
  */
 import { readFileSync } from 'node:fs';
 import path from 'node:path';

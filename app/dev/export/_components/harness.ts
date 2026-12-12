@@ -1,6 +1,6 @@
 /**
- * `window.__gitreelExport`: the API the Playwright export harness (`tests/export/**`)
- * drives. Dev page only.
+ * `window.__gitreelExport`: the scripting API of the export harness page (e.g. from the
+ * DevTools console). Dev page only.
  */
 import type { Ratio, Tone } from '@/core/types';
 import type { Tier } from '@/render/types';

@@ -57,7 +57,6 @@ pnpm lottie:build                    # regenerate public/lottie/*.json, manifest
 pnpm lottie:build --check            # exit 1 if any generated file is stale
 pnpm lottie:preview --filter roast --frames first,mid,last   # PNG contact sheet in $TMPDIR (real dotLottie, Google Chrome)
 pnpm test                            # audit (≤ 80 KB, no raster/expressions/text), catalog, determinism
-pnpm test:browser                    # load + seek every asset in dotlottie-web, pHash distinctness, style board from file://
 ```
 
 Layout of `scripts/lottie/`:

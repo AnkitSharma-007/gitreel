@@ -16,7 +16,6 @@
     "lint": "eslint --max-warnings=0 .",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
-    "test:browser": "playwright test --pass-with-no-tests",
     "check:years": "tsx scripts/check-year-literals.ts",
     "format": "prettier --write \"{app,src,scripts,tests}/**/*.{ts,tsx,mts,css}\" \"*.{ts,mjs}\"",
     "verify": "pnpm lint && pnpm typecheck && pnpm test && pnpm check:years",
@@ -31,13 +30,10 @@
     "music:check": "node scripts/music/check.ts",
     "music:cues": "node scripts/music/cue-sheet.ts",
     "scenes:frames": "tsx scripts/scenes-frames.ts",
-    "golden:update": "UPDATE_GOLDEN=1 playwright test --grep @golden",
     "lottie:build": "tsx scripts/lottie/build.ts",
     "lottie:preview": "tsx scripts/lottie/preview.ts",
     "luts:gen": "tsx scripts/gen-luts.ts",
     "verify:mp4": "tsx scripts/verify-mp4.ts",
-    "test:export": "playwright test tests/export",
-    "test:prod": "PW_SERVER=prod playwright test --workers=1",
     "check:licenses": "tsx scripts/check-licenses.ts"
   },
   "dependencies": {

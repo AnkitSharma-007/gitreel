@@ -4,7 +4,7 @@
  * `public/lottie/` on a fake origin via Playwright request routing. No app server
  * or app code involved, so it tests exactly what ships.
  *
- * Used by `tests/lottie/*.spec.ts` and `pnpm lottie:preview`.
+ * Used by `pnpm lottie:preview`.
  */
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';

@@ -1,5 +1,5 @@
 /**
- * MP4 inspection for the export harness (`/dev/export`, `tests/export`) and
+ * MP4 inspection for the export harness (`/dev/export`) and
  * `pnpm verify:mp4`: a minimal ISO-BMFF box reader (top-level order, `colr`, `avcC`,
  * `stss`, `mp4a`) plus mediabunny's `Input` for the track-level view (codec strings,
  * durations, packet types). Runs in Node and in the browser (no DOM, no Node APIs).

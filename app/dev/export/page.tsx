@@ -45,8 +45,8 @@ async function loadStats(name: string): Promise<{ stats: WrappedStats } | { erro
 
 /**
  * Export harness (P12): capability report, rung / tier / worker overrides, run and
- * cancel, timings, an in-browser `verify-mp4` summary, preview and download. Driven by
- * `tests/export/**` through `window.__gitreelExport`. 404 in production unless
+ * cancel, timings, an in-browser `verify-mp4` summary, preview and download. Scriptable
+ * through `window.__gitreelExport`. 404 in production unless
  * `ENABLE_DEV_ROUTES=true`.
  */
 export default async function ExportPage({
