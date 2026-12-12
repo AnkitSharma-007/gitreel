@@ -9,6 +9,7 @@ export const SHEET = {
   close: 'Close',
   preparing: 'Getting ready…',
   ready: 'Your video is ready',
+  shareOpening: 'Opening share sheet…',
   progressLabel: 'Video export progress',
   previewLabel: 'Video preview',
   noMusic: 'Exported without music',

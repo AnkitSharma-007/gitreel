@@ -176,7 +176,7 @@ export const UI = {
     saveToFiles: 'Save to Files',
     copyCaption: 'Copy caption',
     captionCopied: 'Caption copied',
-    shareBlocked: 'Use Download instead',
+    shareBlocked: 'Couldn’t open sharing. Download the video, then share it from your gallery.',
     failed: 'Something went wrong while making your video.',
     tryAgain: 'Try again',
     pngTitle: 'Your browser can’t make videos yet. Here are your cards.',

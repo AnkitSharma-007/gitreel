@@ -32,6 +32,9 @@ export interface ExportSheetProps {
   onClose(): void;
 }
 
+/** Longest the Share button stays in its "opening" state if the share never settles. */
+const SHARE_PENDING_MAX_MS = 8_000;
+
 const RATIOS: readonly { value: Ratio; label: string }[] = [
   { value: '9:16', label: SHEET.ratioPortrait },
   { value: '16:9', label: SHEET.ratioLandscape },
@@ -375,14 +378,30 @@ function ReadyView({
     };
   }, [result.url]);
 
+  // Android Chrome copies the whole file before its sheet appears, which can take a
+  // moment: show that the tap landed and ignore repeat taps until the share settles
+  // (or a few seconds pass, in case a platform never settles the promise).
+  const [sharing, setSharing] = useState(false);
+  const shareTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(shareTimer.current), []);
+  const endSharing = () => {
+    clearTimeout(shareTimer.current);
+    setSharing(false);
+  };
+
   // Gesture #2: `navigator.share` runs synchronously inside the click (nothing awaited first).
-  const onShare = () =>
+  const onShare = () => {
+    if (sharing) return;
+    setSharing(true);
+    shareTimer.current = setTimeout(endSharing, SHARE_PENDING_MAX_MS);
     shareNow({ files: [result.file], title: shareTitle, text: caption }, (outcome) => {
+      endSharing();
       if (outcome !== 'blocked') return;
       onToast(SHEET.shareBlocked);
       setHighlight(true);
       downloadRef.current?.focus();
     });
+  };
 
   const onCopy = () => {
     void copyText(caption).then((ok) => onToast(ok ? SHEET.captionCopied : SHEET.copyFailed));
@@ -397,9 +416,10 @@ function ReadyView({
       size="lg"
       variant={shareFirst ? 'primary' : 'secondary'}
       onClick={onShare}
+      aria-busy={sharing || undefined}
       className="w-full"
     >
-      {SHEET.share}
+      {sharing ? SHEET.shareOpening : SHEET.share}
     </Button>
   ) : null;
   const download = (

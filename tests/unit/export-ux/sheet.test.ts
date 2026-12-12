@@ -7,7 +7,7 @@ import {
   exportReducer,
   initialExportState,
 } from '@/components/export/export-machine';
-import { shareNow, type ShareNavigator } from '@/lib/share';
+import { INSTANT_ABORT_MS, shareNow, shareOutcomeOf, type ShareNavigator } from '@/lib/share';
 import {
   ExportError,
   type Capabilities,
@@ -196,5 +196,19 @@ describe('share click handler', () => {
     expect(order).toEqual(['share', 'handler returned']);
     await flush();
     expect(outcome).toHaveBeenCalledWith('blocked');
+  });
+
+  it('treats a failed share (Chrome rejects it with AbortError too) as blocked, not a cancel', () => {
+    const abort = (message: string) => Object.assign(new Error(message), { name: 'AbortError' });
+    // Android Chrome's internal failure: must offer Download, not be silently ignored.
+    expect(shareOutcomeOf(abort('Share failed'), 2_000)).toBe('blocked');
+    expect(
+      shareOutcomeOf(abort('Internal error: could not connect to Web Share interface.'), 2_000),
+    ).toBe('blocked');
+    // A real dismissal (Chrome / Safari wording) after the sheet was up.
+    expect(shareOutcomeOf(abort('Share canceled'), 2_000)).toBe('aborted');
+    expect(shareOutcomeOf(abort('Abort due to cancellation of share.'), 2_000)).toBe('aborted');
+    // A "cancel" before any sheet could have been shown is a failure too.
+    expect(shareOutcomeOf(abort('Share canceled'), INSTANT_ABORT_MS - 1)).toBe('blocked');
   });
 });

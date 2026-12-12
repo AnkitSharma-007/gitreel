@@ -39,10 +39,31 @@ export function canShareFiles(
   }
 }
 
-/** Maps a `navigator.share` rejection to what the UI does next. */
-export function shareOutcomeOf(error: unknown): Exclude<ShareOutcome, 'shared'> {
-  const name = (error as { name?: unknown } | null)?.name;
-  return name === 'AbortError' ? 'aborted' : 'blocked';
+/** An `AbortError` this soon after the call can't be the user dismissing a share sheet. */
+export const INSTANT_ABORT_MS = 400;
+
+/**
+ * Maps a `navigator.share` rejection to what the UI does next.
+ *
+ * `AbortError` is ambiguous: Chrome rejects a *failed* share with it too ("Share
+ * failed", "Internal error: could not connect…"; only `PERMISSION_DENIED` becomes
+ * `NotAllowedError`). So only an abort that reads as a cancel (Chrome "Share canceled",
+ * Safari "…cancellation of share", "aborted") and came after a sheet could have been on
+ * screen is treated as the user dismissing it; anything else offers Download.
+ */
+export function shareOutcomeOf(
+  error: unknown,
+  elapsedMs = Number.POSITIVE_INFINITY,
+): Exclude<ShareOutcome, 'shared'> {
+  const e = error as { name?: unknown; message?: unknown } | null;
+  if (e?.name !== 'AbortError') return 'blocked';
+  const message = typeof e.message === 'string' ? e.message : '';
+  return /cancel|abort/i.test(message) && elapsedMs >= INSTANT_ABORT_MS ? 'aborted' : 'blocked';
+}
+
+function describeError(error: unknown): string {
+  const e = error as { name?: unknown; message?: unknown } | null;
+  return `${String(e?.name ?? 'Error')}: ${String(e?.message ?? '')}`;
 }
 
 /**
@@ -53,22 +74,27 @@ export function shareNow(
   data: ShareData,
   onOutcome?: (outcome: ShareOutcome) => void,
   nav: ShareNavigator | undefined = currentNavigator(),
+  now: () => number = () => performance.now(),
 ): void {
   if (!nav?.share) {
     onOutcome?.('blocked');
     return;
   }
+  const started = now();
+  const settle = (e: unknown) => {
+    const outcome = shareOutcomeOf(e, now() - started);
+    // The only trace of why a share failed on a phone (remote-debuggable console).
+    if (outcome === 'blocked') console.warn(`[gitreel] share failed: ${describeError(e)}`);
+    onOutcome?.(outcome);
+  };
   let pending: Promise<void>;
   try {
     pending = nav.share(data);
   } catch (e) {
-    onOutcome?.(shareOutcomeOf(e));
+    settle(e);
     return;
   }
-  pending.then(
-    () => onOutcome?.('shared'),
-    (e: unknown) => onOutcome?.(shareOutcomeOf(e)),
-  );
+  pending.then(() => onOutcome?.('shared'), settle);
 }
 
 /** `clipboard.writeText`; resolves false when the clipboard is unavailable or refuses. */
