@@ -63,31 +63,11 @@ jobs:
       - name: Verify (lint, typecheck, unit tests, year literals)
         run: pnpm verify
 
+      - name: Licenses (production dependencies + THIRD_PARTY_LICENSES.md coverage)
+        run: pnpm check:licenses
+
       - name: Build
         run: pnpm build
-
-  licenses:
-    name: Licenses
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with:
-          node-version-file: .nvmrc
-          package-manager-cache: false
-      - run: corepack enable
-      - name: Locate pnpm store
-        id: pnpm-store
-        run: echo "path=$(pnpm store path --silent)" >> "$GITHUB_OUTPUT"
-      - uses: actions/cache@v4
-        with:
-          path: ${{ steps.pnpm-store.outputs.path }}
-          key: pnpm-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
-          restore-keys: pnpm-${{ runner.os }}-
-      - run: pnpm install --frozen-lockfile
-      - name: Production dependency licenses + THIRD_PARTY_LICENSES.md coverage
-        run: pnpm check:licenses
 
   # Browser harness (plan §7.3): golden frames, the /dev/export harness + verify-mp4, and
   # export ≡ story parity, in Google Chrome (H.264 WebCodecs) against `pnpm dev`.
