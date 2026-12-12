@@ -81,7 +81,8 @@ None of this is required, but a new year is a good moment for it:
       on their own (within 30 days at most).
 - [ ] After the deploy: **Settings → Cron Jobs → Run** on `/api/cron/warm` to warm the
       new featured profiles, then open one from the landing page.
-- [ ] Re-check link previews for one profile ([DEPLOY.md § 7](DEPLOY.md#7-validate-link-previews)).
+- [ ] Re-check the link preview for one profile (e.g. paste its URL into a Slack DM to
+      yourself, or LinkedIn's Post Inspector).
 
 ## Dry-run record
 

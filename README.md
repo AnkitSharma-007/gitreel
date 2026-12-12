@@ -93,8 +93,8 @@ uses no GitHub quota. Try `fixture-heavy`, `fixture-weekend`, `fixture-zero` or
 `fixture-stress`; the full list is in `fixtures/github/`.
 
 For live data, add a fine-grained GitHub token (public repositories, read-only, no
-permissions) to `.env.local` as `GITHUB_TOKENS` and set `GITHUB_DATA_MODE=live`. See
-[docs/SELF_HOSTING.md](docs/SELF_HOSTING.md).
+permissions) to `.env.local` as `GITHUB_TOKENS` and set `GITHUB_DATA_MODE=live`. Every
+environment variable is described in `.env.example`.
 
 Video export and the share sheet need a secure context. `localhost` counts; to test on a
 phone over the LAN, use `pnpm dev --experimental-https`.
@@ -124,13 +124,9 @@ With `pnpm dev`, two developer pages are available: `/dev/scenes` (scrub any sce
 any time, for any fixture, tone and tier) and `/dev/export` (run an export and inspect
 the device's capabilities). They are disabled in production builds.
 
-## Deploy your own
+## New year
 
-- **Vercel (free Hobby plan):** [docs/DEPLOY.md](docs/DEPLOY.md), step by step.
-- **Any Node.js host, or a no-secrets demo:** [docs/SELF_HOSTING.md](docs/SELF_HOSTING.md).
-- **Running it:** usage checks, kill switches and key rotation in
-  [docs/OPERATIONS.md](docs/OPERATIONS.md).
-- **New year:** [docs/NEW_YEAR.md](docs/NEW_YEAR.md).
+Moving to a new year is a short checklist: [docs/NEW_YEAR.md](docs/NEW_YEAR.md).
 
 ## Privacy
 
