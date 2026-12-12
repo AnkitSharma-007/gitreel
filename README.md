@@ -119,6 +119,7 @@ phone over the LAN, use `pnpm dev --experimental-https`.
 | `pnpm scenes:frames` | Re-renders the stills in `design/frames/` |
 | `pnpm lottie:build` | Regenerates the Lottie assets and the style board |
 | `pnpm music:compose` / `pnpm music:encode` | Re-renders the soundtrack (encoding needs `ffmpeg`) |
+| `pnpm icons:gen` | Regenerates the favicon and app icons (needs `rsvg-convert`) |
 
 With `pnpm dev`, two developer pages are available: `/dev/scenes` (scrub any scene at
 any time, for any fixture, tone and tier) and `/dev/export` (run an export and inspect

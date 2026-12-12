@@ -34,7 +34,8 @@
     "lottie:preview": "tsx scripts/lottie/preview.ts",
     "luts:gen": "tsx scripts/gen-luts.ts",
     "verify:mp4": "tsx scripts/verify-mp4.ts",
-    "check:licenses": "tsx scripts/check-licenses.ts"
+    "check:licenses": "tsx scripts/check-licenses.ts",
+    "icons:gen": "tsx scripts/gen-icons.ts"
   },
   "dependencies": {
     "@lottiefiles/dotlottie-web": "0.83.2",
