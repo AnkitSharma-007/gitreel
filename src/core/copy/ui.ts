@@ -43,6 +43,11 @@ export const UI = {
       notAffiliated: 'Not affiliated with GitHub',
       openSource: 'Open source (MIT)',
       privacy: 'Privacy: no accounts, no tracking cookies',
+      madeBy: 'Made by',
+      author: 'Ankit Sharma',
+      authorUrl: 'https://github.com/AnkitSharma-007',
+      source: 'Source on GitHub',
+      sourceUrl: 'https://github.com/AnkitSharma-007/gitreel',
     },
   },
 
