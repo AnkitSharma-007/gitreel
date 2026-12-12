@@ -14,7 +14,7 @@ import type { SceneId } from '@/render/timeline';
 
 // ── Codec ladder ──────────────────────────────────────────────────────
 
-/** Ladder rungs of plan §2.3: 1–3 at 1080p (10 Mbps), 4–6 at 720p (5 Mbps). */
+/** Ladder rungs of plan §2.3: 1–3 at 1080p (8 Mbps), 4–6 at 720p (5 Mbps). */
 export type RungId = 1 | 2 | 3 | 4 | 5 | 6;
 
 export type H264Profile = 'high' | 'main' | 'baseline';

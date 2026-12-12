@@ -13,6 +13,11 @@ import type { CodecRung, H264Profile, RungId } from './types';
 export const FPS = 30;
 /** Keyframe every 2 s. */
 export const KEYFRAME_INTERVAL = 60;
+/**
+ * 1080p target: 8 Mbps (~35 MB for the 35 s story). Social apps re-encode uploads well
+ * below this, and 10 Mbps gave no visible gain on these frames for 25 % more bytes.
+ */
+export const BITRATE_1080P = 8_000_000;
 
 interface RungSpec {
   id: RungId;
@@ -31,7 +36,7 @@ export const RUNG_SPECS: readonly RungSpec[] = Object.freeze([
     profile: 'high',
     level: '4.0',
     longEdge: 1920,
-    bitrate: 10_000_000,
+    bitrate: BITRATE_1080P,
   },
   {
     id: 2,
@@ -39,7 +44,7 @@ export const RUNG_SPECS: readonly RungSpec[] = Object.freeze([
     profile: 'main',
     level: '4.0',
     longEdge: 1920,
-    bitrate: 10_000_000,
+    bitrate: BITRATE_1080P,
   },
   {
     id: 3,
@@ -47,7 +52,7 @@ export const RUNG_SPECS: readonly RungSpec[] = Object.freeze([
     profile: 'baseline',
     level: '4.0',
     longEdge: 1920,
-    bitrate: 10_000_000,
+    bitrate: BITRATE_1080P,
   },
   {
     id: 4,

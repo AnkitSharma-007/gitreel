@@ -11,7 +11,7 @@ describe('rungs (plan §2.3)', () => {
       codec: 'avc1.640028',
       width: 1920,
       height: 1080,
-      bitrate: 10_000_000,
+      bitrate: 8_000_000,
       framerate: 30,
       bitrateMode: 'variable',
       latencyMode: 'quality',
