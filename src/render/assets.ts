@@ -67,7 +67,60 @@ export function cssFont(role: FontRole, sizePx: number, weight: FontFaceSpec['we
 }
 
 export function fontUrl(face: FontFaceSpec, origin = ''): string {
-  return `${origin}/fonts/${face.file}`;
+  return pageFontUrl(face) ?? `${origin}/fonts/${face.file}`;
+}
+
+/** The CSS variable `app/layout.tsx` (next/font) sets for each role's family. */
+const PAGE_FONT_VARS: Readonly<Record<FontRole, string>> = {
+  display: '--font-bricolage',
+  sans: '--font-geist-sans',
+  mono: '--font-geist-mono',
+};
+
+let pageFontUrls: Map<string, string> | null | undefined;
+
+/**
+ * On the main thread: the URL the page's own CSS (next/font) serves a face from, a
+ * hashed `/_next/static/media` copy of the same file that the page already preloads
+ * with an immutable cache. Loading that instead of `/fonts/*` means each face is
+ * downloaded once per visit, not twice (P17). Null in a worker, or when the page has
+ * no matching `@font-face` rule; `/fonts/*` is the fallback.
+ */
+function pageFontUrl(face: FontFaceSpec): string | null {
+  if (pageFontUrls === undefined) pageFontUrls = readPageFontUrls();
+  return pageFontUrls?.get(`${face.role}:${face.weight}`) ?? null;
+}
+
+const unquote = (s: string) => s.trim().replace(/^["']|["']$/g, '');
+
+function readPageFontUrls(): Map<string, string> | null {
+  const doc = (globalThis as FontScope).document;
+  if (!doc?.styleSheets || typeof getComputedStyle !== 'function') return null;
+  const root = getComputedStyle(doc.documentElement);
+  const roleOf = new Map<string, FontRole>();
+  for (const role of Object.keys(PAGE_FONT_VARS) as FontRole[]) {
+    const family = unquote(root.getPropertyValue(PAGE_FONT_VARS[role]).split(',')[0] ?? '');
+    if (family) roleOf.set(family, role);
+  }
+  if (roleOf.size === 0) return null;
+  const urls = new Map<string, string>();
+  for (const sheet of Array.from(doc.styleSheets)) {
+    let rules: CSSRuleList;
+    try {
+      rules = sheet.cssRules;
+    } catch {
+      continue;
+    }
+    for (const rule of Array.from(rules)) {
+      if (typeof CSSFontFaceRule === 'undefined' || !(rule instanceof CSSFontFaceRule)) continue;
+      const role = roleOf.get(unquote(rule.style.getPropertyValue('font-family')));
+      const src = /url\(\s*["']?([^"')]+)["']?\s*\)/.exec(rule.style.getPropertyValue('src'));
+      if (!role || !src?.[1]) continue;
+      const weight = rule.style.getPropertyValue('font-weight').trim();
+      urls.set(`${role}:${weight}`, new URL(src[1], sheet.href ?? doc.baseURI).href);
+    }
+  }
+  return urls.size ? urls : null;
 }
 
 /** A face's bytes, fetched on the main thread and transferred to a worker. */

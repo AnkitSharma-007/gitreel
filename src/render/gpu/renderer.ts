@@ -275,7 +275,18 @@ export async function createGpuCompositorImpl(
     canvas.width = spec.w;
     canvas.height = spec.h;
   }
+  // three's constructor uploads 1×1 placeholder 3D textures with whatever unpack flags
+  // the context has. On a context another compositor still uses (tone switch) those are
+  // the canvas-texture flags, and WebGL rejects FLIP_Y / PREMULTIPLY_ALPHA for 3D uploads
+  // (INVALID_OPERATION). Clear them for the constructor, then restore them so the other
+  // renderer's pixelStorei cache stays true (the new renderer's cache starts empty).
+  const unpackFlipY = gl.getParameter(gl.UNPACK_FLIP_Y_WEBGL) as boolean;
+  const unpackPremultiply = gl.getParameter(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL) as boolean;
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
   const renderer = new WebGLRenderer({ canvas, context: gl, antialias: false });
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, unpackFlipY);
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, unpackPremultiply);
   renderer.outputColorSpace = LinearSRGBColorSpace;
   renderer.setPixelRatio(1);
   renderer.autoClear = false;

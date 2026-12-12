@@ -91,11 +91,14 @@ let gpuChunks: Promise<unknown> | null = null;
 
 /**
  * Starts downloading the GPU renderer chunk (three.js) now, instead of one round trip
- * later when `createGpuCompositor` imports it behind the thin `gpu/index` entry.
+ * later when `createGpuCompositor` imports it behind the thin `gpu/index` entry. Also
+ * starts the tone's LUT fetch (memoized), which the GPU compositor otherwise only
+ * requests once it is created, right before the first-frame benchmark (P17).
  */
-function warmGpuChunks(): void {
-  if (gpuChunks || !gpuLikely()) return;
-  gpuChunks = import('@/render/gpu/renderer').catch(() => null);
+function warmGpuChunks(tone: Tone): void {
+  if (!gpuLikely()) return;
+  gpuChunks ??= import('@/render/gpu/renderer').catch(() => null);
+  void import('@/render/gpu/lut').then((m) => m.loadLutData(tone)).catch(() => {});
 }
 
 /** P10's scratch-canvas benchmark (slow path only: decision needed before a compositor). */
@@ -196,7 +199,7 @@ export class StoryEngine {
       return this.configureOptimistic(cfg, assets, live);
     }
 
-    warmGpuChunks();
+    warmGpuChunks(cfg.tone);
     const [decision, a] = await Promise.all([
       this.forceTier
         ? Promise.resolve(null)
@@ -220,7 +223,7 @@ export class StoryEngine {
     assets: Promise<RenderAssets>,
     live: () => boolean,
   ): Promise<boolean> {
-    warmGpuChunks();
+    warmGpuChunks(cfg.tone);
     const bench = deferred<number | null>();
     const decided = detectTier({
       search: search(),

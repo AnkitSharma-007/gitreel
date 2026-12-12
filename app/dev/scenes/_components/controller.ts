@@ -138,7 +138,10 @@ async function renderFresh(
 }
 
 async function decodePng(b64: string): Promise<Pixels> {
-  const blob = await (await fetch(`data:image/png;base64,${b64}`)).blob();
+  // No `fetch('data:…')`: the CSP's `connect-src 'self'` (P16) blocks data: URLs.
+  const blob = new Blob([Uint8Array.from(atob(b64), (c) => c.charCodeAt(0))], {
+    type: 'image/png',
+  });
   const bmp = await createImageBitmap(blob, {
     colorSpaceConversion: 'none',
     premultiplyAlpha: 'none',

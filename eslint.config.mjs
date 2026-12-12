@@ -118,13 +118,6 @@ export default defineConfig([
     rules: { 'no-restricted-imports': restrict(without(EVERYWHERE, R.mediabunny)) },
   },
 
-  {
-    // P03 throwaway spike: exercises all three libraries together outside src/.
-    name: 'gitreel/boundaries/spikes',
-    files: ['spikes/**'],
-    rules: { 'no-restricted-imports': restrict([R.rejected]) },
-  },
-
   // ── Folder boundaries ───────────────────────────────────────────────
   {
     name: 'gitreel/boundaries/paths',
